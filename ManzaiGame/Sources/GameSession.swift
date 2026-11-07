@@ -1459,6 +1459,8 @@ final class GameSession {
                                      wonBefore: yearHistory.contains { $0.champion && $0.year != runner.year })
                 if state.compat >= config.compatCap { TrophyBook.award(.t14) }   // 相性が上限の称号は大会の週だけでなく年末にも見る（最後の大会の後に上限へ着くと取り逃していた＝trophy_meta_audit_1115 #6・award は冪等）
                 smallEntered = 0; smallWon = 0
+                // 雨天決行＝途中解散の予告に答えたキャリアが、解散せずに年末を迎えた（award は重複しない・再入しても同じ）
+                if didFireRiftWarn, riftWarnChoice != nil, !outcome.dissolved, !outcome.bankrupt { TrophyBook.award(.t19) }
                 // 1年＝1行の記録（優勝年の賞金は下で totalPrize に足すので、ここでは同じ式で先に数える）。
                 // pump が同じ年末に再入しても二重に積まない
                 if yearHistory.last?.year != runner.year {
