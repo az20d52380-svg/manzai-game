@@ -107,6 +107,9 @@ enum ChoiceEventData {
         case .partnerFever: return partnerFever
         case .lostNotebook: return lostNotebook
         case .yearEndLive: return yearEndLive
+        default:
+            // 時期別イベント（ChoiceEventStageData.swift・生成物）
+            return stageText(for: kind) ?? yearEndLive
         }
     }
 

@@ -427,8 +427,21 @@ public struct GameConfig {
     // --- 週次ランダムイベント（UI層で抽選＝golden非対象。効果は決定的delta・数値は全て【仮】） ---
     /// 非大会週にイベント抽選が当たる確率（sim EVENT_RATE=0.12 と対応）
     public var weeklyEventRate = 0.12
-    /// キャリア通算のイベント発火上限（sim EVENT_FIRE_CAP＝連発による希釈を防ぐ総量予算）
-    public var weeklyEventCap = 15
+    /// 年ごとのイベント発火上限（時期別・11/30 オーナー決定【仮】。sim APP_EVENT_CAP_* と対応）。旧＝キャリア通算15回
+    public var weeklyEventCapYoung = 4
+    public var weeklyEventCapMid = 3
+    public var weeklyEventCapVeteran = 3
+    /// 芸歴の時期の境目（若手＝1〜5年目／中堅＝6〜10年目／ベテラン＝11〜15年目）
+    public var careerEraMidStartYear = 6
+    public var careerEraVeteranStartYear = 11
+    /// その年の発火上限（時期で決まる）
+    public func weeklyEventCap(year: Int) -> Int {
+        switch CareerEra.of(year: year, config: self) {
+        case .young: return weeklyEventCapYoung
+        case .mid: return weeklyEventCapMid
+        case .veteran: return weeklyEventCapVeteran
+        }
+    }
 
     public init() {}
 }

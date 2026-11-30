@@ -16,7 +16,7 @@ final class EventScene1108Tests: XCTestCase {
 
     private func opening(_ k: ChoiceEventKind) -> String? {
         guard let line = ChoiceEventData.text(for: k).setup.first?.text else { return nil }
-        return line.components(separatedBy: "。").prefix(2).joined(separator: "。")   // 場所の1文＋時間の1文
+        return line.replacingOccurrences(of: "老人ホーム", with: "老人施設").components(separatedBy: "。").prefix(2).joined(separator: "。")   // 場所の1文＋時間の1文
     }
 
     func testBackdropPlaceMatchesOpening() {

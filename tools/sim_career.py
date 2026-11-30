@@ -373,16 +373,29 @@ def _honban_ahead(week, s=None):
 # 乱数は本編 rng と独立（s._app_rng）＝本編の乱数列は動かさない。riftWarning・weekendInvite は未対応（別実装 RIFT_ON / invite_weekend のまま）。
 # docs/events_app_parity_v0.md
 EVENTS_APP     = False
-APP_EVENT_CAP  = 15      # GameConfig.weeklyEventCap（確定発火は数えない）
+APP_EVENT_CAP  = 15      # 旧: キャリア通算の枠（APP_STAGES=False の時だけ使う＝変更前の実測用。GameConfig には無い）
+# 11/30 オーナー決定: 通算15回→年ごとの枠＋芸歴の時期で出し分け（docs/event_stages_design_1130_v0.md・【仮】）
+APP_STAGES     = True    # False＝変更前（通算15・25種・時期なし）を再現する（実測の比較用）
+APP_EVENT_CAP_YOUNG   = 4    # GameConfig.weeklyEventCapYoung
+APP_EVENT_CAP_MID     = 3    # GameConfig.weeklyEventCapMid
+APP_EVENT_CAP_VETERAN = 3    # GameConfig.weeklyEventCapVeteran
+ERA_MID_START     = 6        # GameConfig.careerEraMidStartYear
+ERA_VETERAN_START = 11       # GameConfig.careerEraVeteranStartYear
+def _era(year):
+    return "veteran" if year >= ERA_VETERAN_START else ("mid" if year >= ERA_MID_START else "young")
+def _app_year_cap(year):
+    return {"young": APP_EVENT_CAP_YOUNG, "mid": APP_EVENT_CAP_MID, "veteran": APP_EVENT_CAP_VETERAN}[_era(year)]
+import event_stages_data as _ES      # gen_stage_events.py の生成物（ChoiceEventStages.swift と同値）
 APP_UNIQUE = ["brokedrink", "meishi", "peerchair", "lineuptop", "greenroom", "lasttrain", "luckythird", "wrote", "photo"]
-APP_POOL   = APP_UNIQUE + OTHERS_EVENTS      # 25種
+APP_POOL   = APP_UNIQUE + OTHERS_EVENTS      # 25種（旧）
+STAGE_POOL = list(_ES.STAGE_EVENTS.keys())   # 時期別の新規52種
 
 def _app_state(s, seed=None):
     a = s.__dict__.get("_app")
     if a is None:
         a = dict(fired=set(), count=0, loss=0, jp=False, jl=False, style_done=False,
                  lost_fired=False, fork_fired=False, eve_fired=False, early_done=False,
-                 tsuuka_done=False, nameless_fired=False, tani_fired=False, counts={})
+                 tsuuka_done=False, nameless_fired=False, tani_fired=False, counts={}, ycount={}, by_year={})
         s._app = a
         s._app_rng = random.Random(0xA11CE if seed is None else (seed * 2654435761 + 0x5EED) & 0xFFFFFFFF)
     return a
@@ -423,6 +436,34 @@ def _app_band(k, s, week, year, ahead, nxt, a):
     if k == "photo":      return 20 <= s.fame <= 50
     if k == "homecoming": return week >= 38 and ahead > 3          # アプリ: noTournamentWithin3Weeks（sim 旧は >=3）
     return _others_fireable(k, s, week, year, ahead)
+
+def _stage_fireable(k, s, year, a):
+    """ChoiceEventTable.stageFireable 相当（時期の札・年の範囲・連作の前提・状態の帯）。sim は初優勝で終わる＝優勝経歴の条件(win)は never だけ通る"""
+    sp = _ES.STAGE_EVENTS.get(k)
+    if sp is None:
+        return _era(year) in _ES.OLD_ERAS.get(k, ["young", "mid", "veteran"])
+    if _era(year) != sp["era"] or not (sp["y"][0] <= year <= sp["y"][1]): return False
+    f = a["fired"]
+    if not all(p in f for p in sp["pre_all"]): return False
+    if sp["pre_any"] and not any(p in f for p in sp["pre_any"]): return False
+    if any(p in f for p in sp["pre_none"]): return False
+    if s.fame < sp["fame"]: return False
+    if sp["compat_max"] is not None and s.compat > sp["compat_max"]: return False
+    if sp["loss"] and a["loss"] < 1: return False
+    return sp["win"] in ("any", "never")          # sim は初優勝で打ち切り＝優勝経験者向け(N17〜N20)は出ない
+
+def _stage_choose_apply(s, k):
+    """時期別イベントの効果（ボット共通の方針＝体力50+で A、お金が足りない側は選ばない）"""
+    sp = _ES.STAGE_EVENTS[k]
+    okA, okB = s.money >= sp["A"]["cost"], s.money >= sp["B"]["cost"]
+    pick = "A" if (okA and (s.stamina >= 50 or not okB)) else "B"
+    for key, v in sp[pick]["eff"]:
+        if key == "money": s.money += int(v)
+        else: _ev_add(s, key, v)
+
+def _stage_has_choice(k, s):
+    sp = _ES.STAGE_EVENTS[k]
+    return s.money >= min(sp["A"]["cost"], sp["B"]["cost"])
 
 def _app_weak4(s):
     return min(["sense", "idea", "expr", "chara"], key=lambda x: getattr(s, x))
@@ -499,19 +540,27 @@ def _app_week_event(s, year, week, stages, gp_alive):
     if not a["tani_fired"] and s.money < 100_000 and s.compat >= 8 and ahead > 3:
         a["tani_fired"] = True; _app_apply(s, "tani"); done("tani"); return
     # 週次ランダム抽選
-    if a["count"] >= APP_EVENT_CAP:
+    if APP_STAGES:
+        if a["ycount"].get(year, 0) >= _app_year_cap(year):      # 年ごとの枠（GameSession.rollWeeklyRandomEvent）
+            return
+    elif a["count"] >= APP_EVENT_CAP:
         return
     rng = s._app_rng
     if rng.random() >= EVENT_RATE:
         return
-    cands = [k for k in APP_POOL if k not in a["fired"]
-             and _app_band(k, s, week, year, ahead, nxt, a)
+    pool = (APP_POOL + STAGE_POOL) if APP_STAGES else APP_POOL
+    cands = [k for k in pool if k not in a["fired"]
+             and (not APP_STAGES or _stage_fireable(k, s, year, a))
+             and (k in APP_POOL and _app_band(k, s, week, year, ahead, nxt, a) or k in _ES.STAGE_EVENTS and _stage_has_choice(k, s))
              and (k != "yearend" or s.money >= 1500)]       # 選べる選択肢が無いイベントは出さない
     if not cands:
         return
     k = cands[min(int(rng.random() * len(cands)), len(cands) - 1)]
     a["fired"].add(k); a["count"] += 1; done(k)
-    if k in APP_UNIQUE: _app_apply(s, k)
+    a["ycount"][year] = a["ycount"].get(year, 0) + 1
+    a["by_year"].setdefault(year, []).append(k)
+    if k in _ES.STAGE_EVENTS: _stage_choose_apply(s, k)
+    elif k in APP_UNIQUE: _app_apply(s, k)
     else: _others_apply(s, k)
 
 # 季節催事（週固定・毎年）
