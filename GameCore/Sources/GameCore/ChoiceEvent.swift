@@ -47,6 +47,61 @@ public enum ChoiceEventKind: String, CaseIterable, Codable {   // Codable=中断
     case partnerFever        // 0055: 相方の熱（週6以降・体力<50）
     case lostNotebook        // 0056: なくしたノート（週10以降・持ちネタあり）
     case yearEndLive         // 0057: 年末のライブ（12月=週33-36）
+    // --- 芸歴の時期別イベント（2026-11-30 オーナー決定・docs/event_stages_design_1130_v0.md。ChoiceEventStages.swift に条件・効果＝生成物。週次抽選プール・各1回制） ---
+    case stageM1
+    case stageM2
+    case stageM3
+    case stageM4
+    case stageM5
+    case stageM6
+    case stageM7
+    case stageM8
+    case stageM9
+    case stageM10
+    case stageM11
+    case stageM12
+    case stageM13
+    case stageM14
+    case stageM15
+    case stageM16
+    case stageM17
+    case stageM18
+    case stageM19
+    case stageM20
+    case stageD1
+    case stageD2
+    case stageD3
+    case stageD4
+    case stageD5
+    case stageD6
+    case stageD7
+    case stageD8
+    case stageS1
+    case stageS2
+    case stageS3
+    case stageS4
+    case stageS5
+    case stageS6
+    case stageN1
+    case stageN2
+    case stageN3
+    case stageN4
+    case stageN5
+    case stageN6
+    case stageN7
+    case stageN8
+    case stageN9
+    case stageN10
+    case stageN11
+    case stageN12
+    case stageN13
+    case stageN14
+    case stageN15
+    case stageN16
+    case stageN17
+    case stageN18
+    case stageN19
+    case stageN20
 
     /// 週次抽選プールに属するか（false=上の確定発火群）。GameSession の週次抽選が allCases から拾う。
     public var isWeeklyRandom: Bool {
@@ -59,7 +114,7 @@ public enum ChoiceEventKind: String, CaseIterable, Codable {   // Codable=中断
              .lostNotebook, .yearEndLive:
             return true
         default:
-            return false
+            return isStageEvent   // 時期別イベント（生成物）は全て週次抽選プール
         }
     }
 }
@@ -366,6 +421,8 @@ public enum ChoiceEventTable {
             return [ChoiceEventChoice(id: "A", effects: []), ChoiceEventChoice(id: "B", effects: [])]
         case .namelessReservationSlip, .lineupTop, .greenroomSilentTen, .luckyThirdLine:
             return []   // 選択肢なしフレーバー（会話を送り切って閉じる・効果なし）
+        default:
+            return stageChoices(for: kind)   // 時期別イベント（ChoiceEventStages.swift）
         }
     }
 
@@ -430,7 +487,8 @@ public enum ChoiceEventTable {
         case .lostNotebook:        return week >= 10 && !state.netas.isEmpty
         case .yearEndLive:         return (33...36).contains(week)        // 12月
         default:
-            return false
+            // 時期別イベントの年・前提・状態の帯は stageFireable（GameSession が year 付きで呼ぶ）。ここは常に通す
+            return kind.isStageEvent
         }
     }
 }
