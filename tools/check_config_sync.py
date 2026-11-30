@@ -48,7 +48,11 @@ PAIRS = {
     "inviteIdea":           C.INVITE_IDEA,
     "injuryMentalHit":      C.INJURY_MENTAL,
     "weeklyEventRate":      C.EVENT_RATE,
-    "weeklyEventCap":       C.APP_EVENT_CAP,
+    "weeklyEventCapYoung":  C.APP_EVENT_CAP_YOUNG,       # 11/30 時期別・年ごとの枠（通算15回を置換）
+    "weeklyEventCapMid":    C.APP_EVENT_CAP_MID,
+    "weeklyEventCapVeteran": C.APP_EVENT_CAP_VETERAN,
+    "careerEraMidStartYear": C.ERA_MID_START,
+    "careerEraVeteranStartYear": C.ERA_VETERAN_START,
     "capCurveBase":         C.CAP_CURVE[0],
     "capCurveSlope":        C.CAP_CURVE[1],
     "capCurveFloor":        C.CAP_CURVE[2],
