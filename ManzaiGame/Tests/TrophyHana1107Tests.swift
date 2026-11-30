@@ -76,7 +76,7 @@ final class TrophyHana1107Tests: XCTestCase {
 
     /// 図鑑の分母は「今取れる物」＝全22個
     func testObtainableCountIsAll() {
-        XCTAssertEqual(TrophyID.allCases.filter(\.obtainable).count, 22)
+        XCTAssertEqual(TrophyID.allCases.filter(\.obtainable).count, 24)
     }
 
     /// 旧データ（hanaWins の鍵なし）も読める

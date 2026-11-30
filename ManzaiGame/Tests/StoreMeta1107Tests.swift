@@ -169,9 +169,9 @@ final class StoreMeta1107Tests: XCTestCase {
     }
 
     func testTrophyTextsAndPointTotal() {
-        XCTAssertEqual(TrophyID.allCases.count, 22)
-        XCTAssertEqual(TrophyID.allCases.reduce(0) { $0 + $1.pt }, 30)
-        XCTAssertEqual(Set(TrophyID.allCases.map(\.title)).count, 22)
+        XCTAssertEqual(TrophyID.allCases.count, 24)
+        XCTAssertEqual(TrophyID.allCases.reduce(0) { $0 + $1.pt }, 33)
+        XCTAssertEqual(Set(TrophyID.allCases.map(\.title)).count, 24)
         XCTAssertTrue(TrophyID.allCases.allSatisfy { !$0.condition.isEmpty && !$0.id.isEmpty })
         XCTAssertFalse(TrophyID.allCases.contains { $0.condition.contains("%") || $0.condition.contains("％") })
     }
