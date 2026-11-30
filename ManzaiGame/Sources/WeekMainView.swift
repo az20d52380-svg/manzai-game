@@ -541,7 +541,9 @@ struct WeekMainView: View {
             Button { showGachaResult = true } label: {
                 Text("ガチャの結果が届いています（押して見る）")
                     .font(YoseFont.gothic(13, weight: .heavy)).foregroundStyle(YoseColor.sumi)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity).padding(.vertical, 8)
+                    .padding(.horizontal, 44)   // 右上の「優勝・無双」の札をよける（weekHintLine と同じ幅・大きい文字で末尾が札の下に潜った＝12/01 定期）
                     .background(Color(hex: 0xFFE9A8))
             }
             .buttonStyle(.plain)
