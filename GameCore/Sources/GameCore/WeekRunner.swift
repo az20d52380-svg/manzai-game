@@ -143,7 +143,7 @@ public struct WeekRunner<R: RandomSource> {
             let f = k >= config.lateGrowthStartYear ? pow(config.lateGrowthDecay, Double(k - (config.lateGrowthStartYear - 1))) : 1.0
             budget += f * max(capFloor, capBase - config.capCurveSlope * Double(k - 1))
         }
-        // 周回：累計予算に頂点の束 +top·(P/38)^8（Python: meta_budget + sum(...) と同じ足し順）
+        // 周回：累計予算に頂点の束 +top·(P/38)^metaTopExp（Python: meta_budget + sum(...) と同じ足し順）
         let metaBudget = metaP > 0 ? config.metaBudgetTop * pow(Double(metaP) / config.metaTopPoints, config.metaTopExp) : 0.0
         s.growthBudget = metaBudget + budget
         GameEngine.resetYearlyItems(&s)  // その年だけのアイテム効果と回数を消す（未購入は恒等）
