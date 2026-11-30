@@ -44,6 +44,7 @@ extension EventBackdrop {
         case .partnerFever:            return .init(.keikoba, .morning) // 稽古場・相方から電話が来た朝
         case .lostNotebook:            return .init(.stationGate, .morning) // 駅の忘れ物の窓口→近い背景=駅・朝
         case .yearEndLive:             return .init(.gakuya, .night)    // 劇場の楽屋・年末のライブの後
+        default:                       return ChoiceEventData.stageBackdrop(for: kind) ?? .init(.keikoba, .day)   // 時期別イベント（11/30・ト書きから生成）
         }
     }
 }
