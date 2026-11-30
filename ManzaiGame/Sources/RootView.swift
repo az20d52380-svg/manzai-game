@@ -93,6 +93,10 @@ struct RootView: View {
             let smoke = ProcessInfo.processInfo.environment["MZ_SMOKE"]
             let ui = ProcessInfo.processInfo.environment["MZ_UI"]
             let endingHook = ProcessInfo.processInfo.environment["MZ_ENDING"] != nil
+            // tools/shot.sh がこの行で「環境変数が届いたか」を確かめる（届かない起動は本物のセーブを復元して別の画面を撮る＝12/01 定期で発見）
+            if let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first {   // Caches/mz_env.txt に「pid ui」を1行（shot.sh が起動の pid と突き合わせる）
+                try? Data("\(ProcessInfo.processInfo.processIdentifier) \(ui ?? "-") restored=\(session.isRestored)\n".utf8).write(to: dir.appendingPathComponent("mz_env.txt"))
+            }
             if ProcessInfo.processInfo.environment["MZ_GACHA_UNSEEN"] != nil { GachaStore.shared.purchaseAndPull(txID: "dbg_unseen", count: 1) }   // 落ちた後の知らせ（ホームの帯）の目視用
             if smoke != nil || ui != nil || endingHook { started = true }
             if smoke == "selftest" { GameSession.debugSelfTest(); return }
