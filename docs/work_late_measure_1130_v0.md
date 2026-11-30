@@ -3,6 +3,7 @@
 ## 状況（先頭）
 - 候補ブランチ claude/work-late-cand（本体の最新から・push していない）。1〜4 は実装済み（GameCore/LateWork.swift・GameSession・WeekMainView・CommandData）。
 - 実測は `tools/exp_late_work_1130_v0.py`（LateWorkTuning の鏡像・正典 sim_career の乱数は動かさず別の乱数で抽選）。ネタ込み・EVENTS_APP=True・変更前 BASE も同じ実行。
+- 目視（iPhone 17・MZ_LATE フック）：feedback_shots/late_work_1130_theater.png（劇場の出番の札・劇場バトルの知らせ）・late_work_1130_solopick.png（単独ライブの会場の一覧）。折り返し・切れなし。
 - 規律A：本編の乱数の消費順・式は不変（GameCore の既存の式は未変更。golden／config sync 一致）。
 
 ## 案
