@@ -14,8 +14,13 @@ final class MetaWireTests: XCTestCase {
     override func tearDown() { GameSession.store = saved }
 
     func testTrophyPointsTotal30() {
-        XCTAssertEqual(TrophyID.allCases.count, 22)
-        XCTAssertEqual(TrophyID.allCases.reduce(0) { $0 + $1.pt }, 30)
+        XCTAssertEqual(TrophyID.allCases.count, 24)
+        XCTAssertEqual(TrophyID.allCases.reduce(0) { $0 + $1.pt }, 33)
+    }
+    func testPointsCapAt38() {
+        for t in TrophyID.allCases { TrophyBook.award(t) }
+        for e in EndingID.allCases { EndingBook.record(e, partner: "A") }
+        XCTAssertEqual(MetaBook.points, 38, "トロフィーを足しても周回の点は38で止まる")
     }
     func testAwardOnlyOnceAndPoints() {
         XCTAssertEqual(MetaBook.points, 0)
