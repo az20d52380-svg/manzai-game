@@ -112,6 +112,27 @@ public struct GameState: Codable {
     /// THE HANA の優勝回数
     public var hanaWins: Int? = nil
 
+    // --- 劇場・単独ライブ・ネタ番組（LateWork.swift・2026-11-30・【仮】）。全て Optional＝旧セーブは nil＝今と同一 ---
+    /// 劇場の段：nil/0＝なし・1＝若手劇場の控え・2＝若手劇場のレギュラー・3＝本劇場（9年目〜）
+    public var theaterRank: Int? = nil
+    /// 次の劇場バトルの通算週（(年-1)*週数+週）。nil＝まだ始まっていない
+    public var theaterNextBattle: Int? = nil
+    /// 本劇場に上がった時にレギュラーだったか（本劇場の出番が多い）
+    public var theaterVeteran: Bool? = nil
+    /// 寄席の出番順の見せ場を済ませた年
+    public var theaterHighlightYear: Int? = nil
+    /// 劇場の出番に立った回数（表示用）
+    public var theaterAppearances: Int? = nil
+    /// 単独ライブ：準備中の年／会場の段(0〜3)／準備の済んだ稽古の週数／本番を済ませた年
+    public var soloPlanYear: Int? = nil
+    public var soloVenue: Int? = nil
+    public var soloPrep: Int? = nil
+    public var soloDoneYear: Int? = nil
+    /// 単独ライブをやった通算回数（表示用）
+    public var soloCount: Int? = nil
+    /// ネタ番組：冠番組の話を済ませたか
+    public var tvKanmuri: Bool? = nil
+
     /// metaPoints＝周回の点（0＝1周目＝今と同一）。0 より大きければ結成時の周回ボーナス（経験点・所持金・相性）を足す。
     /// Python: sim_career.new_state(meta_points=) → apply_meta_start（型1 → 相性 → 頂点の経験点 の順）
     /// femaleCombo＝女性コンビ（THE HANA に出られる）。既定 false＝男コンビ＝今と同一
