@@ -111,6 +111,31 @@ final class GameSession {
     /// §102 週末に来た先輩の誘いを次の自由週の頭に札で出すための待ち（メモリのみ。アプリを落とすと流れる＝軽い誘いなので許容）と、行った時に発想が付くか
     private var inviteWaiting = false
     private var inviteIdea = false
+    // --- 劇場・営業・単独ライブ・ネタ番組（LateWork・状態は GameState の Optional・抽選は年週から決まる別乱数＝本編/UI乱数とも非消費） ---
+    /// 劇場バトル・本劇場・出番の結果の知らせ（週メインで1回だけモーダル表示）
+    private(set) var theaterNotice: (title: String, body: String)?
+    private var lastLateKey = -1
+    func dismissTheaterNotice() { theaterNotice = nil }
+    private var lateSeed: UInt64 { runner.inviteSeed ?? 424242 }
+    /// 今週ネタ番組に呼ばれているか（年週・シード・今のネタの完成度から決まる＝何度読んでも同じ）
+    var lateTV: LateAction? {
+        guard case .freeAction = phase else { return nil }
+        var g = LateWork.rng(seed: lateSeed, year: year, week: week, salt: 3)
+        guard g.nextUniform() < LateWork.tvChance(state) else { return nil }
+        return .tv(kanmuri: LateWork.kanmuriAvailable(state))
+    }
+    /// 劇場・単独・ネタ番組の札の効果の見積もり（乱数非消費の純getter）
+    func previewLate(_ a: LateAction) -> GameState {
+        var s = state
+        if let plan = LateWork.plan(a, state: s) {
+            for e in plan.effects { s.applyEventEffect(e, config: config) }
+            LateWork.polishBest(&s, gain: plan.polish)
+        }
+        return s
+    }
+    /// 単独ライブ：会場を決める（この週は相方と打ち合わせ。準備は稽古を4回）
+    func decideSolo(venue: Int) { choose(.rest(.完全休養), late: .soloDecide(venue: venue)) }
+
     /// 週頭の掛け合い（俺⇄谷口の短い会話・タップ送り）。nil=この週は独白。行動すると失効。
     /// 発火はUI専用乱数（uiEventRng）＝runnerの乱数列に非干渉＝golden不変。イベント発火週は譲る。
     private(set) var weekBanter: [Advice]?
@@ -388,7 +413,7 @@ final class GameSession {
     }
 
     /// 自由行動週の回答
-    func choose(_ action: WeekAction) {
+    func choose(_ action: WeekAction, late: LateAction? = nil) {
         guard case .freeAction = phase else { return }   // 二度押し・別の段からの呼び出しは無視（懸念の台帳 L37）
         let before = state
         let actedWeek = week   // pump 後に week が進むので、生活費の判定は行動した週で行う
@@ -408,7 +433,19 @@ final class GameSession {
         justLostStage = false     // 「負けた翌週」の一言も行動で失効（justPassedと対称）
         justOroshiNeta = nil      // ネタおろしの一言も行動で失効（justPassedと同型）
         weekBanter = nil          // 週頭の掛け合いも行動で失効（次週の抽選は pump 側）
-        phase = runner.resolveAction(action)
+        let lateY = runner.year
+        if let late, let plan = LateWork.plan(late, state: state) {
+            // 劇場・単独本番・ネタ番組：効果を別経路で解決（本編の乱数は引かない）。印は先に付ける
+            runner.mutateLate { LateWork.markDone(late, &$0, year: lateY) }
+            categoryLog[week] = .offer
+            phase = runner.resolveEffects(plan.effects, polish: plan.polish)
+            theaterNotice = (plan.title, plan.lines.joined(separator: "\n"))
+        } else {
+            phase = runner.resolveAction(action)
+            if case .train = action, runner.lastTrainingDone != nil, runner.state.soloPlanYear == lateY {
+                runner.mutateLate { LateWork.soloPrepTick(&$0, year: lateY) }   // 稽古を1回済ませるごとに単独の準備が進む
+            }
+        }
         // 0023 発火条件用のバイト実行回数（UI層・golden非対象）。倒れて休みに差し替わった週は働いていないので数えない（stamina_audit_1115 N5＝稽古側の lastTrainingDone と同じ扱い）
         if case .job = action {
             let collapsed: Bool = { if case .weekDone(let sm) = phase { return sm.results.contains { $0.name == "体調ダウン" } }; return false }()
@@ -651,6 +688,48 @@ final class GameSession {
         } else {
             // 確定発火なし → 週次ランダム抽選（UI乱数・golden非干渉）。1週1回だけ引く。
             rollWeeklyRandomEvent()
+        }
+    }
+
+    /// 自由週の頭に1回：9年目の本劇場・劇場バトル・営業の追加（LateWork）。乱数は年週から決まる別列＝再開しても同じ・本編/UI乱数は非消費
+    private func rollLateWork() {
+        let key = year * 100 + week
+        guard key != lastLateKey else { return }
+        lastLateKey = key
+        let y = year, w = week, cfg = config, seed = lateSeed   // runner を書き換えるクロージャの中で self.runner を読まない（排他違反）
+        var notice: (String, String)?
+        let lastGP = yearHistory.last?.roundsPassed ?? 0
+        var battle: TheaterBattleResult?
+        var promoted = false
+        runner.mutateLate { s in
+            LateWork.soloExpire(&s, year: y)
+            promoted = LateWork.promoteToMainTheater(&s, year: y)
+            if LateWork.battleDue(s, year: y, week: w, config: cfg) {
+                var g = LateWork.rng(seed: seed, year: y, week: w, salt: 2)
+                battle = LateWork.runBattle(&s, year: y, week: w, config: cfg, lastGPRounds: lastGP, rng: &g)
+            }
+        }
+        if promoted {
+            let vet = runner.state.theaterVeteran == true
+            notice = ("本劇場へ", "\(LateWork.mainTheaterName)から声がかかった。" + (vet ? "若手劇場のレギュラーだった分、出番は多めになる。" : "ここからは寄席の舞台に立つ。"))
+        }
+        if let b = battle {
+            switch b.kind {
+            case .entered: notice = ("劇場バトル", "\(LateWork.youngTheaterName)のオーディションに受かった。まずは控えから。")
+            case .promoted: notice = ("劇場バトル", "レギュラーに上がった。これから劇場の出番に立てる。")
+            case .demoted: notice = ("劇場バトル", "レギュラーから控えに戻った。ネタを磨き直そう。")
+            case .stayed, .missed: break
+            }
+        }
+        state = runner.state
+        if let n = notice { theaterNotice = (n.0, n.1) }
+        // 営業：本編の抽選でオファーが無かった週に、劇場の段と知名度で別抽選して足す
+        if case .freeAction(let o) = phase, o == nil, let eigyo = LateWork.eigyoOffer(config: cfg) {
+            var g = LateWork.rng(seed: lateSeed, year: y, week: w, salt: 1)
+            if g.nextUniform() < LateWork.eigyoChance(state, year: y) {
+                runner.injectOffer(eigyo)
+                phase = .freeAction(offer: eigyo)
+            }
         }
     }
 
@@ -1531,6 +1610,7 @@ final class GameSession {
                 state = runner.state
                 if case .freeAction = phase {
                     checkSpectatorFinal()
+                    rollLateWork()
                     evaluateChoiceEventFire()
                     // 掛け合いはイベント抽選の「後」に引く＝イベント出現週のUI乱数再現列を崩さない
                     // （以後の列は banter の消費分だけずれるが UI 層のみ＝golden非対象）。
@@ -1547,6 +1627,22 @@ final class GameSession {
 
     /// QA用: 選択肢イベントのオーバーレイを強制表示（発火抽選を経ず kind を直接立てる・目視専用）。
     func debugForceEvent(_ kind: ChoiceEventKind) { pendingChoiceEvent = kind }
+    /// 目視用（MZ_LATE=theater|solo|solosoon|tv|main）：劇場の段・知名度・ネタを仮置きして札を出す（乱数非消費・DEBUG のみ）
+    func debugLate(_ mode: String) {
+        runner.mutateLate { s in
+            func neta(_ i: Int) -> Neta { var n = Neta(id: 900 + i, name: "ネタ\(i)", kata: .王道しゃべくり, lengthFit: [.中尺], bornYear: 1); n.polish = 70; return n }
+            s.netas = [neta(1), neta(2)]; s.money = 400_000
+            switch mode {
+            case "theater": s.theaterRank = 2; s.fame = 30
+            case "main": s.theaterRank = 3; s.theaterVeteran = true; s.fame = 50
+            case "solo", "solopick": s.fame = 50
+            case "tv": s.fame = 40
+            default: break
+            }
+        }
+        state = runner.state
+        lastLateKey = year * 100 + week
+    }
     /// 目視用：頂GP の予選で落ちた扱いにする（runner のスナップショットの gpAlive だけ下ろして戻す・乱数非消費）
     func debugMarkGPLost() {
         var snap = runner.snapshot()

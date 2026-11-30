@@ -105,6 +105,7 @@ struct RootView: View {
             if let n = Int(yearsEnv), n >= 0, session.year == 1 {
                 await session.debugAdvanceYearsYielding(n)
             }
+            if let m = ProcessInfo.processInfo.environment["MZ_LATE"] { session.debugLate(m) }   // 劇場・単独・ネタ番組の札の目視
             // MZ_GPLOST=1：頂GP の予選で落ちた扱いにする（日程表の塗りの目視＝C-25。DEBUG のみ・乱数は消費しない）
             if ProcessInfo.processInfo.environment["MZ_GPLOST"] != nil { session.debugMarkGPLost() }
             // MZ_HANANEXT=n：今年の THE HANA を段 n に出られる扱いに（女女の準決勝・決勝の帯の目視＝visual_hana_y2_3_1116 中。DEBUG のみ）

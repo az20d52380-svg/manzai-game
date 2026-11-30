@@ -108,6 +108,7 @@ struct WeekMainView: View {
         case "netawrite": openCat = .ネタを書く; openNetaWrite = true
         case "newneta": openCat = .ネタを書く; openNetaWrite = true; newNetaTitle = ""
         case "netapick": openCat = .ネタを書く; openNetaWrite = true; pickingNeta = true   // 書く対象の候補（替える）を開いた状態
+        case "solopick": showSoloPicker = true
         case "shop": showShop = true
         case "allocate": showAllocation = true
         case "settings": showSettings = true
@@ -158,7 +159,10 @@ struct WeekMainView: View {
     }
     private var extraCards: [CommandVariant] {
         CommandCatalog.extraCards(config: session.config, offer: activeOffer, money: s.money, fatigued: session.offerFatigued)
+            + CommandCatalog.lateCards(state: s, year: session.year, week: session.week, tv: session.lateTV)
     }
+    /// 単独ライブの会場を選ぶ一覧を開いているか
+    @State private var showSoloPicker = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -215,6 +219,17 @@ struct WeekMainView: View {
         .overlay { burstCostOverlay }
         .overlay {
             if let r = rent { RentStatementView(statement: r) { rent = nil }.transition(.opacity) }
+        }
+        .overlay {
+            if let m = session.theaterNotice, injuryNotice == nil, session.pendingChoiceEvent == nil, !showEvent, !burstHold, pulledID == nil, rent == nil {
+                YoseModal(title: m.title, primaryTitle: "わかった", primaryAction: { session.dismissTheaterNotice() }, cancelTitle: nil) {
+                    Text(m.body).font(YoseFont.gothic(15, weight: .bold)).foregroundStyle(YoseColor.sumi)
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .overlay {
+            if showSoloPicker { soloPicker }
         }
         .overlay {
             if let m = injuryNotice {
@@ -723,6 +738,41 @@ struct WeekMainView: View {
         .animation(Theme.Motion.appearQuick, value: extras.map(\.id))
     }
 
+    /// 単独ライブの会場の一覧（知名度で解放される4段。客入りの目安と会場代を出す）
+    private var soloPicker: some View {
+        ZStack {
+            Color.black.opacity(0.45).ignoresSafeArea().onTapGesture { showSoloPicker = false }
+            VStack(alignment: .leading, spacing: 10) {
+                Text("単独ライブの会場").font(YoseFont.sectionTitle).foregroundStyle(YoseColor.sumi)
+                Text("決めたら、稽古を4回すると本番。").font(YoseFont.gothic(13, weight: .bold)).foregroundStyle(YoseColor.haiSumi)
+                ForEach(Array(LateWorkTuning.venues.enumerated()), id: \.offset) { i, v in
+                    let open = LateWork.venueUnlocked(s, tier: i)
+                    let r = LateWork.soloProfit(s, tier: i)
+                    Button {
+                        guard open else { Sound.play(.deny); return }
+                        showSoloPicker = false
+                        session.decideSolo(venue: i)
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(v.name).font(YoseFont.gothic(16, weight: .heavy)).foregroundStyle(open ? YoseColor.sumi : YoseColor.disabledText)
+                                Text(open ? "客は\(r.audience)人ほど・会場代 \(Yen.man(v.rent))円" : "知名度 \(Int(v.minFame)) から").font(YoseFont.gothic(12, weight: .bold))
+                                    .foregroundStyle(open ? YoseColor.haiSumi : YoseColor.disabledText)
+                            }
+                            Spacer()
+                            if open { Text(r.profit >= 0 ? "黒字の見込み" : "赤字の恐れ").font(YoseFont.gothic(12, weight: .heavy)).foregroundStyle(r.profit >= 0 ? YoseColor.tokiwa : YoseColor.shu) }
+                        }
+                        .padding(10).frame(maxWidth: .infinity)
+                        .background(YoseColor.kinari).overlay(Rectangle().stroke(YoseColor.sumi, lineWidth: 2))
+                    }.buttonStyle(.plain)
+                }
+                Button("やめる") { showSoloPicker = false }.buttonStyle(YoseButtonStyle(.secondary))
+            }
+            .padding(16).background(YoseColor.kinari).overlay(Rectangle().stroke(YoseColor.sumi, lineWidth: 2))
+            .padding(.horizontal, 24)
+        }
+    }
+
     // MARK: ネタを書く（どのネタを磨くか／新しく書くか）
 
     /// 書く対象のネタ（エンジンの規則どおり：勝負ネタ→無ければ枠が空いていれば新ネタ→満杯なら最後のネタ）
@@ -875,6 +925,7 @@ struct WeekMainView: View {
 
     /// 行動の実行（二拍：引き抜き→一言→週送り→バースト）。行動カードとネタの一覧から呼ぶ。
     private func perform(_ v: CommandVariant) {
+        if v.id == "late_solo_pick" { showSoloPicker = true; return }   // 会場を選んでから実行
         Sound.play(.tap)   // 実行の決定音（週送りの一拍目）
         if case .rest = v.action { Haptics.soft() } else { Haptics.rigid() }   // 振動は実行（=週送り）の押した瞬間だけ。硬い一発（休むだけ柔らかく）＝Gemini R7 §2-B
         // 二拍実行: 引き抜き0.12s→Beat1 発話0.7s（画面タップで即スキップ）→週送り→Beat2 バースト。
@@ -895,7 +946,7 @@ struct WeekMainView: View {
             burstGen += 1               // choose が選択肢イベントを立てても Beat2 退場まで cover を待たせる
             burstHold = true
             if case .acceptOffer = v.action { session.chooseOffer(index: offerPick) }   // キュー96：選んだ札を今週のオファーにする
-            session.choose(v.action)    // ＝即実行・1週進む（つぎへ廃止）
+            session.choose(v.action, late: v.late)    // ＝即実行・1週進む（つぎへ廃止）
             if let p = pendingNetaTitle {   // 新しいネタに、プレイヤーが付けた題名を付ける
                 if session.activeNetas.contains(where: { $0.id == p.id }) { session.renameNeta(p.id, to: p.title) }
                 pendingNetaTitle = nil
@@ -1083,11 +1134,11 @@ struct WeekMainView: View {
     /// 条件付きの小カード（dashed）は金の破線を内側に引いて「今だけのカード」と分ける。
     /// wide は全幅の横長（バイト用）＝左に名前と説明・右に稼ぎの大きな数字。
     private func actionCardLabel(_ v: CommandVariant, gated: Bool, preoccupied: Bool, compact: Bool, dashed: Bool, wide: Bool = false, row: Bool = false) -> some View {
-        let after = session.previewAfterPour(v.action, offer: activeOffer)
+        let after = v.late.map { session.previewLate($0) } ?? session.previewAfterPour(v.action, offer: activeOffer)
         let effects = (gated || !v.affordable) ? [] : cardEffects(v, after: after)
         let moneyDelta = after.money - s.money
         var stamDelta = Int(after.stamina.rounded()) - Int(s.stamina.rounded())
-        if case .rest(let r) = v.action, let rec = session.config.rests[r]?.recovery {   // 回復量は体力が満タンでも数字で見せる
+        if v.late == nil, case .rest(let r) = v.action, let rec = session.config.rests[r]?.recovery {   // 回復量は体力が満タンでも数字で見せる
             // 部屋の上乗せ・銭湯の回数券も GameEngine.applyRest と同じく足す（code_review_2026-10-19j §2）
             let room = s.room ?? 0
             let roomHeal = (room > 0 && (r == .完全休養 || r == .気分転換) && room < session.config.roomHeals.count) ? session.config.roomHeals[room] : 0
@@ -1218,6 +1269,7 @@ struct WeekMainView: View {
 
     /// カードごとの地色（アイコン箱）。色だけに頼らずアイコン＋名前でも区別する（§6-5）。
     private func cardTint(_ v: CommandVariant) -> Color {
+        if v.late != nil { return YoseColor.kin }
         switch v.action {
         case .train(.ネタ作り), .train(.喫茶店で書く), .train(.ファミレスで書く): return YoseColor.enji   // 書く場所のアイコンは寄席の臙脂（紫は『間合い』の色なので使わない）
         case .train(.ネタ合わせ): return YoseColor.shu
