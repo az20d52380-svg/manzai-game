@@ -107,6 +107,9 @@ enum ChoiceEventData {
         case .partnerFever: return partnerFever
         case .lostNotebook: return lostNotebook
         case .yearEndLive: return yearEndLive
+        default:
+            // 時期別イベント（ChoiceEventStageData.swift・生成物）
+            return stageText(for: kind) ?? yearEndLive
         }
     }
 
@@ -277,16 +280,16 @@ enum ChoiceEventData {
             Advice(name: "谷口", text: "わかってる。でも緊張して、寝られないかもしれない"),
         ],
         choiceLabels: [
-            "A": "もう少しだけ稽古して帰る",
-            "B": "早めに帰って、よく寝る",
+            "A": "不安なので、もう少しだけ稽古して帰る",
+            "B": "やることはやったと信じて、早めに寝る",
         ],
         afterChoice: [
             "A": [
-                Advice(name: "俺", text: "もう一回だけやろう。そのほうが落ち着く"),
+                Advice(name: "俺", text: "不安だから、もう一回だけやろう。そのほうが落ち着く"),
                 Advice(name: "谷口", text: "うん。終わったら、すぐ帰ろう"),
             ],
             "B": [
-                Advice(name: "俺", text: "今日はもう帰ろう。ご飯食べて、早く寝る"),
+                Advice(name: "俺", text: "やることはやったよ。信じて、ご飯食べて早く寝よう"),
                 Advice(name: "谷口", text: "じゃあ明日、駅で"),
             ],
         ]
@@ -544,20 +547,20 @@ enum ChoiceEventData {
             Advice(name: nil, text: "稽古場。同期が辞めると聞いた日。"),
             Advice(name: "谷口", text: "あいつ、来月で辞めて地元に帰るんだって"),
             Advice(name: "俺", text: "そっか。寂しくなるね"),
-            Advice(name: "谷口", text: "商店街の手伝い、誰かに継いでほしいらしい。見送りもしないとね"),
+            Advice(name: "谷口", text: "商店街の手伝い、誰かに継いでほしいらしい。ちゃんと話もしないとね"),
         ],
         choiceLabels: [
-            "A": "商店街の手伝いを引き継ぐ",
-            "B": "二人で駅まで見送りに行く",
+            "A": "辞める決心を受け止めて、手伝いを引き継ぐ",
+            "B": "まだ辞めるなと、引き止めに行く",
         ],
         afterChoice: [
             "A": [
-                Advice(name: "俺", text: "{me}たちで継ごう。町の人にも顔を覚えてもらえる"),
+                Advice(name: "俺", text: "決めたことなら、受け止めるよ。手伝いは{me}たちで継ぐ"),
                 Advice(name: "谷口", text: "じゃあ決まり。しばらく忙しくなるね"),
             ],
             "B": [
-                Advice(name: "俺", text: "手伝いは断ろう。見送りは二人で行こう"),
-                Advice(name: "谷口", text: "そうだね。最後に、ちゃんとお礼を言いたい"),
+                Advice(name: "俺", text: "もう一年だけ、一緒に続けよう"),
+                Advice(name: "谷口", text: "……言いたかったこと、言えたね"),
             ],
         ]
     )
@@ -659,16 +662,16 @@ enum ChoiceEventData {
             Advice(name: "谷口", text: "もう少し粘ろうか。話したいこと、まだあるんだ"),
         ],
         choiceLabels: [
-            "A": "朝まで二人で話し込む",
-            "B": "今日は帰ってぐっすり寝る",
+            "A": "勢いのまま、朝まで話し込む",
+            "B": "浮かれずに、明日の頭で見直す",
         ],
         afterChoice: [
             "A": [
-                Advice(name: "俺", text: "朝まで付き合うよ。今日は話が尽きない"),
+                Advice(name: "俺", text: "この勢いのまま、朝まで話そう。今日は話が尽きない"),
                 Advice(name: "谷口", text: "よし。始発で帰ろうか"),
             ],
             "B": [
-                Advice(name: "俺", text: "今日は帰ろう。明日に響く"),
+                Advice(name: "俺", text: "浮かれすぎはよくない。明日の頭で見直そう"),
                 Advice(name: "谷口", text: "そうだね。よく寝たら、次の稽古もはかどるよ"),
             ],
         ]
@@ -715,17 +718,17 @@ enum ChoiceEventData {
             Advice(name: "谷口", text: "終電まで、まだちょっとあるよ。どうする"),
         ],
         choiceLabels: [
-            "A": "考えごとしながら一人で歩いて帰る",
-            "B": "駅前で牛丼を食べてから帰る",
+            "A": "悔しさを一人でかみしめて、歩いて帰る",
+            "B": "今日のことは忘れて、明日の話をして帰る",
         ],
         afterChoice: [
             "A": [
-                Advice(name: "俺", text: "{me}は歩いて帰る。少し一人で考えたい"),
-                Advice(name: "谷口", text: "そっか。あんまり考えすぎたらだめだよ"),
+                Advice(name: "俺", text: "悔しいから、歩いて帰る。今日は一人で考えたい"),
+                Advice(name: "谷口", text: "そっか。悔しいなら、今日はそれでいいよ"),
             ],
             "B": [
-                Advice(name: "俺", text: "牛丼食べて帰ろう。温かいものが食べたい"),
-                Advice(name: "谷口", text: "いいね。食べたら、ちょっとは元気が出るよね"),
+                Advice(name: "俺", text: "今日はもう忘れよう。牛丼を食べて、明日の話をしよう"),
+                Advice(name: "谷口", text: "いいね。明日のことを考えたら、元気が出るよ"),
             ],
         ]
     )
@@ -1028,8 +1031,8 @@ enum ChoiceEventData {
             Advice(name: "谷口", text: "駅前で手売りしたら、なんとかなるよ"),
         ],
         choiceLabels: [
-            "A": "週末、駅前でチケットを手売りする",
-            "B": "手売りはせず、残りを買い取る",
+            "A": "意地でも売り切ると決めて、駅前で手売りする",
+            "B": "見栄を張らず、売れ残りは正直に買い取る",
         ],
         afterChoice: [
             "A": [
@@ -1037,7 +1040,7 @@ enum ChoiceEventData {
                 Advice(name: "谷口", text: "がんばろう。知らない人に声をかけるの、初めてだよ"),
             ],
             "B": [
-                Advice(name: "俺", text: "今回は買い取ろう。立つ時間を稽古に回したい"),
+                Advice(name: "俺", text: "見栄は張らず、売れなかった分は正直に買い取ります"),
                 Advice(name: "中条", text: "分かった。じゃあ十枚、先に渡しておくね"),
                 Advice(name: "谷口", text: "空いた週末は、二人で稽古だね"),
             ],
@@ -1089,8 +1092,8 @@ enum ChoiceEventData {
             Advice(name: "谷口", text: "……石黒たち、先に行っちゃったね"),
         ],
         choiceLabels: [
-            "A": "番組を最後まで二人で見る",
-            "B": "テレビを消して、ネタ合わせをする",
+            "A": "素直に祝って、番組を最後まで二人で見る",
+            "B": "悔しさを燃料に、テレビを消してネタ合わせをする",
         ],
         afterChoice: [
             "A": [
@@ -1099,7 +1102,7 @@ enum ChoiceEventData {
             ],
             "B": [
                 Advice(name: "俺", text: "消そう。一本だけネタ合わせして、今日はもう寝よう"),
-                Advice(name: "谷口", text: "そうだね。石黒には、明日おめでとうって言うよ"),
+                Advice(name: "谷口", text: "……悔しいね。おめでとうは、明日言う"),
             ],
         ]
     )
@@ -1117,7 +1120,7 @@ enum ChoiceEventData {
         ],
         choiceLabels: [
             "A": "隣町の劇場に通って出る",
-            "B": "閉まっている間は公園で練習する",
+            "B": "劇場が開くまで、公園で自分たちだけでやる",
         ],
         afterChoice: [
             "A": [
