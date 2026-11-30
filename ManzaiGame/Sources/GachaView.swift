@@ -53,7 +53,7 @@ struct GachaView: View {
         .fullScreenCover(isPresented: $showRates) { GachaRatesView { showRates = false } }
         .confirmationDialog(confirmTitle, isPresented: Binding(get: { confirm != nil }, set: { if !$0 { confirm = nil } }), titleVisibility: .visible) {
             if let p = confirm {
-                Button(p == .free ? "無料で回す" : "回す（\(price(p))）") { run(p) }
+                Button(p == .free ? "無料で回す" : "購入して引く（\(price(p))）") { run(p) }
                 Button("提供割合を見る") { showRates = true }
                 Button("やめる", role: .cancel) {}
             }
@@ -69,7 +69,12 @@ struct GachaView: View {
                 Button("やめる", role: .cancel) {}
             }
         }
-        .task { store.clearMessage(); await store.refresh()}
+        .task {
+            store.clearMessage()
+            showUnseen()   // 落ちた後の再起動・旧版の未開封は、開いた時に結果を出す
+            await store.refresh()
+        }
+        .onChange(of: gacha.state.unseen) { _ in showUnseen() }
     }
 
     // MARK: ログインボーナス
@@ -107,30 +112,32 @@ struct GachaView: View {
     }
 
     // MARK: 回す
+    /// まだ見せていない購入の結果（と旧版の未開封）があれば出す
+    private func showUnseen() {
+        guard results.isEmpty else { return }
+        let r = gacha.openLegacyPaid() + gacha.takeUnseen()
+        if !r.isEmpty { results = r; Sound.play(.tap) }
+    }
     private func price(_ p: Plan) -> String {
         switch p {
-        case .paid1: return store.products[StoreIDs.ticket1]?.displayPrice ?? "\(GachaCatalog.price1)円"
-        case .paid10: return store.products[StoreIDs.ticket10]?.displayPrice ?? "\(GachaCatalog.price10)円"
+        case .paid1: return store.products[StoreIDs.ticket1]?.displayPrice ?? "¥\(GachaCatalog.price1)"
+        case .paid10: return store.products[StoreIDs.ticket10]?.displayPrice ?? "¥\(GachaCatalog.price10)"
         case .free: return "無料"
         }
     }
     private var confirmTitle: String {
         guard let p = confirm else { return "" }
-        return p == .free ? "無料券を1回分使って回します" : "\(p.count)回回します（\(price(p))）"
+        return p == .free ? "無料券を1回分使って回します" : "購入するとすぐ\(p.count)回引きます（\(price(p))）。引いた回数は残りません"
     }
 
     private var pullCard: some View {
         YoseKifudaCard {
             VStack(alignment: .leading, spacing: 10) {
                 Text("ガチャを回す").font(YoseFont.gothic(16, weight: .heavy)).foregroundStyle(YoseColor.sumi)
-                if s.paidPending > 0 {
-                    Button { run(nil) } label: { Text("未開封の\(s.paidPending)回を回す").frame(maxWidth: .infinity) }
-                        .buttonStyle(YoseButtonStyle(.primary, highlight: true))
-                }
                 HStack(spacing: 10) {
-                    Button { confirm = .paid1 } label: { Text("1回 \(price(.paid1))").frame(maxWidth: .infinity) }
+                    Button { confirm = .paid1 } label: { Text("1回引く（\(price(.paid1))）").frame(maxWidth: .infinity) }
                         .buttonStyle(YoseButtonStyle(.primary))
-                    Button { confirm = .paid10 } label: { Text("10回 \(price(.paid10))").frame(maxWidth: .infinity) }
+                    Button { confirm = .paid10 } label: { Text("10回引く（\(price(.paid10))）").frame(maxWidth: .infinity) }
                         .buttonStyle(YoseButtonStyle(.primary))
                 }
                 Button { confirm = .free } label: { Text("無料で回す（残り\(s.freeTickets)回）").frame(maxWidth: .infinity) }
@@ -142,23 +149,20 @@ struct GachaView: View {
         .disabled(busy)
     }
 
-    /// plan=nil は未開封の回数を回す
-    private func run(_ plan: Plan?) {
+    private func run(_ plan: Plan) {
         guard !busy else { return }
         busy = true
         Task {
             defer { busy = false }
             switch plan {
             case .free:
-                results = gacha.pull(count: 1)
+                results = gacha.pullFree()
+                if !results.isEmpty { Sound.play(.tap) }
             case .paid1, .paid10:
                 let id = plan == .paid1 ? StoreIDs.ticket1 : StoreIDs.ticket10
-                guard await store.purchase(id) else { return }
-                results = gacha.pull(count: gacha.state.availableTickets > 0 ? plan!.count : 0)
-            case nil:
-                results = gacha.pull(count: gacha.state.paidPending)
+                guard await store.purchase(id) else { return }   // 購入が済んだ時点で StoreManager が引いて保存している
+                showUnseen()
             }
-            if !results.isEmpty { Sound.play(.tap) }
         }
     }
 
