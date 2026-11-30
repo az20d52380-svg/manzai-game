@@ -60,7 +60,10 @@ struct TournamentResultView: View {
             FanReportData.voices(name: session.combiName, passed: r.passed, margin: r.margin,
                                  burst: r.burst == true || debugForceFanReport,
                                  salt: salt,
-                                 known: FanReportData.isKnown(year: summary.year, fame: session.state.fame), used: used)
+                                 known: FanReportData.isKnown(year: summary.year, fame: session.state.fame), used: used,
+                                 prelim: ["GP1回戦", "GP2回戦", "GP3回戦", "GP準々決勝", "HANA2回戦", "HANA準決勝"].contains(r.name),
+                                 finalYear: summary.year >= session.config.careerYears,
+                                 short: ["GP1回戦", "GP2回戦"].contains(r.name))
         }
     }
     /// 発火した山場ページ（準決敗退/敗者復活敗退のみ非空。Fable doc02・golden非干渉）
@@ -163,7 +166,7 @@ struct TournamentResultView: View {
                         if revealedReview {
                             washi(text: review.text, judge: review.judge, passed: r.passed)
                                 .transition(.opacity.combined(with: .offset(y: 10)))
-                            if !r.passed && Self.gpQualifierNames.contains(r.name) {   // §94 予選で落ちると相性が下がる（数字は出さない・ボケない）
+                            if !r.passed && (Self.gpQualifierNames.contains(r.name) || Self.hanaQualifierNames.contains(r.name)) {   // THE HANA の予選も同じ一言（オーナー 11/30・相性の扱いは変えない）   // §94 予選で落ちると相性が下がる（数字は出さない・ボケない）
                                 taniguchiLossLine
                                     .transition(.opacity)
                             }
@@ -175,6 +178,7 @@ struct TournamentResultView: View {
                             Button {
                                 guard nextArmed || !isFirstLap else { return }
                                 if r.passed && isHanaFinal {
+                                    guard !showHanaChamp else { return }   // 連打で優勝の音が二重に鳴らない（code_review_results_1117 低）
                                     Sound.play(.fanfare); Sound.play(.cheerBig)   // 頂GP 決勝の優勝と同じ音（優勝演出の画面は音を鳴らさない・code_review_1107e #1）
                                     withAnimation(Theme.Motion.r(.easeIn(duration: 0.2))) { showHanaChamp = true }
                                 }
@@ -500,9 +504,10 @@ struct TournamentResultView: View {
 
     /// §94 予選（1回戦〜準決勝）。敗者復活・決勝の負けでは相性は下がらない
     private static let gpQualifierNames: Set<String> = ["GP1回戦", "GP2回戦", "GP3回戦", "GP準々決勝", "GP準決勝"]
+    static let hanaQualifierNames: Set<String> = ["HANA1回戦", "HANA2回戦", "HANA準決勝"]
     private var taniguchiLossLine: some View {
         HStack(spacing: 8) {
-            Text("谷口").font(YoseFont.captionBold).foregroundStyle(YoseColor.kin)
+            Text(Names.partner).font(YoseFont.captionBold).foregroundStyle(YoseColor.kin)
                 .padding(.horizontal, 8).frame(height: 22).background(YoseColor.kuroUrushi)
             Text("……次、いこう").font(YoseFont.dialogueBody).foregroundStyle(YoseColor.sumi)
             Spacer(minLength: 0)
