@@ -62,6 +62,8 @@ public enum ChoiceEventKind: String, CaseIterable, Codable {   // Codable=中断
     case stageM12
     case stageM13
     case stageM14
+    case stageM15
+    case stageM16
     case stageM17
     case stageM18
     case stageM19

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """時期別イベント（docs/event_stages_design_1130_v0.md）の生成器。
-docs の下書き3本（mid 18本[M15・M16 除外]／rivals_seniors D1〜D8・S1〜S6／late N1〜N20）を読み、
+docs の下書き3本（mid 20本／rivals_seniors D1〜D8・S1〜S6／late N1〜N20）を読み、
   - GameCore/Sources/GameCore/ChoiceEventStages.swift（時期・発火条件・効果）
   - ManzaiGame/Sources/ChoiceEventStageData.swift（本文）
   - tools/event_stages_data.py（Python 正典側の同じ表）
@@ -30,11 +30,13 @@ sp("M6", *M)
 sp("M7", *M, pre_any=["M6", "M14"])
 sp("M8", *M)
 sp("M9", "mid", (7, 10), pre_all=["kouhaiInvite"])
-sp("M10", "mid", (8, 10), pre_all=["M9"])
+sp("M10", "mid", (8, 10), pre_all=["M9"], pre_none=["S3"])   # S3 と同じ話（浅見の初公演の受付）＝片方だけ
 sp("M11", "mid", (7, 10))
 sp("M12", *M, loss=True, win="never")
 sp("M13", *M, pre_all=["M8"])
 sp("M14", *M, loss=True)
+sp("M15", "mid", (7, 10))   # 以後の会話で{me}の結婚を前提にしない（結果は「挨拶に行った」まで）
+sp("M16", "mid", (7, 10))   # 相性の下限条件は未実装（仕様に minCompat 無し）
 sp("M17", *M)
 sp("M18", *M, compat_max=10)
 sp("M19", *M, fame=FAME)
@@ -43,7 +45,7 @@ sp("D1", "young", (1, 3)); sp("D2", "young", (2, 5), pre_all=["D1"]); sp("D3", "
 sp("D4", "mid", (6, 8), pre_all=["D3"]); sp("D5", "mid", (7, 10), pre_all=["D4"]); sp("D6", "mid", (8, 10), pre_all=["D5"])
 sp("D7", "veteran", (11, 13), pre_all=["D6"]); sp("D8", "veteran", (13, 15), pre_all=["D7"])
 sp("S1", "young", (1, 3)); sp("S2", "young", (2, 5), pre_all=["S1"])
-sp("S3", "mid", (6, 8), pre_all=["S2"]); sp("S4", "mid", (8, 10), pre_all=["S3"])
+sp("S3", "mid", (6, 8), pre_all=["S2"], pre_none=["M10"]); sp("S4", "mid", (8, 10), pre_all=["S3"])
 sp("S5", "veteran", (11, 13), pre_all=["S4"]); sp("S6", "veteran", (13, 15), pre_all=["S5"])
 for i in range(1, 17): sp(f"N{i}", "veteran", (11, 15))
 sp("N17", "veteran", (11, 15), win="just"); sp("N18", "veteran", (11, 15), win="lost")
@@ -69,7 +71,7 @@ SIM_KEY = {"brokeDrinkingInvite": "brokedrink", "senpaiMeishi": "meishi", "peerF
            "yearEndLive": "yearend"}
 
 # ---------------- 下書きの読み取り ----------------
-EXCLUDE = {"M15", "M16"}   # オーナー判断待ち（結婚・子ども）
+EXCLUDE = set()   # M15・M16 はオーナー決定 11/30 で採用
 HEAD = re.compile(r"^\*\*([MDSN]\d+) (.+?)\*\*(.*)$")
 
 def read_events():
@@ -345,7 +347,7 @@ def gen_py(evs):
 
 def main():
     evs = read_events()
-    assert len(evs) == 52, len(evs)
+    assert len(evs) == 54, len(evs)
     for e in evs: assert e["id"] in SPEC, e["id"]
     open(os.path.join(ROOT, "GameCore/Sources/GameCore/ChoiceEventStages.swift"), "w", encoding="utf-8").write(gen_core(evs))
     open(os.path.join(ROOT, "ManzaiGame/Sources/ChoiceEventStageData.swift"), "w", encoding="utf-8").write(gen_text(evs))

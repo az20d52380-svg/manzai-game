@@ -14,6 +14,6 @@ final class EventStages1130AppTests: XCTestCase {
             XCTAssertTrue(titles.insert(t.title).inserted, "\(k) の題が重なっている")
             XCTAssertEqual(Set(t.choiceLabels.keys), ["A", "B"])
         }
-        XCTAssertEqual(titles.count, 52)
+        XCTAssertEqual(titles.count, 54)
     }
 }

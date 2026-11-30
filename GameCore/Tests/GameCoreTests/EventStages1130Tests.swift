@@ -26,7 +26,7 @@ final class EventStages1130Tests: XCTestCase {
     }
 
     func testStageEventCountsAndAllInPool() {
-        XCTAssertEqual(ChoiceEventTable.stageEventKinds.count, 52)   // M18本（M15・M16 除外）＋D8＋S6＋N20
+        XCTAssertEqual(ChoiceEventTable.stageEventKinds.count, 54)   // M20本＋D8＋S6＋N20
         for k in ChoiceEventTable.stageEventKinds {
             XCTAssertTrue(k.isWeeklyRandom); XCTAssertTrue(k.isStageEvent)
             XCTAssertEqual(ChoiceEventTable.choices(for: k, config: config).count, 2, "\(k) は2択")
