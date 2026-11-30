@@ -178,6 +178,7 @@ struct EndingRecord: Codable, Equatable {
     var count: Int
     var firstSeenAt: Date
     var lastPartnerName: String
+    var lastComboKind: String?   // 見た時のコンビの形（旧データ＝nil＝男コンビ）。図鑑の読み返しの一人称・相方名に使う（表示のみ・code_review_endings_meta_1117 #1）
 }
 
 /// 1件の読み込みに失敗しても辞書全体は読めるようにする包み（失敗した件は nil）
@@ -209,10 +210,11 @@ enum EndingBook {
     }
 
     /// 見た終わりを記録（初回は日付を残し、以降は回数と相方の名前を更新）
-    static func record(_ id: EndingID, partner: String) {
+    static func record(_ id: EndingID, partner: String, kind: ComboKind = Names.kind) {
         var all = load()
-        if var r = all[id] { r.count += 1; r.lastPartnerName = partner; all[id] = r }
-        else { all[id] = EndingRecord(count: 1, firstSeenAt: Date(), lastPartnerName: partner) }
+        if var r = all[id] { r.count += 1; r.lastPartnerName = partner; r.lastComboKind = kind.rawValue; all[id] = r }
+        else { all[id] = EndingRecord(count: 1, firstSeenAt: Date(), lastPartnerName: partner, lastComboKind: kind.rawValue) }
+        guard !TrophyBook.debugSample("MZ_BOOKSEEN") else { return }   // 見本の表示中は書き戻さない（本体）
         // 書き戻しは今回の1件だけ差し替える：知らない番号（新しい版で増えた終わり）や読めない1件も、そのまま残す（candidate_review_1110b 低）
         var obj = GameSession.store.data(forKey: key)
             .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]
