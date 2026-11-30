@@ -10,7 +10,10 @@ import exp_money_after_merge_v0 as M
 import measure_band_reference_v1 as BR
 
 ABIL = ("sense", "idea", "expr", "chara")
-SCALE = {"E1": (0.3, 0.3), "E2": (0.5, 0.5), "E3": (0.0, 0.3), "E4": (0.3, 0.3)}   # (能力, 相性) の正の値の倍率
+SCALE = {"E1": (0.3, 0.3), "E2": (0.5, 0.5), "E3": (0.0, 0.3), "E4": (0.3, 0.3),
+         "F1": (0.15, 0.15), "F2": (0.2, 0.2), "F3": (0.0, 0.0)}   # (能力, 相性) の正の値の倍率
+STAM = {"F2": 0.5}   # 体力の正の値の倍率
+RATE9 = ("E4", "F1", "F2")   # 6年目以降の発生率 0.12→0.09
 
 def patch(var):
     if var not in SCALE: return
@@ -22,9 +25,10 @@ def patch(var):
             for a, v in sp[ch]["eff"]:
                 if v > 0 and a in ABIL: v *= ka
                 elif v > 0 and a == "compat": v *= kc
+                elif v > 0 and a == "stamina": v *= STAM.get(var, 1.0)
                 new.append((a, v))
             sp[ch]["eff"] = new
-    if var == "E4":
+    if var in RATE9:
         orig = C._app_week_event
         def w(s, year, week, stages, gp_alive):
             C.EVENT_RATE = 0.12 if year < C.ERA_MID_START else 0.09
