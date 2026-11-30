@@ -59,6 +59,7 @@
 		4671A140B09142E5B42D60D7 /* CharacterAvatars.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D03A44FF76B790D71E2681 /* CharacterAvatars.swift */; };
 		46CF8359E9EE6440505DC20E /* EndingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16007007DF00D086ECC94A4C /* EndingViews.swift */; };
 		47D12D77D92D87BBA4D04FCA /* YoseGameParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59C630B4C41CD6FADA83431 /* YoseGameParts.swift */; };
+		48FD0AEDE39AD96AAFB434E9 /* LateWorkTalk.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC09C66A8082E1F1D20444AD /* LateWorkTalk.swift */; };
 		4F1A708C4340C7CFE93D4F28 /* MZSpeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C425563187AB800E3E3CAF9 /* MZSpeed.swift */; };
 		503ABBC496CD986CDC932884 /* DialogueData.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1F100811789DF64591C427 /* DialogueData.swift */; };
 		5179064A2B5912376290FD3B /* AbilityUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A6B90BFC5A4AED3BFE09913 /* AbilityUpView.swift */; };
@@ -329,6 +330,7 @@
 		DA68AC6CD1C1D0C3A79BB435 /* se_transition.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = se_transition.mp3; sourceTree = "<group>"; };
 		DADF63CFDC2C3AC6F53F3AD4 /* LoadsTheme1109Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadsTheme1109Tests.swift; sourceTree = "<group>"; };
 		DBBC4BFE7F49C021AD57F4D7 /* CommandData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandData.swift; sourceTree = "<group>"; };
+		DC09C66A8082E1F1D20444AD /* LateWorkTalk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LateWorkTalk.swift; sourceTree = "<group>"; };
 		DDA3F978F5BBF0205DAF2742 /* FanReportPlaceholder1108Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanReportPlaceholder1108Tests.swift; sourceTree = "<group>"; };
 		DDE6F88FDDEC06B2068F2343 /* NotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookView.swift; sourceTree = "<group>"; };
 		DEAB942AD0DB2AB951504DBE /* MPLUSRounded1c-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MPLUSRounded1c-Bold.ttf"; sourceTree = "<group>"; };
@@ -436,6 +438,7 @@
 				915FB4D3357203506A4F5A67 /* IntroFlow.swift */,
 				F5D08F932A4334F422E73881 /* JudgeData.swift */,
 				F6A618381798F759B9F5580F /* Juice.swift */,
+				DC09C66A8082E1F1D20444AD /* LateWorkTalk.swift */,
 				0419DEBBB5870F13F4CCB037 /* ManzaiGameApp.swift */,
 				B7DF85596F9C0B35A83AC7E1 /* MeetingKind.swift */,
 				B0E3F060B3BD1C022EB88F6C /* Meta.swift */,
@@ -776,6 +779,7 @@
 				5BADE503B455BBE21D888C20 /* IntroFlow.swift in Sources */,
 				6B0231312E498F6023B914D2 /* JudgeData.swift in Sources */,
 				4340CE1B5B2F1D0D2E931667 /* Juice.swift in Sources */,
+				48FD0AEDE39AD96AAFB434E9 /* LateWorkTalk.swift in Sources */,
 				4F1A708C4340C7CFE93D4F28 /* MZSpeed.swift in Sources */,
 				54AEEB5805E21D970D9266D8 /* ManzaiGameApp.swift in Sources */,
 				7925116C6D907BF9D2036CEE /* MeetingKind.swift in Sources */,

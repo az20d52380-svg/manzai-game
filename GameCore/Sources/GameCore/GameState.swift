@@ -132,6 +132,8 @@ public struct GameState: Codable {
     public var soloCount: Int? = nil
     /// ネタ番組：冠番組の話を済ませたか
     public var tvKanmuri: Bool? = nil
+    /// ネタ番組に出た回数（表示用・初めて呼ばれた時の会話を分ける）
+    public var tvAppearances: Int? = nil
 
     /// metaPoints＝周回の点（0＝1周目＝今と同一）。0 より大きければ結成時の周回ボーナス（経験点・所持金・相性）を足す。
     /// Python: sim_career.new_state(meta_points=) → apply_meta_start（型1 → 相性 → 頂点の経験点 の順）

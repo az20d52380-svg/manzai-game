@@ -223,8 +223,19 @@ struct WeekMainView: View {
         .overlay {
             if let m = session.theaterNotice, injuryNotice == nil, session.pendingChoiceEvent == nil, !showEvent, !burstHold, pulledID == nil, rent == nil {
                 YoseModal(title: m.title, primaryTitle: "わかった", primaryAction: { session.dismissTheaterNotice() }, cancelTitle: nil) {
-                    Text(m.body).font(YoseFont.gothic(15, weight: .bold)).foregroundStyle(YoseColor.sumi)
-                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(m.body).font(YoseFont.gothic(15, weight: .bold)).foregroundStyle(YoseColor.sumi)
+                            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        // 場面の短い会話（LateWorkTalk・表示専用）
+                        ForEach(Array(m.talk.enumerated()), id: \.offset) { _, line in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(line.name ?? "").font(YoseFont.gothic(12, weight: .bold)).foregroundStyle(YoseColor.shu)
+                                Text(line.text).font(YoseFont.gothic(14)).foregroundStyle(YoseColor.sumi)
+                                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                    }
                 }
             }
         }

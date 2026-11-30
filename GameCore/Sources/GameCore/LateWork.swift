@@ -326,7 +326,7 @@ public enum LateWork {
             s.soloDoneYear = year; s.soloCount = (s.soloCount ?? 0) + 1
             s.soloPlanYear = nil; s.soloVenue = nil; s.soloPrep = nil
         case .tv(let k):
-            if k { s.tvKanmuri = true }
+            if k { s.tvKanmuri = true } else { s.tvAppearances = (s.tvAppearances ?? 0) + 1 }
         case .soloDecide(let v): soloDecide(&s, venue: v, year: year)
         }
     }

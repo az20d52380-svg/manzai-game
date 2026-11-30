@@ -113,7 +113,7 @@ final class GameSession {
     private var inviteIdea = false
     // --- 劇場・営業・単独ライブ・ネタ番組（LateWork・状態は GameState の Optional・抽選は年週から決まる別乱数＝本編/UI乱数とも非消費） ---
     /// 劇場バトル・本劇場・出番の結果の知らせ（週メインで1回だけモーダル表示）
-    private(set) var theaterNotice: (title: String, body: String)?
+    private(set) var theaterNotice: (title: String, body: String, talk: [Advice])?
     private var lastLateKey = -1
     func dismissTheaterNotice() { theaterNotice = nil }
     private var lateSeed: UInt64 { runner.inviteSeed ?? 424242 }
@@ -132,6 +132,15 @@ final class GameSession {
             LateWork.polishBest(&s, gain: plan.polish)
         }
         return s
+    }
+    /// 劇場・単独・ネタ番組のお知らせに添える会話（LateWorkTalk・乱数なし・salt＝年×100＋週）
+    private func lateTalk(_ a: LateAction, state s: GameState, salt: Int) -> [Advice] {
+        switch a {
+        case .theater(let h): return h ? LateWorkTalk.highlight(tier: LateWork.highlightTier(s), salt: salt) : []
+        case .soloDecide(let v): return LateWorkTalk.soloDecide(venue: v)
+        case .soloShow: return LateWorkTalk.soloShow(LateWorkTalk.soloOutcome(s), salt: salt)
+        case .tv(let k): return LateWorkTalk.tv(kanmuri: k, first: (s.tvAppearances ?? 0) == 0, salt: salt)
+        }
     }
     /// 単独ライブ：会場を決める（この週は相方と打ち合わせ。準備は稽古を4回）
     func decideSolo(venue: Int) { choose(.rest(.完全休養), late: .soloDecide(venue: venue)) }
@@ -435,11 +444,12 @@ final class GameSession {
         weekBanter = nil          // 週頭の掛け合いも行動で失効（次週の抽選は pump 側）
         let lateY = runner.year
         if let late, let plan = LateWork.plan(late, state: state) {
+            let talk = lateTalk(late, state: state, salt: lateY * 100 + week)   // 会話は効果を足す前の状態で決める（表示専用）
             // 劇場・単独本番・ネタ番組：効果を別経路で解決（本編の乱数は引かない）。印は先に付ける
             runner.mutateLate { LateWork.markDone(late, &$0, year: lateY) }
             categoryLog[week] = .offer
             phase = runner.resolveEffects(plan.effects, polish: plan.polish)
-            theaterNotice = (plan.title, plan.lines.joined(separator: "\n"))
+            theaterNotice = (plan.title, plan.lines.joined(separator: "\n"), talk)
         } else {
             phase = runner.resolveAction(action)
             if case .train = action, runner.lastTrainingDone != nil, runner.state.soloPlanYear == lateY {
@@ -697,7 +707,8 @@ final class GameSession {
         guard key != lastLateKey else { return }
         lastLateKey = key
         let y = year, w = week, cfg = config, seed = lateSeed   // runner を書き換えるクロージャの中で self.runner を読まない（排他違反）
-        var notice: (String, String)?
+        var notice: (String, String, [Advice])?
+        let salt = y * 100 + w
         let lastGP = yearHistory.last?.roundsPassed ?? 0
         var battle: TheaterBattleResult?
         var promoted = false
@@ -711,18 +722,21 @@ final class GameSession {
         }
         if promoted {
             let vet = runner.state.theaterVeteran == true
-            notice = ("本劇場へ", "\(LateWork.mainTheaterName)から声がかかった。" + (vet ? "若手劇場のレギュラーだった分、出番は多めになる。" : "ここからは寄席の舞台に立つ。"))
+            notice = ("本劇場へ", "\(LateWork.mainTheaterName)から声がかかった。" + (vet ? "若手劇場のレギュラーだった分、出番は多めになる。" : "ここからは寄席の舞台に立つ。"),
+                      LateWorkTalk.mainTheater(veteran: vet))
         }
         if let b = battle {
+            let talk = LateWorkTalk.battle(b.kind, before: b.before, salt: salt)
             switch b.kind {
-            case .entered: notice = ("劇場バトル", "\(LateWork.youngTheaterName)のオーディションに受かった。まずは控えから。")
-            case .promoted: notice = ("劇場バトル", "レギュラーに上がった。これから劇場の出番に立てる。")
-            case .demoted: notice = ("劇場バトル", "レギュラーから控えに戻った。ネタを磨き直そう。")
-            case .stayed, .missed: break
+            case .entered: notice = ("劇場バトル", "\(LateWork.youngTheaterName)のオーディションに受かった。まずは控えから。", talk)
+            case .promoted: notice = ("劇場バトル", "レギュラーに上がった。これから劇場の出番に立てる。", talk)
+            case .demoted: notice = ("劇場バトル", "レギュラーから控えに戻った。ネタを磨き直そう。", talk)
+            case .stayed: notice = ("劇場バトル", b.before >= 2 ? "レギュラーのまま残った。" : "今回も控えのまま。", talk)
+            case .missed: notice = ("劇場バトル", "\(LateWork.youngTheaterName)のオーディションは、今回は通らなかった。", talk)
             }
         }
         state = runner.state
-        if let n = notice { theaterNotice = (n.0, n.1) }
+        if let n = notice { theaterNotice = (n.0, n.1, n.2) }
         // 営業：本編の抽選でオファーが無かった週に、劇場の段と知名度で別抽選して足す
         if case .freeAction(let o) = phase, o == nil, let eigyo = LateWork.eigyoOffer(config: cfg) {
             var g = LateWork.rng(seed: lateSeed, year: y, week: w, salt: 1)
@@ -1642,6 +1656,13 @@ final class GameSession {
         }
         state = runner.state
         lastLateKey = year * 100 + week
+        // 会話つきのお知らせを直接出す（MZ_LATE=n_tori｜n_red｜n_battle）
+        switch mode {
+        case "n_tori": theaterNotice = ("寄席の出番", "\(LateWork.mainTheaterName)の出番順はトリ。\n最後を任された。客席が静かに待っている。", LateWorkTalk.tori[1])
+        case "n_red": theaterNotice = ("単独ライブ", "中劇場で単独ライブ。客は95人。\n客席は寂しかった。", LateWorkTalk.soloRed[0])
+        case "n_battle": theaterNotice = ("劇場バトル", "レギュラーから控えに戻った。ネタを磨き直そう。", LateWorkTalk.demoted[1])
+        default: break
+        }
     }
     /// 目視用：頂GP の予選で落ちた扱いにする（runner のスナップショットの gpAlive だけ下ろして戻す・乱数非消費）
     func debugMarkGPLost() {
