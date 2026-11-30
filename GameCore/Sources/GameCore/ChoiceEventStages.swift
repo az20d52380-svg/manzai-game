@@ -265,13 +265,13 @@ extension ChoiceEventTable {
             ]
         case .stageM17:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 2), .compat(-1)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 2)]),
                 ChoiceEventChoice(id: "B", effects: [.stamina(5), .ability(.メンタル, -1)]),
             ]
         case .stageM18:
             return [
                 ChoiceEventChoice(id: "A", effects: [.compat(0), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.stamina(5), .compat(-1)]),
+                ChoiceEventChoice(id: "B", effects: [.stamina(5)]),
             ]
         case .stageM19:
             return [
@@ -451,7 +451,7 @@ extension ChoiceEventTable {
         case .stageN20:
             return [
                 ChoiceEventChoice(id: "A", effects: [.compat(0), .ability(.メンタル, 1), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .compat(-1)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1)]),
             ]
         default: return []
         }
