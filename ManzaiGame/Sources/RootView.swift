@@ -93,6 +93,7 @@ struct RootView: View {
             let smoke = ProcessInfo.processInfo.environment["MZ_SMOKE"]
             let ui = ProcessInfo.processInfo.environment["MZ_UI"]
             let endingHook = ProcessInfo.processInfo.environment["MZ_ENDING"] != nil
+            if ProcessInfo.processInfo.environment["MZ_GACHA_UNSEEN"] != nil { GachaStore.shared.purchaseAndPull(txID: "dbg_unseen", count: 1) }   // 落ちた後の知らせ（ホームの帯）の目視用
             if smoke != nil || ui != nil || endingHook { started = true }
             if smoke == "selftest" { GameSession.debugSelfTest(); return }
             if smoke == "actiontrace" { GameSession.debugActionTrace(); return }
@@ -340,7 +341,7 @@ struct RootView: View {
                 case "preTournamentEve": kind = .preTournamentEve
                 case "tsuukaBreak": kind = .tsuukaBreak
                 case "earlyFormality": kind = .earlyFormality
-                default:     kind = .brokeDrinkingInvite
+                default:     kind = ChoiceEventKind(rawValue: ProcessInfo.processInfo.environment["MZ_EV"] ?? "") ?? .brokeDrinkingInvite   // 新しい出来事は名前で直行（MZ_EV=stageD5 等）
                 }
                 // MZ_EVWEEK=n：n 週休んでから出す（styleTalk・weekend は週で文面の型が変わる＝ChoiceEventData.text(for:year:week:)）
                 if let n = ProcessInfo.processInfo.environment["MZ_EVWEEK"].flatMap(Int.init), n > 0 { session.debugFreeWeeks(n, .rest(.完全休養)) }
