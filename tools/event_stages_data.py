@@ -186,7 +186,7 @@ STAGE_EVENTS = {
         A=dict(eff=[('fame', 1.0), ('compat', 0.0), ('stamina', -10.0)], cost=0),
         B=dict(eff=[('idea', 0.0), ('mental', -1.0), ('stamina', -10.0)], cost=0),
     ),
-    "s4": dict(era="mid", y=(8, 10), pre_all=['s3'], pre_any=[], pre_none=[],
+    "s4": dict(era="mid", y=(8, 10), pre_all=[], pre_any=['s3', 'm10'], pre_none=[],
         fame=0, compat_max=None, loss=False, win="any",
         A=dict(eff=[('mental', 1.0), ('compat', 0.0)], cost=0),
         B=dict(eff=[('mental', 2.0), ('money', -3000)], cost=3000),

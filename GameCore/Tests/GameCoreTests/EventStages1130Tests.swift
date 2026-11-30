@@ -57,6 +57,10 @@ final class EventStages1130Tests: XCTestCase {
         XCTAssertFalse(fire(.stageD4, year: 9, fired: [.stageD3]), "D4 は6〜8年目")
         XCTAssertFalse(fire(.stageS3, year: 6, fired: [.stageS1]))
         XCTAssertTrue(fire(.stageS3, year: 6, fired: [.stageS2]))
+        // S4 は S3 か M10（どちらも同じ話＝片方だけ）を見た人が進める
+        XCTAssertTrue(fire(.stageS4, year: 8, fired: [.stageS3]))
+        XCTAssertTrue(fire(.stageS4, year: 8, fired: [.stageM10]), "M10 を見た人も S4 に進める")
+        XCTAssertFalse(fire(.stageS4, year: 8, fired: [.stageS2]))
         XCTAssertTrue(fire(.stageD8, year: 14, fired: [.stageD7]))
         XCTAssertFalse(fire(.stageD8, year: 12, fired: [.stageD7]), "D8 は13年目以降")
         // 後輩の連作の入口は既存イベント kouhaiInvite を見た人

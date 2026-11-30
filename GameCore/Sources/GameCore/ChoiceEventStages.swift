@@ -129,7 +129,7 @@ extension ChoiceEventKind {
         case .stageS3:
             return StageEventSpec(eras: [.mid], yearMin: 6, yearMax: 8, prereqAll: [.stageS2], prereqAny: [], prereqNone: [.stageM10], minFame: 0, maxCompat: nil, needsLoss: false, win: .any)
         case .stageS4:
-            return StageEventSpec(eras: [.mid], yearMin: 8, yearMax: 10, prereqAll: [.stageS3], prereqAny: [], prereqNone: [], minFame: 0, maxCompat: nil, needsLoss: false, win: .any)
+            return StageEventSpec(eras: [.mid], yearMin: 8, yearMax: 10, prereqAll: [], prereqAny: [.stageS3, .stageM10], prereqNone: [], minFame: 0, maxCompat: nil, needsLoss: false, win: .any)
         case .stageS5:
             return StageEventSpec(eras: [.veteran], yearMin: 11, yearMax: 13, prereqAll: [.stageS4], prereqAny: [], prereqNone: [], minFame: 0, maxCompat: nil, needsLoss: false, win: .any)
         case .stageS6:

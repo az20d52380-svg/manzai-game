@@ -45,7 +45,7 @@ sp("D1", "young", (1, 3)); sp("D2", "young", (2, 5), pre_all=["D1"]); sp("D3", "
 sp("D4", "mid", (6, 8), pre_all=["D3"]); sp("D5", "mid", (7, 10), pre_all=["D4"]); sp("D6", "mid", (8, 10), pre_all=["D5"])
 sp("D7", "veteran", (11, 13), pre_all=["D6"]); sp("D8", "veteran", (13, 15), pre_all=["D7"])
 sp("S1", "young", (1, 3)); sp("S2", "young", (2, 5), pre_all=["S1"])
-sp("S3", "mid", (6, 8), pre_all=["S2"], pre_none=["M10"]); sp("S4", "mid", (8, 10), pre_all=["S3"])
+sp("S3", "mid", (6, 8), pre_all=["S2"], pre_none=["M10"]); sp("S4", "mid", (8, 10), pre_any=["S3", "M10"])
 sp("S5", "veteran", (11, 13), pre_all=["S4"]); sp("S6", "veteran", (13, 15), pre_all=["S5"])
 for i in range(1, 17): sp(f"N{i}", "veteran", (11, 15))
 sp("N17", "veteran", (11, 15), win="just"); sp("N18", "veteran", (11, 15), win="lost")
