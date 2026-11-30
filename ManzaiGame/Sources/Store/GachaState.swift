@@ -44,18 +44,31 @@ struct PullResult: Equatable {
     let shardsGained: Int
 }
 
+/// 購入と同時に引いた1回分の結果（取引IDごとに保存＝落ちた後の再表示と二重抽選の防止に使う）
+struct PaidPull: Codable, Equatable {
+    let outfit: String
+    let isNew: Bool
+    let shards: Int
+    init(_ r: PullResult) { outfit = r.outfit.rawValue; isNew = r.isNew; shards = r.shardsGained }
+    var result: PullResult? { StageOutfit(rawValue: outfit).map { PullResult(outfit: $0, isNew: isNew, shardsGained: shards) } }
+}
+
 struct GachaState: Codable, Equatable {
     var owned: Set<String> = []        // ガチャで出た衣装（standard/黒紋付は含めない）
     var freeTickets = 1                // 無料の回数（新規は「はじめての1回」分の1回を最初から持つ。以後はログインボーナスで貯まる）
     var ledger: [String: Int] = [:]    // 購入の台帳：取引ID→付与した回数（合流は和集合＝別端末の購入が消えない・同じIDは二重に付かない）。旧データの分は固定ID "legacy" 1件
     static let legacyID = "legacy"
+    /// 購入と同時に引いた結果：取引ID→出た衣装（有料の券は残高にしない＝買ったその場で引く。11/30 オーナー決定）。合流は和集合
+    var instant: [String: [PaidPull]] = [:]
+    /// 引いたが、まだ画面で見せていない取引ID（落ちた直後の再起動で結果を出す用）。端末ごとの値＝合流では自分の側だけ採る
+    var unseen: Set<String> = []
     var paidCredited: Int { ledger.values.reduce(0, +) }   // 付与の累計＝台帳の合計
     var paidOpened = 0                 // 購入分を開封（回した）回数の累計（増えるだけ）
-    /// 買ったが、まだ回していない回数＝付与−開封（旧データは付与＝旧の未開封・開封＝0 に移す）。代入は付与側で合わせる
+    /// 旧版で買って未開封のまま残っている回数（即時抽選の取引は含めない）＝付与−開封。新しい購入では常に0（起動時に自動で開ける）。代入はテスト・移行用
     var paidPending: Int {
-        get { max(0, paidCredited - paidOpened) }
+        get { max(0, ledger.filter { instant[$0.key] == nil }.values.reduce(0, +) - paidOpened) }
         set {   // テスト・移行用：未開封が newValue になるよう、固定IDの行で合わせる
-            let others = ledger.filter { $0.key != "_set" }.values.reduce(0, +)
+            let others = ledger.filter { $0.key != "_set" && instant[$0.key] == nil }.values.reduce(0, +)
             ledger["_set"] = max(0, paidOpened + max(0, newValue) - others)
         }
     }
@@ -67,12 +80,12 @@ struct GachaState: Codable, Equatable {
 
     init() {}
     private enum CodingKeys: String, CodingKey {
-        case owned, freeTickets, paidPending, paidCredited, paidOpened, ledger, shards, pity, totalPulls, loginStamps, lastLoginDay, creditedTx
+        case owned, instant, unseen, freeTickets, paidPending, paidCredited, paidOpened, ledger, shards, pity, totalPulls, loginStamps, lastLoginDay, creditedTx
     }
     func encode(to e: Encoder) throws {
         var c = e.container(keyedBy: CodingKeys.self)
         try c.encode(owned, forKey: .owned); try c.encode(freeTickets, forKey: .freeTickets)
-        try c.encode(ledger, forKey: .ledger); try c.encode(paidOpened, forKey: .paidOpened)
+        try c.encode(ledger, forKey: .ledger); try c.encode(instant, forKey: .instant); try c.encode(unseen, forKey: .unseen); try c.encode(paidOpened, forKey: .paidOpened)
         try c.encode(shards, forKey: .shards); try c.encode(pity, forKey: .pity); try c.encode(totalPulls, forKey: .totalPulls)
         try c.encode(loginStamps, forKey: .loginStamps); try c.encode(lastLoginDay, forKey: .lastLoginDay)
     }
@@ -86,6 +99,8 @@ struct GachaState: Codable, Equatable {
         loginStamps = try c.decodeIfPresent(Int.self, forKey: .loginStamps) ?? 0
         lastLoginDay = try c.decodeIfPresent(String.self, forKey: .lastLoginDay) ?? ""
         paidOpened = try c.decodeIfPresent(Int.self, forKey: .paidOpened) ?? 0
+        instant = try c.decodeIfPresent([String: [PaidPull]].self, forKey: .instant) ?? [:]
+        unseen = try c.decodeIfPresent(Set<String>.self, forKey: .unseen) ?? []
         if let l = try c.decodeIfPresent([String: Int].self, forKey: .ledger) {
             ledger = l
         } else {   // 旧形式：未開封の数（または付与の累計）と取引IDの一覧 → 台帳へ（旧の分は固定ID 1件）
@@ -103,6 +118,11 @@ struct GachaState: Codable, Equatable {
     /// 1回分を引く（券は無料→有料の順に使う）。券が無ければ nil
     mutating func pullOne<G: RandomNumberGenerator>(_ g: inout G) -> PullResult? {
         if freeTickets > 0 { freeTickets -= 1 } else if paidPending > 0 { paidOpened += 1 } else { return nil }
+        return resolveDraw(&g)
+    }
+
+    /// 券の消費なしで1回分の結果を確定する（かけら・天井・所有を更新）
+    private mutating func resolveDraw<G: RandomNumberGenerator>(_ g: inout G) -> PullResult {
         let outfit = (totalPulls == 0) ? Self.drawFirst(&g) : Self.draw(&g)   // 初回ガチャ【仮】：最初の1回は特別が必ず出る
         totalPulls += 1
         pity += 1
@@ -167,7 +187,31 @@ struct GachaState: Codable, Equatable {
         return true
     }
 
-    // MARK: 購入の付与
+    // MARK: 購入してその場で引く（有料の券は残高にしない）
+    /// 購入の取引を1度だけ引く。取引IDが既に台帳にあれば nil（二重に引かない）。無料の券は使わない。結果は取引IDで保存し、まだ見せていない印を付ける
+    mutating func purchaseAndPull<G: RandomNumberGenerator>(txID: String, count: Int, _ g: inout G) -> [PullResult]? {
+        guard ledger[txID] == nil, count > 0 else { return nil }
+        ledger[txID] = count
+        let rs = (0..<count).map { _ in resolveDraw(&g) }
+        instant[txID] = rs.map(PaidPull.init)
+        unseen.insert(txID)
+        return rs
+    }
+    /// まだ見せていない結果を取り出して、見せた印にする
+    mutating func takeUnseen() -> [PullResult] {
+        let rs = unseen.sorted().flatMap { instant[$0] ?? [] }.compactMap(\.result)
+        unseen = []
+        return rs
+    }
+    /// 旧版で買って未開封の分を、有料分だけで全部引く（無料の券は使わない）
+    mutating func openLegacyPaid<G: RandomNumberGenerator>(_ g: inout G) -> [PullResult] {
+        let n = paidPending
+        guard n > 0 else { return [] }
+        paidOpened += n
+        return (0..<n).map { _ in resolveDraw(&g) }
+    }
+
+    // MARK: 購入の付与（旧版の台帳。新しい購入は purchaseAndPull を使う）
     /// 取引IDごとに1度だけ回数を足す（Transaction.updates の再配信で二重に付かない）
     @discardableResult
     mutating func credit(txID: String, count: Int) -> Bool {
@@ -192,6 +236,7 @@ struct GachaState: Codable, Equatable {
         if login.lastLoginDay > newer.lastLoginDay, login.loginStamps < newer.loginStamps { m.freeTickets += 1 }
         for (k, v) in o.ledger { m.ledger[k] = max(m.ledger[k] ?? 0, v) }   // 台帳は和集合
         m.paidOpened = max(paidOpened, o.paidOpened)
+        for (k, v) in o.instant where m.instant[k] == nil { m.instant[k] = v }   // 引いた結果も和集合（unseen は自分の側のまま）
         return m
     }
 }

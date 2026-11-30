@@ -132,6 +132,7 @@
 		B5EB5015E1C22829A333B281 /* FanReportPlaceholder1108Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDA3F978F5BBF0205DAF2742 /* FanReportPlaceholder1108Tests.swift */; };
 		B5FF297729B861895AB02480 /* FinalsPresentationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 599065030751D5F2DB350459 /* FinalsPresentationView.swift */; };
 		B72677A6EA7E5081CA546D98 /* AdProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E215A1A530CA3FBC2B0257 /* AdProvider.swift */; };
+		B86457FFAFF67AC7144839D2 /* GachaInstantTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBF8C1E1A7BBF9AB3BD4B37 /* GachaInstantTests.swift */; };
 		BA83A560E5013717971797FB /* SessionGap1025dTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED386E53ADABC8770DF122E4 /* SessionGap1025dTests.swift */; };
 		BB02DEED0D8FB7F6D961745C /* se_cursor.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2479B3303C35A9B094342137 /* se_cursor.mp3 */; };
 		BBBE44D86DED0FD7E6AB7A55 /* se_laugh_small.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 51C23F3FD0E280B988905E04 /* se_laugh_small.mp3 */; };
@@ -356,6 +357,7 @@
 		FA673092EEA63EF1E2CC53DF /* TrophyHana1107Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyHana1107Tests.swift; sourceTree = "<group>"; };
 		FA7AD058E3ABD3F4D7ACFD3B /* bgm_tension.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bgm_tension.mp3; sourceTree = "<group>"; };
 		FC0D64B78A7BDA0CD115C00F /* BanterNoStage1118Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BanterNoStage1118Tests.swift; sourceTree = "<group>"; };
+		FFBF8C1E1A7BBF9AB3BD4B37 /* GachaInstantTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GachaInstantTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -543,6 +545,7 @@
 				F70CCE97139F3BD444AD9E69 /* FanReportContext1118Tests.swift */,
 				AF4E172B7590A70A72EAE6F8 /* FanReportKnownOnly1109Tests.swift */,
 				DDA3F978F5BBF0205DAF2742 /* FanReportPlaceholder1108Tests.swift */,
+				FFBF8C1E1A7BBF9AB3BD4B37 /* GachaInstantTests.swift */,
 				9553B9FAC5990B038E2417AA /* GachaRatesPage1107Tests.swift */,
 				02D4C1B21E1D9D3943E6AB9C /* GachaTests.swift */,
 				1B4CF30B342B9B5FE0EFF6B2 /* GameSessionCoverage1111Tests.swift */,
@@ -841,6 +844,7 @@
 				B10B689EBE0A800414556626 /* FanReportContext1118Tests.swift in Sources */,
 				2359A092B0C587ADFC706F5D /* FanReportKnownOnly1109Tests.swift in Sources */,
 				B5EB5015E1C22829A333B281 /* FanReportPlaceholder1108Tests.swift in Sources */,
+				B86457FFAFF67AC7144839D2 /* GachaInstantTests.swift in Sources */,
 				237774A82CCB356B070CD9A7 /* GachaRatesPage1107Tests.swift in Sources */,
 				E0993B0616427A13EC1A21EA /* GachaTests.swift in Sources */,
 				1754A68E95CA0433A21AF49B /* GameSessionCoverage1111Tests.swift in Sources */,
