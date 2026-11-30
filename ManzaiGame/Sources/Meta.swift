@@ -38,7 +38,7 @@ enum TrophyID: String, CaseIterable, Identifiable {
         case .t15: "満身創痍のセンターマイク"
         case .t16: "どん底からの声援"
         case .t17: "決勝の照明"
-        case .t18: "十年選手"
+        case .t18: "15年走り切る"   // 11/30 オーナー（旧：十年選手）
         case .t19: "雨天決行"
         case .t20: "玉座奪還"
         case .t21: "敗者復活の奇跡"
