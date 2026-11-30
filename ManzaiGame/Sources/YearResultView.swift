@@ -500,10 +500,10 @@ struct YearResultView: View {
                     HStack(spacing: 10) { retire; goOn }
                     VStack(spacing: 8) { retire; goOn }
                 }
-                // 【候補・code_review_1107f #1】押し間違いでこの周が終わらないように1段確かめる
-                .confirmationDialog("ここで勇退しますか？", isPresented: $confirmRetire, titleVisibility: .visible) {
+                // 押し間違いでこの周が終わらないように1段確かめる（オーナー 11/30・code_review_1107f #1）
+                .alert("ここで勇退しますか？", isPresented: $confirmRetire) {
                     Button("勇退する", role: .destructive, action: onRetire)
-                    Button("もどる", role: .cancel) {}
+                    Button("もどる", role: .cancel) {}   // alert は両方のボタンが見える（confirmationDialog は iPhone で「もどる」が隠れた）
                 } message: {
                     Text("ここで終わります。このコンビの続きは遊べません。")
                 }
