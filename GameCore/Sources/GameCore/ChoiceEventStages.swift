@@ -192,7 +192,7 @@ extension ChoiceEventTable {
         case .stageM3:
             return [
                 ChoiceEventChoice(id: "A", effects: [.fame(1), .compat(-1)]),
-                ChoiceEventChoice(id: "B", effects: [.compat(1), .stamina(5)]),
+                ChoiceEventChoice(id: "B", effects: [.compat(0), .stamina(5)]),
             ]
         case .stageM4:
             return [
@@ -212,36 +212,36 @@ extension ChoiceEventTable {
         case .stageM7:
             return [
                 ChoiceEventChoice(id: "A", effects: [.money(-10000), .ability(.メンタル, 1)], gate: { $0.money >= 10000 }),
-                ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, -1), .compat(1)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, -1), .compat(0)]),
             ]
         case .stageM8:
             return [
                 ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1)]),
-                ChoiceEventChoice(id: "B", effects: [.compat(1), .stamina(5)]),
+                ChoiceEventChoice(id: "B", effects: [.compat(0), .stamina(5)]),
             ]
         case .stageM9:
             return [
                 ChoiceEventChoice(id: "A", effects: [.fame(1), .money(-5000)], gate: { $0.money >= 5000 }),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .stamina(-5)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .stamina(-5)]),
             ]
         case .stageM10:
             return [
-                ChoiceEventChoice(id: "A", effects: [.compat(1), .stamina(-10)]),
+                ChoiceEventChoice(id: "A", effects: [.compat(0), .stamina(-10)]),
                 ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .money(-5000)], gate: { $0.money >= 5000 }),
             ]
         case .stageM13:
             return [
                 ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1)]),
-                ChoiceEventChoice(id: "B", effects: [.compat(1), .stamina(-5)]),
+                ChoiceEventChoice(id: "B", effects: [.compat(0), .stamina(-5)]),
             ]
         case .stageM11:
             return [
                 ChoiceEventChoice(id: "A", effects: [.fame(1), .stamina(-10)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .stamina(-5)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .stamina(-5)]),
             ]
         case .stageM12:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 1), .stamina(-10)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 0), .stamina(-10)]),
                 ChoiceEventChoice(id: "B", effects: [.stamina(10), .ability(.メンタル, 1)]),
             ]
         case .stageM14:
@@ -256,58 +256,58 @@ extension ChoiceEventTable {
             ]
         case .stageM18:
             return [
-                ChoiceEventChoice(id: "A", effects: [.compat(1), .stamina(-5)]),
+                ChoiceEventChoice(id: "A", effects: [.compat(0), .stamina(-5)]),
                 ChoiceEventChoice(id: "B", effects: [.stamina(5), .compat(-1)]),
             ]
         case .stageM19:
             return [
                 ChoiceEventChoice(id: "A", effects: [.fame(1), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .stamina(-5)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .stamina(-5)]),
             ]
         case .stageM20:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.表現, 1), .stamina(-10)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.表現, 0), .stamina(-10)]),
                 ChoiceEventChoice(id: "B", effects: [.money(-10000), .ability(.メンタル, 1)], gate: { $0.money >= 10000 }),
             ]
         case .stageD1:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 1), .money(-3000)], gate: { $0.money >= 3000 }),
-                ChoiceEventChoice(id: "B", effects: [.compat(1), .stamina(-5)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 0), .money(-3000)], gate: { $0.money >= 3000 }),
+                ChoiceEventChoice(id: "B", effects: [.compat(0), .stamina(-5)]),
             ]
         case .stageD2:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .compat(1)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .stamina(-10)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .compat(0)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .stamina(-10)]),
             ]
         case .stageD3:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 1), .stamina(-10)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 0), .stamina(-10)]),
                 ChoiceEventChoice(id: "B", effects: [.money(10000), .stamina(-10)]),
             ]
         case .stageD4:
             return [
                 ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 2), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .ability(.メンタル, -1)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .ability(.メンタル, -1)]),
             ]
         case .stageD5:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 1), .ability(.メンタル, 1), .stamina(-10)]),
-                ChoiceEventChoice(id: "B", effects: [.compat(1), .ability(.メンタル, 1), .stamina(-5)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 0), .ability(.メンタル, 1), .stamina(-10)]),
+                ChoiceEventChoice(id: "B", effects: [.compat(0), .ability(.メンタル, 1), .stamina(-5)]),
             ]
         case .stageD6:
             return [
                 ChoiceEventChoice(id: "A", effects: [.fame(1), .ability(.メンタル, 1)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.発想, 1), .ability(.メンタル, 1), .stamina(-5)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.発想, 0), .ability(.メンタル, 1), .stamina(-5)]),
             ]
         case .stageD7:
             return [
                 ChoiceEventChoice(id: "A", effects: [.fame(2), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.compat(1), .ability(.メンタル, 1)]),
+                ChoiceEventChoice(id: "B", effects: [.compat(0), .ability(.メンタル, 1)]),
             ]
         case .stageD8:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .ability(.センス, 1), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .money(-3000)], gate: { $0.money >= 3000 }),
+                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .ability(.センス, 0), .stamina(-5)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .money(-3000)], gate: { $0.money >= 3000 }),
             ]
         case .stageS1:
             return [
@@ -316,28 +316,28 @@ extension ChoiceEventTable {
             ]
         case .stageS2:
             return [
-                ChoiceEventChoice(id: "A", effects: [.compat(1), .stamina(-10)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .ability(.メンタル, 1)]),
+                ChoiceEventChoice(id: "A", effects: [.compat(0), .stamina(-10)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .ability(.メンタル, 1)]),
             ]
         case .stageS3:
             return [
-                ChoiceEventChoice(id: "A", effects: [.fame(1), .compat(1), .stamina(-10)]),
+                ChoiceEventChoice(id: "A", effects: [.fame(1), .compat(0), .stamina(-10)]),
                 ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .money(-3000)], gate: { $0.money >= 3000 }),
             ]
         case .stageS4:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .compat(1)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .compat(0)]),
                 ChoiceEventChoice(id: "B", effects: [.fame(1), .stamina(-5)]),
             ]
         case .stageS5:
             return [
-                ChoiceEventChoice(id: "A", effects: [.compat(1), .ability(.メンタル, 1)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 1), .ability(.メンタル, 1)]),
+                ChoiceEventChoice(id: "A", effects: [.compat(0), .ability(.メンタル, 1)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.表現, 0), .ability(.メンタル, 1)]),
             ]
         case .stageS6:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.センス, 1), .fame(1), .stamina(-10)]),
-                ChoiceEventChoice(id: "B", effects: [.compat(1), .stamina(5)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.センス, 0), .fame(1), .stamina(-10)]),
+                ChoiceEventChoice(id: "B", effects: [.compat(0), .stamina(5)]),
             ]
         case .stageN1:
             return [
@@ -356,12 +356,12 @@ extension ChoiceEventTable {
             ]
         case .stageN4:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 1), .fame(1), .stamina(-5)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 0), .fame(1), .stamina(-5)]),
                 ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .stamina(5)]),
             ]
         case .stageN5:
             return [
-                ChoiceEventChoice(id: "A", effects: [.money(-10000), .compat(1)], gate: { $0.money >= 10000 }),
+                ChoiceEventChoice(id: "A", effects: [.money(-10000), .compat(0)], gate: { $0.money >= 10000 }),
                 ChoiceEventChoice(id: "B", effects: [.stamina(-10)]),
             ]
         case .stageN6:
@@ -376,12 +376,12 @@ extension ChoiceEventTable {
             ]
         case .stageN8:
             return [
-                ChoiceEventChoice(id: "A", effects: [.money(10000), .compat(1), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.発想, 1)]),
+                ChoiceEventChoice(id: "A", effects: [.money(10000), .compat(0), .stamina(-5)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.発想, 0)]),
             ]
         case .stageN9:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 2), .compat(1)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 2), .compat(0)]),
                 ChoiceEventChoice(id: "B", effects: [.stamina(5), .ability(.メンタル, 1)]),
             ]
         case .stageN10:
@@ -392,7 +392,7 @@ extension ChoiceEventTable {
         case .stageN11:
             return [
                 ChoiceEventChoice(id: "A", effects: [.fame(1), .stamina(-5)]),
-                ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .compat(1)]),
+                ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .compat(0)]),
             ]
         case .stageN12:
             return [
@@ -401,7 +401,7 @@ extension ChoiceEventTable {
             ]
         case .stageN13:
             return [
-                ChoiceEventChoice(id: "A", effects: [.money(-10000), .ability(.メンタル, 1), .compat(1)], gate: { $0.money >= 10000 }),
+                ChoiceEventChoice(id: "A", effects: [.money(-10000), .ability(.メンタル, 1), .compat(0)], gate: { $0.money >= 10000 }),
                 ChoiceEventChoice(id: "B", effects: [.stamina(5)]),
             ]
         case .stageN14:
@@ -416,27 +416,27 @@ extension ChoiceEventTable {
             ]
         case .stageN16:
             return [
-                ChoiceEventChoice(id: "A", effects: [.compat(1), .stamina(-5)]),
+                ChoiceEventChoice(id: "A", effects: [.compat(0), .stamina(-5)]),
                 ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .stamina(5)]),
             ]
         case .stageN17:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 1), .stamina(-10), .compat(1)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 0), .stamina(-10), .compat(0)]),
                 ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .stamina(5)]),
             ]
         case .stageN18:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .stamina(-10), .ability(.発想, 1)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.メンタル, 1), .stamina(-10), .ability(.発想, 0)]),
                 ChoiceEventChoice(id: "B", effects: [.stamina(10), .ability(.メンタル, 1)]),
             ]
         case .stageN19:
             return [
-                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 1), .stamina(-10), .compat(1)]),
+                ChoiceEventChoice(id: "A", effects: [.ability(.発想, 0), .stamina(-10), .compat(0)]),
                 ChoiceEventChoice(id: "B", effects: [.ability(.メンタル, 1), .stamina(5)]),
             ]
         case .stageN20:
             return [
-                ChoiceEventChoice(id: "A", effects: [.compat(1), .ability(.メンタル, 1), .stamina(-5)]),
+                ChoiceEventChoice(id: "A", effects: [.compat(0), .ability(.メンタル, 1), .stamina(-5)]),
                 ChoiceEventChoice(id: "B", effects: [.fame(1), .ability(.メンタル, 1), .stamina(-5)]),
             ]
         default: return []

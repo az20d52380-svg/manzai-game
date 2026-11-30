@@ -648,7 +648,7 @@ extension ChoiceEventData {
                 Advice(name: "真鍋", text: "必ず行く。前の列に座る"),
             ],
             "B": [
-                Advice(name: "俺", text: "同期だよ。正直、悔しかった。だから稽古を増やしてる"),
+                Advice(name: "俺", text: "同期だよ。悔しいから、稽古を増やしてる"),
                 Advice(name: "真鍋", text: "それを聞けてよかった。待ってるよ"),
             ],
         ]

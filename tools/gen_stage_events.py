@@ -117,6 +117,8 @@ def parse_effects(s):
         x = float(v.replace(",", ""))
         val = int(round(x * (10000 if man else 1))) if key == "money" else x
         if sign in ("-", "−"): val = -val
+        # F3（オーナー決定 11/30）：能力（センス/発想/表現）と相性の「正の値」は 0 にする（負・他の軸はそのまま）
+        if key in ("センス", "発想", "表現", "相性") and val > 0: val = 0.0
         res.append((key, val))
     return res
 

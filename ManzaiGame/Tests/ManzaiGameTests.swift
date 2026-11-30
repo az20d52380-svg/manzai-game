@@ -820,8 +820,6 @@ final class ChoiceEventLineLengthTests: XCTestCase {
                 let line = a.text.replacingOccurrences(of: "{me}", with: "俺").replacingOccurrences(of: "{partner1}", with: "俺")
                 let sentences = line.split(whereSeparator: { "。！？!?".contains($0) }).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
                 XCTAssertLessThanOrEqual(line.count, 40, "\(t.title)：\(line)")
-                // 下書きの原文のまま入れた時期別イベントの3文（D6）。直すかは親の判断待ち（docs/event_stages_measure_1130_v0.md）
-                if line == "同期だよ。正直、悔しかった。だから稽古を増やしてる" { continue }
                 XCTAssertLessThanOrEqual(sentences.count, 2, "\(t.title)：\(line)")
             }
         }
