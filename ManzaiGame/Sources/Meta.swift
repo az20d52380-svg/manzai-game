@@ -9,12 +9,12 @@ import GameCore
 
 /// トロフィー22個（rawValue は保存キー＝変えない）。pt は docs/trophy_design_v1.md §2（1pt×16・2pt×4・3pt×2＝30pt）
 enum TrophyID: String, CaseIterable, Identifiable {
-    case t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22
+    case t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24
     var id: String { rawValue }
 
     var pt: Int {
         switch self {
-        case .t17, .t18, .t19, .t20: 2
+        case .t17, .t18, .t19, .t20, .t23: 2
         case .t21, .t22: 3
         default: 1
         }
@@ -38,11 +38,13 @@ enum TrophyID: String, CaseIterable, Identifiable {
         case .t15: "満身創痍のセンターマイク"
         case .t16: "どん底からの声援"
         case .t17: "決勝の照明"
-        case .t18: "十年選手"
+        case .t18: "15年走り切る"   // 11/30 オーナー（旧：十年選手）
         case .t19: "雨天決行"
         case .t20: "玉座奪還"
         case .t21: "敗者復活の奇跡"
         case .t22: "六冠の年"
+        case .t23: "花の頂"          // 11/30 追加（名前は仮）
+        case .t24: "寒梅一番"        // 11/30 追加（名前は仮）
         }
     }
     /// 取った後に読める条件（短く・標準語・％なし）
@@ -70,10 +72,12 @@ enum TrophyID: String, CaseIterable, Identifiable {
         case .t20: "王座を失ってから、もう一度優勝する"
         case .t21: "敗者復活を通って決勝へ進む"
         case .t22: "同じ年に大会へ5つ以上出てすべて優勝し、GPも制する"
+        case .t23: "女性コンビで THE HANA を制する"
+        case .t24: "寒梅漫才杯で優勝する"
         }
     }
-    /// 今のアプリで取れるか（解散危機の和解は仕組みが無い・玉座奪還は優勝後に続けられる 11/07 で取れるようになった）
-    var obtainable: Bool { self != .t19 }
+    /// 今のアプリで取れるか（t19 は途中解散の予告を越えた年末で渡す配線を入れたので全部取れる）
+    var obtainable: Bool { true }
 }
 
 /// 周をまたぐ記録（最多連覇・最速優勝・通算優勝）
@@ -173,7 +177,8 @@ enum TrophyBook {
             case "若手限定賞": award(.t10)
             case "推薦制中堅賞": award(.t11)
             case "敗者復活": award(.t21)
-            case "HANA決勝": recordHanaWin()
+            case "HANA決勝": recordHanaWin(); award(.t23)
+            case "寒梅漫才杯": award(.t24)
             default: break
             }
             if r.name.hasPrefix("GP") || r.name == "敗者復活" {
@@ -205,13 +210,14 @@ enum TrophyBook {
 
 /// 周回の点と、それで増える物
 enum MetaBook {
-    /// 周回の点＝トロフィーpt＋図鑑の数（最大38）
+    /// 周回の点＝トロフィーpt＋図鑑の数。11/30 に THE HANA（女性コンビのみ）と寒梅のトロフィーを足したので、
+    /// 合計は38を超えうる＝38で止める（男女どちらのコンビでも集めきりの強さが同じ・式の 38 は変えない）
     static var points: Int {
         #if DEBUG
         // 目視の再現用：MZ_META=<n> で周回の点を固定（sim に残った図鑑・トロフィーで撮影の数値が変わるため・キュー357）
         if let v = ProcessInfo.processInfo.environment["MZ_META"], let n = Int(v) { return n }
         #endif
-        return TrophyBook.points + EndingBook.load().count
+        return min(TrophyBook.points + EndingBook.load().count, Int(GameConfig().metaTopPoints))
     }
 
     /// 次の周の初期ボーナスの見せ方（式は GameState.init と同じ。数だけ読む）
