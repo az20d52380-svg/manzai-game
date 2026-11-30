@@ -13,6 +13,7 @@ struct YearResultView: View {
     var onRestart: () -> Void
     var onEnding: (() -> Void)? = nil   // キャリアの区切り（全エンド）: エンディングへ
     var onNextYear: (() -> Void)? = nil // キャリアが続く年末のみ: 翌年へ
+    @State private var confirmRetire = false
     var onRetire: (() -> Void)? = nil   // 優勝の年末のみ: 勇退してエンディングへ
 
     private var s: GameState { session.state }
@@ -384,7 +385,7 @@ struct YearResultView: View {
         var (pool, scene) = Self.yearEndPool(o, fame: Int(s.fame.isFinite ? s.fame : 0), year: session.year)
         // 結成最終年の年末には「来年」が無い（year10_visual_1026_v0 §2-2）。来年を語る行を外す（各プール13行中2行）。
         if session.careerOver || session.year >= session.config.careerYears {   // 優勝・夜逃げ・解散で早く終わる年も（code_review_2026-10-26c §2-1）
-            let kept = pool.filter { !$0.contains("来年") }
+            let kept = pool.filter { l in !["来年", "年明け", "年が明け", "正月"].contains { l.contains($0) } }   // 年明けの予定を語る行も同じ（code_review_results_1117 低）
             if !kept.isEmpty { pool = kept }
         }
         // その年の戦績に合わない独白（勝ちが多い年の「予選で落ちる日が多かった」等）は外す
@@ -493,12 +494,27 @@ struct YearResultView: View {
             // 主ボタンの位置は「続ける」＝連打しても勇退にならない
             VStack(spacing: 6) {
                 Text("ここで勇退するか、連覇を狙うか").font(YoseFont.mincho(13)).foregroundStyle(YoseColor.sumi)
-                let retire = Button(action: onRetire) { Text("勇退する").lineLimit(1) }.buttonStyle(YoseButtonStyle(.secondary))
+                let retire = Button { confirmRetire = true } label: { Text("勇退する").lineLimit(1) }.buttonStyle(YoseButtonStyle(.secondary))
                 let goOn = Button(action: onNextYear) { Text("続ける（\(session.year + 1)年目へ）▶").lineLimit(1) }.buttonStyle(YoseButtonStyle(.primary))
                 ViewThatFits(in: .horizontal) {   // 大きい文字で横に収まらない時は縦に積む（code_review_1107f #4）
                     HStack(spacing: 10) { retire; goOn }
                     VStack(spacing: 8) { retire; goOn }
                 }
+                // 押し間違いでこの周が終わらないように1段確かめる（オーナー 11/30・code_review_1107f #1）
+                .alert("ここで勇退しますか？", isPresented: $confirmRetire) {
+                    Button("勇退する", role: .destructive, action: onRetire)
+                    Button("もどる", role: .cancel) {}   // alert は両方のボタンが見える（confirmationDialog は iPhone で「もどる」が隠れた）
+                } message: {
+                    Text("ここで終わります。このコンビの続きは遊べません。")
+                }
+                #if DEBUG
+                .task {   // 目視フック MZ_RETIRE=confirm：確かめの文を開いた状態で撮る（定期の回はタップ不可）
+                    if ProcessInfo.processInfo.environment["MZ_RETIRE"] == "confirm" {
+                        try? await MZSpeed.sleep(nanoseconds: 1_500_000_000)
+                        confirmRetire = true
+                    }
+                }
+                #endif
             }
         } else { singleButton }
     }
