@@ -382,7 +382,8 @@ struct FinalsPresentationView: View {
                 Haptics.tick()
                 let hold: UInt64 = duelFull && !reduceMotion ? 900_000_000 : 350_000_000
                 Task {
-                    try? await MZSpeed.sleep(nanoseconds: hold)
+                    // 優勝が決まる1票の前の間は、演出の速さ「はやい」でも縮めない（オーナー 11/30・M-1 と同じ山場）
+                    try? await Task.sleep(nanoseconds: hold)
                     Sound.hushSE(false); Sound.duck(1, over: 0.4)
                     holdingSeventh = false
                     revealVote()
