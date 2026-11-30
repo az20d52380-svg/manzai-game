@@ -65,7 +65,7 @@
 - シミュレータ（iPhone 17）を使うサブエージェントは**同時に1本だけ**（2026-10-15：並行で上書き合い、落ちたように見えた・撮り直しが出た）
 
 ## 中断中（未コミットの変更が作業ツリーにある）
-- （11/30 夜・上限で中断）候補 claude/work-late-cand（作業ツリー .claude/worktrees/agent-ab4254e8592a0ba9d）で、劇場・単独ライブ・テレビの場面の会話を書く作業が途中の可能性。次の回：git status で未コミットを確かめ→アプリのテスト green ならコミット→2場面を目視。本体へ入れるのは「劇場のメンバー制を1年目から入れるか」のオーナー回答の後。
+- 済（11/30 夜）：claude/work-late-cand に場面の会話30本（35b45a1f6・アプリ477本 green・push 済み）。本体へ入れるのは「劇場のメンバー制を1年目から入れるか」の回答の後。
 - 【済 11/15 夜の定期：7e2bd9314 でアプリ 436 TEST SUCCEEDED】11/15 夕の定期の回：d7878b45f（大きい文字で日程表の凡例を2行に折る・表示のみ・ビルド OK・目視済・GameCore 474 green）。アプリのテストは同時に動いた別のセッションの xcodebuild に3回切られ「失敗0のまま TEST FAILED」＝次の回が `xcodebuild test` で green を確かめる（赤なら CalendarView の ViewThatFits を疑う）。この回は 513〜530（直し9・候補3〔calendar-gp-paint に中-2・notebook-full-exp・week-hint-priority 取り込み直し〕・点検4本・実測1本・候補80本の取り込み直し）。
 - なし（11/15 昼の定期の回の終わり時点＝5時間枠96%。途中の作業なし・本体 626b01d16 で GameCore 474／アプリ 420 green・候補は全部本体と ok。この回は 474〜512＝点検18本・直し19本・試し版4本〔debt-next-pay-warn・fame-floor-display・choice-money-chip・practice-outfit〕＋calendar-gp-paint に追加・定数の同期 80→103・判断待ちは decision_brief_2026-11-08 の「11/15 定期」の行）。
 
