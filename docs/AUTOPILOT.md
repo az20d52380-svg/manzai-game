@@ -306,6 +306,7 @@
 - 0056 なくしたノートの「組んだ日から書いてるノート」は何のノートか（ネタ帳／予定とお金の記録 等）。採点で△（意味が通りにくい）。設定を決めるのでオーナー判断（`dialogue_score_events_0041_0057_v0.md`）
 
 ## 済
+- 済 12/01 定期（続き2）：refresh_candidates で 78本に本体を取り込み green で push。赤4本（first-pass-share・first-week-two-terms・gacha-broken-backup・gacha-entry）は失敗0の TEST FAILED（実行が切れる既知の型）＝手で取り直して 470〜473 green・push。本体に入り済み／前提が消えて不要の候補＝hana-loss-line（11/30 に本体へ）・gacha-paid-first・gacha-opened-per-device（購入分の未開封が前提＝11/30 の即時抽選で消えた）。残る衝突は古いまとめの枝（遅れ100以上・前から衝突）と late-events（判断）・calendar-jan・invite-variants・tired-monologue 等の文の候補（作り直しが要る）。
 - 済 12/01 定期（5回目）：大きい文字の下位画面12枚（sonnet・docs/visual_largetext_1201b_v0.md）＝中3・低2。直した：①練習の一覧で下のバーが切れる→大きい文字で下位一覧を開いた時だけ収まらなければスクロール ②「優勝・無双」の札と帯の重なり→よける余白を大きい文字で72。どちらも表示だけ・標準の文字は不変・目視済。残り：rent/debt の札は第1週の日常イベントが先に出て撮れない（撮り方）。
 - 済 12/01 定期（4回目）：大きい文字の目視12画面（sonnet・docs/visual_largetext_1201_v0.md）＝崩れ低2。決勝の出順くじの札で4字の組名の末字と自組の「あなた」の帯が切れる→大きい文字の時だけ2列＋札の高さ120（表示だけ・目視済）。「出張中」の判子は意匠の範囲で直さない。残り＝weekhint・weeknetas・rent・debt は MZ_UI だけでは専用画面に行かない（次の回に MZ_WEEK 等を足して撮る）。
 - 済 12/01 定期（3回目）：①キュー694 の原因＝別のセッションの xcodebuild test との iPhone 17 の取り合い→ tools/shot.sh（a3441f94b）②キュー686 #9（大きい文字でのバッジ「未振分あり」の重なり）＝accessibility-large の MZ_UI=prestage で重なりなし③同じ1枚で見つけた崩れ：大きい文字でガチャの帯「（押して見る）」の末尾が右上の「優勝・無双」の札の下に潜る→帯に左右44の余白（weekHintLine と同じ）＝大きい文字は2行・標準は1行のまま（表示だけ）。
