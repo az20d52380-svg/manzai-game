@@ -67,4 +67,19 @@ final class GachaInstantTests: XCTestCase {
         XCTAssertEqual(s.freeTickets, 1)                  // 無料の分は使わない
         XCTAssertTrue(s.openLegacyPaid(&g).isEmpty)
     }
+
+    /// 購入直後に落ちた→次の起動：ホームで知らせる印が立ち、結果を見たら消える
+    func testUnseenNoticeAfterCrashAndClearsWhenShown() {
+        var g = SeededGen(s: 17)
+        var s = GachaState()
+        XCTAssertFalse(s.hasUnseenResults)
+        _ = s.purchaseAndPull(txID: "t1", count: 1, &g)   // 引いて保存した直後に落ちた
+        let back = try! JSONDecoder().decode(GachaState.self, from: JSONEncoder().encode(s))   // 次の起動
+        var b = back
+        XCTAssertTrue(b.hasUnseenResults)
+        _ = b.takeUnseen()                                // ガチャ画面で結果を見た
+        XCTAssertFalse(b.hasUnseenResults)
+        var legacy = GachaState(); legacy.paidPending = 2   // 旧版の未開封も知らせる
+        XCTAssertTrue(legacy.hasUnseenResults)
+    }
 }

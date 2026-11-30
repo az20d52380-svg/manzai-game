@@ -93,6 +93,7 @@ struct RootView: View {
             let smoke = ProcessInfo.processInfo.environment["MZ_SMOKE"]
             let ui = ProcessInfo.processInfo.environment["MZ_UI"]
             let endingHook = ProcessInfo.processInfo.environment["MZ_ENDING"] != nil
+            if ProcessInfo.processInfo.environment["MZ_GACHA_UNSEEN"] != nil { GachaStore.shared.purchaseAndPull(txID: "dbg_unseen", count: 1) }   // 落ちた後の知らせ（ホームの帯）の目視用
             if smoke != nil || ui != nil || endingHook { started = true }
             if smoke == "selftest" { GameSession.debugSelfTest(); return }
             if smoke == "actiontrace" { GameSession.debugActionTrace(); return }

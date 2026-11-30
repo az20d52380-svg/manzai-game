@@ -91,6 +91,9 @@ struct WeekMainView: View {
     @State private var showFarewell = false   // 設定の「解散」の後の別れの場面（図鑑に入れない）
     /// 買い物（ShopView・アイテム）
     @State private var showShop = false
+    /// 有料ガチャの購入直後に落ちた時の知らせ（docs/gacha_instant_1130.md）。押すとガチャ画面で結果を見られる
+    @State private var showGachaResult = false
+    @ObservedObject private var gachaStore = GachaStore.shared
     /// 能力アップ（AllocationView・経験点を能力に振る）
     @State private var showAllocation = false
 
@@ -161,6 +164,7 @@ struct WeekMainView: View {
         VStack(spacing: 0) {
             stageHeaderBand
             goalBanner
+            gachaResultNotice
             weekHintLine
             sceneZone
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -191,6 +195,9 @@ struct WeekMainView: View {
         }
         .fullScreenCover(isPresented: $showAllocation) {
             AbilityUpView(session: session) { instant { showAllocation = false } }.modifier(FadeInOnAppear())
+        }
+        .fullScreenCover(isPresented: $showGachaResult) {
+            GachaView { showGachaResult = false }.modifier(FadeInOnAppear())
         }
         .fullScreenCover(isPresented: $showShop) {
             ShopView(session: session) { instant { showShop = false } }.modifier(FadeInOnAppear())
@@ -526,6 +533,20 @@ struct WeekMainView: View {
             weeksWithoutPartner: session.weeksWithoutPartner,
             plusAvailable: expGrains > 0 && AbilityUpView.anyPlusEnabled(session, state: s),
             expBannerShown: bannerShown))
+    }
+
+    /// 「ガチャの結果が届いています」＝購入直後に落ちた時だけ出る短い帯
+    @ViewBuilder private var gachaResultNotice: some View {
+        if gachaStore.state.hasUnseenResults {
+            Button { showGachaResult = true } label: {
+                Text("ガチャの結果が届いています（押して見る）")
+                    .font(YoseFont.gothic(13, weight: .heavy)).foregroundStyle(YoseColor.sumi)
+                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+                    .background(Color(hex: 0xFFE9A8))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("gachaResultNotice")
+        }
     }
 
     @ViewBuilder private var weekHintLine: some View {

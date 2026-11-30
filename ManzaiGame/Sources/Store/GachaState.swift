@@ -197,6 +197,8 @@ struct GachaState: Codable, Equatable {
         unseen.insert(txID)
         return rs
     }
+    /// 買った結果がまだ画面に出ていない（購入直後に落ちた・旧版の未開封が残っている）＝起動後のホームで知らせる
+    var hasUnseenResults: Bool { !unseen.isEmpty || paidPending > 0 }
     /// まだ見せていない結果を取り出して、見せた印にする
     mutating func takeUnseen() -> [PullResult] {
         let rs = unseen.sorted().flatMap { instant[$0] ?? [] }.compactMap(\.result)
