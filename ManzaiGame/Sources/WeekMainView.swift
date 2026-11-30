@@ -91,6 +91,9 @@ struct WeekMainView: View {
     @State private var showFarewell = false   // 設定の「解散」の後の別れの場面（図鑑に入れない）
     /// 買い物（ShopView・アイテム）
     @State private var showShop = false
+    /// 有料ガチャの購入直後に落ちた時の知らせ（docs/gacha_instant_1130.md）。押すとガチャ画面で結果を見られる
+    @State private var showGachaResult = false
+    @ObservedObject private var gachaStore = GachaStore.shared
     /// 能力アップ（AllocationView・経験点を能力に振る）
     @State private var showAllocation = false
 
@@ -161,10 +164,21 @@ struct WeekMainView: View {
         VStack(spacing: 0) {
             stageHeaderBand
             goalBanner
+            gachaResultNotice
             weekHintLine
             sceneZone
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            commandZone
+            if dynamicTypeSize.isAccessibilitySize && openCat != nil {
+                // 大きい文字で下位一覧（練習6枚など）が縦に収まらず下のバーが半分切れた（visual_largetext_1201b #1）
+                // ＝収まる時は今まで通り、収まらない時だけ一覧をスクロールにする。標準の文字は変えない
+                ViewThatFits(in: .vertical) {
+                    commandZone
+                    ScrollView { commandZone }.scrollBounceBehavior(.basedOnSize)
+                }
+                .layoutPriority(1)
+            } else {
+                commandZone
+            }
             botbar
         }
         // 立っているイベントがまだ出ていない間（獲得の一拍待ち等）は週メインの操作を受けない＝直後に割り込まれてタップが消えない
@@ -191,6 +205,9 @@ struct WeekMainView: View {
         }
         .fullScreenCover(isPresented: $showAllocation) {
             AbilityUpView(session: session) { instant { showAllocation = false } }.modifier(FadeInOnAppear())
+        }
+        .fullScreenCover(isPresented: $showGachaResult) {
+            GachaView { showGachaResult = false }.modifier(FadeInOnAppear())
         }
         .fullScreenCover(isPresented: $showShop) {
             ShopView(session: session) { instant { showShop = false } }.modifier(FadeInOnAppear())
@@ -528,13 +545,32 @@ struct WeekMainView: View {
             expBannerShown: bannerShown))
     }
 
+    /// 「ガチャの結果が届いています」＝購入直後に落ちた時だけ出る短い帯
+    @ViewBuilder private var gachaResultNotice: some View {
+        if gachaStore.state.hasUnseenResults {
+            Button { showGachaResult = true } label: {
+                Text("ガチャの結果が届いています（押して見る）")
+                    .font(YoseFont.gothic(13, weight: .heavy)).foregroundStyle(YoseColor.sumi)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+                    .padding(.horizontal, chipClearance)   // 右上の「優勝・無双」の札をよける（weekHintLine と同じ幅・大きい文字で末尾が札の下に潜った＝12/01 定期）
+                    .background(Color(hex: 0xFFE9A8))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("gachaResultNotice")
+        }
+    }
+
+    /// 右上の「優勝・無双」の札をよける左右の余白。札も文字の大きさで育つ（大きい文字で約67pt）＝44では足りず帯の末尾が潜った（visual_largetext_1201b）
+    private var chipClearance: CGFloat { dynamicTypeSize.isAccessibilitySize ? 72 : 44 }
+
     @ViewBuilder private var weekHintLine: some View {
         if let text = weekHintText {
             Text(text)
                 .font(YoseFont.gothic(12, weight: .bold)).foregroundStyle(YoseColor.sumi)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
-                .padding(.horizontal, 44).padding(.top, 4).padding(.bottom, 22)
+                .padding(.horizontal, chipClearance).padding(.top, 4).padding(.bottom, 22)
                 .background(Color(hex: 0xFFFBF0))
                 .accessibilityIdentifier("weekHintLine")
         }
