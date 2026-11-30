@@ -340,7 +340,7 @@ struct RootView: View {
                 case "preTournamentEve": kind = .preTournamentEve
                 case "tsuukaBreak": kind = .tsuukaBreak
                 case "earlyFormality": kind = .earlyFormality
-                default:     kind = .brokeDrinkingInvite
+                default:     kind = ChoiceEventKind(rawValue: ProcessInfo.processInfo.environment["MZ_EV"] ?? "") ?? .brokeDrinkingInvite   // 新しい出来事は名前で直行（MZ_EV=stageD5 等）
                 }
                 // MZ_EVWEEK=n：n 週休んでから出す（styleTalk・weekend は週で文面の型が変わる＝ChoiceEventData.text(for:year:week:)）
                 if let n = ProcessInfo.processInfo.environment["MZ_EVWEEK"].flatMap(Int.init), n > 0 { session.debugFreeWeeks(n, .rest(.完全休養)) }
