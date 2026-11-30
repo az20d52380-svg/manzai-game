@@ -96,8 +96,10 @@ final class GameSession {
     private var uiEventRng = SplitMix64(seed: 424242)   // init で seed 由来値に上書き
     /// 週次イベントの1回制（発火済みの kind は再抽選しない）
     private var firedWeeklyEvents: Set<ChoiceEventKind> = []
-    /// キャリア通算のイベント発火数（config.weeklyEventCap の総量予算）
+    /// キャリア通算のイベント発火数（表示・旧セーブ互換用。上限の判定は年ごと）
     private var weeklyEventFiredCount = 0
+    /// 年ごとのイベント発火数（config.weeklyEventCap(year:)＝若手4・中堅3・ベテラン3【仮】の枠。11/30 オーナー決定）
+    private(set) var weeklyEventFiredByYear: [Int: Int] = [:]
     /// その週に既に抽選したか（1週1回・pump 複数回呼びでの二重抽選＝UI乱数の余分消費を防ぐ）
     private var lastEventRollWeek = -1
     /// バイト実行回数（UI層カウンタ・0023 正社員の話の発火条件。golden非対象）
@@ -331,6 +333,7 @@ final class GameSession {
         checkSpectatorFinal()
         self.firedWeeklyEvents = save.firedWeeklyEvents
         self.weeklyEventFiredCount = save.weeklyEventFiredCount
+        self.weeklyEventFiredByYear = save.weeklyEventFiredByYear ?? [:]   // 旧セーブ＝nil＝今年はまだ0回
         self.lastEventRollWeek = save.lastEventRollWeek
         self.jobCount = save.jobCount
         self.pendingChoiceEvent = save.pendingChoiceEvent
@@ -656,13 +659,15 @@ final class GameSession {
     private func rollWeeklyRandomEvent() {
         guard week != lastEventRollWeek else { return }   // 同一週の pump 複数回呼びで二重に引かない
         lastEventRollWeek = week
-        guard weeklyEventFiredCount < config.weeklyEventCap else { return }
+        guard (weeklyEventFiredByYear[year] ?? 0) < config.weeklyEventCap(year: year) else { return }
         guard uiEventRng.nextUniform() < config.weeklyEventRate else { return }   // 12%【仮】で抽選成立
         // 発火帯に入っていて未発火の候補（proposals 各票のゲート）を集める
         let candidates = ChoiceEventKind.allCases.filter {
             $0.isWeeklyRandom
                 && !firedWeeklyEvents.contains($0)
                 && ChoiceEventTable.weeklyFireable($0, state: state, week: week, config: config)
+                && ChoiceEventTable.stageFireable($0, year: year, state: state, fired: firedWeeklyEvents,
+                                                  lossStreak: lossStreak, winYears: yearHistory.filter { $0.champion }.map { $0.year }, config: config)   // 芸歴の時期・連作の前提
                 && weeklyExtraGate($0)
         }
         guard !candidates.isEmpty else { return }
@@ -671,6 +676,7 @@ final class GameSession {
         pendingChoiceEvent = kind
         firedWeeklyEvents.insert(kind)
         weeklyEventFiredCount += 1
+        weeklyEventFiredByYear[year, default: 0] += 1
     }
 
     /// 週頭の掛け合い抽選（UI専用乱数・golden非干渉）。イベントが立った週は譲る（一度に一つの声）。
@@ -823,6 +829,8 @@ final class GameSession {
             break   // §102 一回ごとの札＝フラグ不要（inviteWaiting は表示時に落とし済み）
         case .taniguchiShortJob:
             break   // 確定発火＝発火時に didFireTaniguchiJob 済み（A の compatFreeze は EventEffect が適用）
+        default:
+            break   // 時期別イベント（11/30・stage*）＝発火時に firedWeeklyEvents・年ごとの枠で管理済み
         }
         saveNow()
     }
@@ -1312,6 +1320,7 @@ final class GameSession {
         var inviteWaiting: Bool?          // 週末に決まり次の週の頭で出す誘い（旧セーブ＝nil＝なし・code_review_1116_night #4）
         var resultFameDelta: Double?      // 結果画面が出ている間だけ：その大会の知名度の増分（旧セーブ＝nil＝札なし・code_review_results_1117）
         var resultExpDelta: [Double]?     // 同じく経験点の増分（ExpCurrency.allCases の順）
+        var weeklyEventFiredByYear: [Int: Int]?   // 年ごとのイベント発火数（旧セーブ＝nil＝今年は0回・11/30 時期別イベント）
     }
 
     /// 所持金から借金の段（円。−50万・−80万を割った段）。表示専用
@@ -1384,7 +1393,8 @@ final class GameSession {
                             youthNoticeYear: youthNoticeYear, tiredNoticeYear: tiredNoticeYear,
                             inviteWaiting: inviteWaiting ? true : nil,
                             resultFameDelta: pendingResult != nil ? lastResultFameDelta : nil,
-                            resultExpDelta: pendingResult != nil ? ExpCurrency.allCases.map { lastResultExpDelta[$0] ?? 0 } : nil)
+                            resultExpDelta: pendingResult != nil ? ExpCurrency.allCases.map { lastResultExpDelta[$0] ?? 0 } : nil,
+                            weeklyEventFiredByYear: weeklyEventFiredByYear)
         do {
             let data = try JSONEncoder().encode(save)
             Self.store.set(data, forKey: Self.saveKey)
@@ -1459,6 +1469,8 @@ final class GameSession {
                                      wonBefore: yearHistory.contains { $0.champion && $0.year != runner.year })
                 if state.compat >= config.compatCap { TrophyBook.award(.t14) }   // 相性が上限の称号は大会の週だけでなく年末にも見る（最後の大会の後に上限へ着くと取り逃していた＝trophy_meta_audit_1115 #6・award は冪等）
                 smallEntered = 0; smallWon = 0
+                // 雨天決行＝途中解散の予告に答えたキャリアが、解散せずに年末を迎えた（award は重複しない・再入しても同じ）
+                if didFireRiftWarn, riftWarnChoice != nil, !outcome.dissolved, !outcome.bankrupt { TrophyBook.award(.t19) }
                 // 1年＝1行の記録（優勝年の賞金は下で totalPrize に足すので、ここでは同じ式で先に数える）。
                 // pump が同じ年末に再入しても二重に積まない
                 if yearHistory.last?.year != runner.year {
