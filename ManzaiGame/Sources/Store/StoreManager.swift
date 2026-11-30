@@ -88,12 +88,12 @@ final class StoreManager: ObservableObject {
         }
     }
 
-    /// 検証済みの取引を処理。券（消耗型）は finish の前にガチャ側へ付与する（取引IDで二重付与を防ぐ）。付与できたら true
+    /// 検証済みの取引を処理。券（消耗型）は finish の前にその場で引いて保存する（取引IDで二重に引かない・落ちて finish できなかった取引は次の起動で届くので、1回だけ引いて結果を出す）。処理できたら true
     @discardableResult
     private func handle(_ result: VerificationResult<Transaction>) async -> Bool {
         guard case .verified(let tx) = result else { return false }
         if tx.revocationDate == nil, let n = StoreIDs.ticketCounts[tx.productID] {   // 払い戻しの更新では券を付けない（code_review_1107e #11）
-            GachaStore.shared.credit(txID: String(tx.id), count: n)
+            GachaStore.shared.purchaseAndPull(txID: String(tx.id), count: n)
         }
         await tx.finish()
         await updateEntitlements()
