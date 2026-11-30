@@ -382,7 +382,8 @@ struct FinalsPresentationView: View {
                 Haptics.tick()
                 let hold: UInt64 = duelFull && !reduceMotion ? 900_000_000 : 350_000_000
                 Task {
-                    try? await MZSpeed.sleep(nanoseconds: hold)
+                    // 優勝が決まる1票の前の間は、演出の速さ「はやい」でも縮めない（オーナー 11/30・M-1 と同じ山場）
+                    try? await Task.sleep(nanoseconds: hold)
                     Sound.hushSE(false); Sound.duck(1, over: 0.4)
                     holdingSeventh = false
                     revealVote()
@@ -645,7 +646,8 @@ struct FinalsPresentationView: View {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text("\(e.total)").font(YoseFont.number(36, weight: .black)).foregroundStyle(YoseColor.sumi)
                     .contentTransition(.numericText())
-                Text("点").font(YoseFont.gothic(16, weight: .heavy)).foregroundStyle(YoseColor.sumi)
+                    .lineLimit(1).fixedSize()   // 大きい文字で「61点／6」と2行に割れていた（11/19 目視・名前の側が縮む）
+                Text("点").font(YoseFont.gothic(16, weight: .heavy)).foregroundStyle(YoseColor.sumi).fixedSize()
             }
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
