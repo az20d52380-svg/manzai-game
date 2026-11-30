@@ -68,7 +68,26 @@ final class GachaStore: ObservableObject {
         var g = SystemRandomNumberGenerator()
         return mutate { s in (0..<count).compactMap { _ in s.pullOne(&g) } }
     }
+    /// 旧版の台帳への付与（テスト・移行用。新しい購入は purchaseAndPull）
     func credit(txID: String, count: Int) { mutate { $0.credit(txID: txID, count: count) } }
+    /// 無料の券で1回（券が無ければ空）。有料の券は残高にしないので、ここでは有料分に触れない
+    func pullFree() -> [PullResult] {
+        var g = SystemRandomNumberGenerator()
+        return mutate { s in s.freeTickets > 0 ? (s.pullOne(&g).map { [$0] } ?? []) : [] }
+    }
+    /// 購入の取引を1度だけ引く（引いたら保存してから呼び元が finish する）。引いたら true
+    @discardableResult
+    func purchaseAndPull(txID: String, count: Int) -> Bool {
+        var g = SystemRandomNumberGenerator()
+        return mutate { $0.purchaseAndPull(txID: txID, count: count, &g) } != nil
+    }
+    /// まだ見せていない購入の結果を取り出す（落ちた後の再起動・別画面で届いた購入）
+    func takeUnseen() -> [PullResult] { mutate { $0.takeUnseen() } }
+    /// 旧版の未開封（買って残っていた分）を有料分だけで引く
+    func openLegacyPaid() -> [PullResult] {
+        var g = SystemRandomNumberGenerator()
+        return mutate { $0.openLegacyPaid(&g) }
+    }
     func claimLogin(today: String = GachaState.dayKey()) -> Bool { mutate { $0.claimLogin(today: today) } }
     func exchangeShards(for o: StageOutfit) -> Bool { mutate { $0.exchangeShards(for: o) } }
     func exchangePity(for o: StageOutfit) -> Bool { mutate { $0.exchangePity(for: o) } }
