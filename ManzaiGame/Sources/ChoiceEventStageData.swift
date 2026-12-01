@@ -524,19 +524,19 @@ extension ChoiceEventData {
         title: "事務所の外の集まり",
         setup: [
             Advice(name: nil, text: "よその劇場の楽屋。終演後。"),
-            Advice(name: "瀬川", text: "同じくらいの芸歴の人で、月に一回集まって話す会があるんです"),
+            Advice(name: "瀬川", text: "同じ年ごろの人で、月に一回集まって話す会があるんです"),
             Advice(name: "谷口", text: "事務所が違う人たちですか"),
-            Advice(name: "瀬川", text: "はい。仕事の取り方や、劇場の話をしています"),
-            Advice(name: "俺", text: "どんな人が来てるんですか"),
+            Advice(name: "瀬川", text: "はい。仕事の話や、劇場の話をしています"),
+            Advice(name: "俺", text: "みんな顔が広いんだな。{me}たちだけ出遅れてる気がする"),
         ],
-        choiceLabels: ["A": "次の会に二人で行ってみる", "B": "今は自分たちの稽古を優先する"],
+        choiceLabels: ["A": "置いていかれたくなくて、次の会に行く", "B": "意地でも、二人のやり方を通す"],
         afterChoice: [
             "A": [
+                Advice(name: "俺", text: "行きます。置いていかれたくないので"),
                 Advice(name: "瀬川", text: "来週の水曜です。場所は後で送ります"),
-                Advice(name: "谷口", text: "知り合いが増えるといいね"),
             ],
             "B": [
-                Advice(name: "俺", text: "ありがたいですけど、今は稽古を優先したいです"),
+                Advice(name: "俺", text: "ありがたいですけど、{me}たちは二人でやってみます"),
                 Advice(name: "瀬川", text: "分かりました。気が向いたら、いつでも"),
             ],
         ]
@@ -666,10 +666,10 @@ extension ChoiceEventData {
             Advice(name: "俺", text: "{me}も悔しい"),
             Advice(name: "谷口", text: "おめでとうって、まだ打てない"),
         ],
-        choiceLabels: ["A": "スマホを伏せて、新しいネタを書く", "B": "素直におめでとうを送る"],
+        choiceLabels: ["A": "スマホを伏せて、遅くまで稽古場に残る", "B": "素直におめでとうを送る"],
         afterChoice: [
             "A": [
-                Advice(name: "俺", text: "今夜は見ない。悔しいうちに書こう"),
+                Advice(name: "俺", text: "今夜は見ない。悔しいうちに、もう少し残ろう"),
                 Advice(name: "谷口", text: "うん。負けたくない"),
             ],
             "B": [
@@ -893,17 +893,17 @@ extension ChoiceEventData {
         setup: [
             Advice(name: nil, text: "劇場の応接室。昼。"),
             Advice(name: "真壁", text: "十年以上続けている理由を聞かせてください"),
-            Advice(name: "谷口", text: "ここは任せて"),
-            Advice(name: "俺", text: "頼むよ。補足は{me}がする"),
+            Advice(name: "谷口", text: "改めて聞かれると、照れるね"),
+            Advice(name: "俺", text: "うれしいけど、振り返るのはまだ早い気もする"),
         ],
-        choiceLabels: ["A": "二人で丁寧に答える", "B": "短く断る"],
+        choiceLabels: ["A": "照れくさいけど、これまでを二人で話す", "B": "振り返るのはまだ早いと断る"],
         afterChoice: [
             "A": [
+                Advice(name: "谷口", text: "最初の舞台の話からしようか"),
                 Advice(name: "真壁", text: "いい話が聞けました。記事にします"),
-                Advice(name: "谷口", text: "ありがとうございます"),
             ],
             "B": [
-                Advice(name: "俺", text: "すみません、今は稽古を優先したいので"),
+                Advice(name: "俺", text: "すみません。振り返るのは、もう少し先にさせてください"),
                 Advice(name: "真壁", text: "分かりました。また機会があれば"),
             ],
         ]
@@ -1086,14 +1086,14 @@ extension ChoiceEventData {
             Advice(name: "谷口", text: "そう見えますか"),
             Advice(name: "店主", text: "うん。前は疲れて見えたから、安心したよ"),
         ],
-        choiceLabels: ["A": "今の暮らしを続けると伝える", "B": "公演のチラシを貼らせてもらう"],
+        choiceLabels: ["A": "頼みごとはせず、お礼だけ言って帰る", "B": "思い切って公演のチラシを頼む"],
         afterChoice: [
             "A": [
-                Advice(name: "俺", text: "ありがとうございます。この調子で続けます"),
-                Advice(name: "店主", text: "体を大事にね"),
+                Advice(name: "俺", text: "ありがとうございます。最近は無理しないようにしてて"),
+                Advice(name: "店主", text: "それがいい。体を大事にね"),
             ],
             "B": [
-                Advice(name: "谷口", text: "今度の公演のチラシ、お店に貼ってもらえますか"),
+                Advice(name: "谷口", text: "図々しいんですけど、公演のチラシを貼ってもらえますか"),
                 Advice(name: "店主", text: "いいよ。持っておいで"),
             ],
         ]
@@ -1168,17 +1168,17 @@ extension ChoiceEventData {
             Advice(name: nil, text: "事務所の受付。昼。"),
             Advice(name: "中条", text: "取引先の新人研修で、話をしてもらえませんか"),
             Advice(name: "谷口", text: "会社の人の前で話すのか"),
-            Advice(name: "俺", text: "平日なら空いてるよ"),
+            Advice(name: "俺", text: "平日なら空いてるけど、緊張しそうだな"),
         ],
-        choiceLabels: ["A": "研修に出る", "B": "断る"],
+        choiceLabels: ["A": "慣れない場でも引き受けてみる", "B": "スーツの場は苦手だと正直に断る"],
         afterChoice: [
             "A": [
-                Advice(name: "俺", text: "いつもどおり話そう"),
+                Advice(name: "俺", text: "慣れないけど、やってみよう"),
                 Advice(name: "谷口", text: "分かった。スーツを出しておくね"),
             ],
             "B": [
-                Advice(name: "俺", text: "ほかの方の方が向いていると思います"),
-                Advice(name: "中条", text: "分かりました"),
+                Advice(name: "俺", text: "正直、ああいう場は緊張して苦手なんです"),
+                Advice(name: "中条", text: "分かりました。無理はしないでください"),
             ],
         ]
     )
