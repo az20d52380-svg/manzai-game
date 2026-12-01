@@ -143,7 +143,7 @@ struct GachaView: View {
                 Button { confirm = .free } label: { Text("無料で回す（残り\(s.freeTickets)回）").frame(maxWidth: .infinity) }
                     .buttonStyle(YoseButtonStyle(.secondary)).disabled(s.freeTickets == 0)
                 if let m = store.lastMessage { Text(m).font(YoseFont.mincho(13)).foregroundStyle(YoseColor.sumi) }
-                Text("はじめての1回は、特別の衣装が必ず出ます【仮】。").font(YoseFont.gothic(12, weight: .bold)).foregroundStyle(YoseColor.haiSumi)
+                Text("はじめての1回は、特別の衣装が必ず出ます。").font(YoseFont.gothic(12, weight: .bold)).foregroundStyle(YoseColor.haiSumi)
             }
         }
         .disabled(busy)

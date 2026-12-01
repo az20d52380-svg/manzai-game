@@ -1,6 +1,6 @@
 // GachaRatesView.swift
 // 衣装ガチャの提供割合・ルールのページ。割合は GachaCatalog の表から生成する（手で書き写さない＝表示と実際がずれない）。
-// 文面の元：docs/release/gacha_rates_page.md。数値はすべて【仮】。
+// 文面の元：docs/release/gacha_rates_page.md。数値はすべて。
 import SwiftUI
 
 struct GachaRatesView: View {
@@ -16,16 +16,16 @@ struct GachaRatesView: View {
                         Text("衣装ガチャ 提供割合・ルール（第\(GachaCatalog.rateVersion)版）").font(YoseFont.gothic(15, weight: .heavy))
                         block("衣装ガチャとは", ["舞台の二人の衣装が手に入るガチャです。衣装は見た目だけが変わり、ゲームの強さ・成績・勝敗には一切影響しません。"])
                         block("回し方と料金", [
-                            "1回 \(GachaCatalog.price1)円（税込）／10回 \(GachaCatalog.price10)円（税込）【仮】",
+                            "1回 \(GachaCatalog.price1)円（税込）／10回 \(GachaCatalog.price10)円（税込）",
                             "無料：ログインボーナスの札を\(GachaCatalog.loginGoal)枚ためると、1回分と交換できます。",
                             "有料の券は買った場面でそのまま回します（無料の券があれば無料の券から先に使い、残った分はあとから回せます）。10回は、1回を10回回すのと同じ割合です（確定枠はありません）。",
-                            "初回：はじめての1回だけ、特別の衣装が必ず出ます【仮】。",
+                            "初回：はじめての1回だけ、特別の衣装が必ず出ます。",
                         ])
                         rateTables
                         block("同じ衣装が出たとき（かけら）", OutfitRarity.allCases.map { "\($0.label)：かけら\($0.shardGain)個（交換に\($0.shardCost)個）" }
-                              + ["かけらは、持っていない衣装と交換できます【仮】。"])
+                              + ["かけらは、持っていない衣装と交換できます。"])
                         block("天井", [
-                            "ガチャを1回回すごとに天井ポイントが1たまります。\(GachaCatalog.pityGoal)ポイントで、好きな衣装を1着えらべます【仮】。",
+                            "ガチャを1回回すごとに天井ポイントが1たまります。\(GachaCatalog.pityGoal)ポイントで、好きな衣装を1着えらべます。",
                             "無料で回した分もかぞえます。すでに持っている衣装は交換先にえらべません。",
                             "\(GachaCatalog.pityGoal)回を有料で回した場合の合計は、おおよそ\(GachaCatalog.pityGoal * GachaCatalog.price1)円です。",
                         ])
