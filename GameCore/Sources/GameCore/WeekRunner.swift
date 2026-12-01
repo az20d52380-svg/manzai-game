@@ -368,6 +368,30 @@ public struct WeekRunner<R: RandomSource> {
         return proceed()
     }
 
+    /// 劇場の出番・単独ライブ・ネタ番組など、アプリ側の別抽選（LateWork）で決まった確定効果を「この週の行動」として解決する。
+    /// 本編の乱数を一切引かない（resolveAction と同じ入口ガード・同じ proceed）＝乱数消費順は動かない。
+    /// 舞台に立つ行動なので二人で舞台に立った週（すれ違いが溜まらない）。polish＝選択中（無ければ最高）のネタを熟成させる量。
+    public mutating func resolveEffects(_ effects: [EventEffect], polish: Double = 0) -> Phase {
+        if let now = currentPhase(), !now.isFreeAction { return now }
+        pendingOffer = nil
+        offerChoices = nil
+        lastTrainingDone = nil
+        for e in effects { state.applyEventEffect(e, config: config) }
+        LateWork.polishBest(&state, gain: polish)
+        state.riftJointWeek = true
+        acted = true
+        return proceed()
+    }
+
+    /// 営業の出やすさ（LateWork）：本編の抽選でオファーが無かった自由週に、アプリ側の別抽選で当たったオファーを立てる。乱数は引かない
+    public mutating func injectOffer(_ o: OfferSpec) {
+        guard pendingOffer == nil, let now = currentPhase(), now.isFreeAction else { return }
+        pendingOffer = o
+    }
+
+    /// 週の合間に GameState を直接書き換える口（劇場バトル・単独の計画・年の切り替え等。LateWork 専用・乱数なし）
+    public mutating func mutateLate(_ f: (inout GameState) -> Void) { f(&state) }
+
     /// 中断セーブの復元用：いまの段を、新しい config から取り直した保留中の大会・オファー・回戦名で組み直す（code_review_2026-10-25e §3-3）
     public var restoredPhase: Phase? { currentPhase() }
 

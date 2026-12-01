@@ -17,6 +17,7 @@ struct CommandVariant: Identifiable {
     let action: WeekAction    // タップ＝即実行の実体
     let isTrain: Bool         // 体力ゲート判定用（train かつ体力<staminaGate でグレー）
     var affordable: Bool = true
+    var late: LateAction? = nil   // 劇場・単独・ネタ番組（LateWork）。action は名目（実行は session.choose(late:)）
 }
 
 /// 週メインの4ボタン（パワプロのサクセス式・オーナー指示 2026-10-12）。押すと同じ場所が種類の一覧に切り替わる。
@@ -141,5 +142,35 @@ enum CommandCatalog {
                                         glyph: "star.circle.fill", action: .acceptOffer, isTrain: false))
         }
         return cards   // バイトは4ボタンの1つへ移した（2026-10-12）
+    }
+}
+
+extension CommandCatalog {
+    /// 劇場の出番・単独ライブ・ネタ番組の札（自由週の下段・条件を満たした時だけ。LateWork・全て仮）。
+    /// solo の「決める」は会場の選択が要るので id "late_solo_pick"（View が会場の一覧を開く）。
+    static func lateCards(state s: GameState, year: Int, week: Int, tv: LateAction?) -> [CommandVariant] {
+        var cards: [CommandVariant] = []
+        if LateWork.slotAvailable(s) {
+            let hl = LateWork.isHighlightWeek(s, year: year, week: week)
+            let name = hl ? "寄席の出番（\(LateWork.highlightNames[LateWork.highlightTier(s)])）" : "劇場の出番"
+            let theater = LateWork.rank(s) >= 3 ? LateWork.mainTheaterName : LateWork.youngTheaterName
+            cards.append(CommandVariant(id: "late_theater", name: name, desc: hl ? "年に一度の出番順" : "\(theater)の舞台。お金は少し、ネタが育つ",
+                                        glyph: "theatermasks.fill", action: .rest(.完全休養), isTrain: true, late: .theater(highlight: hl)))
+        }
+        if LateWork.soloReady(s, year: year) {
+            let v = LateWorkTuning.venues[min(3, max(0, s.soloVenue ?? 0))]
+            cards.append(CommandVariant(id: "late_solo_show", name: "単独ライブ本番", desc: "\(v.name)・準備は整った",
+                                        glyph: "music.mic", action: .rest(.完全休養), isTrain: true, late: .soloShow))
+        } else if LateWork.soloEligible(s, year: year, week: week) {
+            cards.append(CommandVariant(id: "late_solo_pick", name: "単独ライブ", desc: "会場を決めて、稽古を4回して備える",
+                                        glyph: "music.mic", action: .rest(.完全休養), isTrain: false, late: .soloDecide(venue: -1)))
+        }
+        if let tv {
+            if case .tv(let k) = tv {
+                cards.append(CommandVariant(id: "late_tv", name: k ? "冠番組の話" : "ネタ番組", desc: k ? "自分たちの番組が決まる" : "持ちネタで呼ばれた。お金と知名度",
+                                            glyph: "tv.fill", action: .rest(.完全休養), isTrain: true, late: tv))
+            }
+        }
+        return cards
     }
 }

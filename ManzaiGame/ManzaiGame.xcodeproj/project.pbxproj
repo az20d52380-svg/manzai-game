@@ -59,6 +59,7 @@
 		4671A140B09142E5B42D60D7 /* CharacterAvatars.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D03A44FF76B790D71E2681 /* CharacterAvatars.swift */; };
 		46CF8359E9EE6440505DC20E /* EndingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16007007DF00D086ECC94A4C /* EndingViews.swift */; };
 		47D12D77D92D87BBA4D04FCA /* YoseGameParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59C630B4C41CD6FADA83431 /* YoseGameParts.swift */; };
+		48FD0AEDE39AD96AAFB434E9 /* LateWorkTalk.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC09C66A8082E1F1D20444AD /* LateWorkTalk.swift */; };
 		4F1A708C4340C7CFE93D4F28 /* MZSpeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C425563187AB800E3E3CAF9 /* MZSpeed.swift */; };
 		503ABBC496CD986CDC932884 /* DialogueData.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1F100811789DF64591C427 /* DialogueData.swift */; };
 		5179064A2B5912376290FD3B /* AbilityUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A6B90BFC5A4AED3BFE09913 /* AbilityUpView.swift */; };
@@ -138,6 +139,7 @@
 		BBBE44D86DED0FD7E6AB7A55 /* se_laugh_small.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 51C23F3FD0E280B988905E04 /* se_laugh_small.mp3 */; };
 		BCB4203ADB23680A3BB77E36 /* SmallCountSave1107Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B0571B153FA12FD6EAB8D5 /* SmallCountSave1107Tests.swift */; };
 		C135C70C43982811F7AD0254 /* ShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F4BD130E2E1C169A1A5799E /* ShopView.swift */; };
+		C2FC0B03D75C5DD30955F2E9 /* LateWork1130AppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92971B213D17638FA8C254F3 /* LateWork1130AppTests.swift */; };
 		C712E78003F444653742469B /* Names.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8BA6562B8B9B90803319E52 /* Names.swift */; };
 		C79CF09C294C4862B830F20A /* QualifierNoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AD82B142FBAB45CCE873CB9 /* QualifierNoticeView.swift */; };
 		C7CC7DDD5702BD8FE0DC6F10 /* YoseMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A020307F3B3C34947A00DD3 /* YoseMotion.swift */; };
@@ -268,6 +270,7 @@
 		9104A4D1D6023F30CCB420FA /* BankruptStageWeek1109Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankruptStageWeek1109Tests.swift; sourceTree = "<group>"; };
 		915FB4D3357203506A4F5A67 /* IntroFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroFlow.swift; sourceTree = "<group>"; };
 		9190D4D20F09CECE172AEB03 /* MPLUSRounded1c-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MPLUSRounded1c-Black.ttf"; sourceTree = "<group>"; };
+		92971B213D17638FA8C254F3 /* LateWork1130AppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LateWork1130AppTests.swift; sourceTree = "<group>"; };
 		9553B9FAC5990B038E2417AA /* GachaRatesPage1107Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GachaRatesPage1107Tests.swift; sourceTree = "<group>"; };
 		95B96675CA30EB03A4395279 /* KirokuCalendarHana1107Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KirokuCalendarHana1107Tests.swift; sourceTree = "<group>"; };
 		9602D87CE2E13D9365DE6EEE /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
@@ -327,6 +330,7 @@
 		DA68AC6CD1C1D0C3A79BB435 /* se_transition.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = se_transition.mp3; sourceTree = "<group>"; };
 		DADF63CFDC2C3AC6F53F3AD4 /* LoadsTheme1109Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadsTheme1109Tests.swift; sourceTree = "<group>"; };
 		DBBC4BFE7F49C021AD57F4D7 /* CommandData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandData.swift; sourceTree = "<group>"; };
+		DC09C66A8082E1F1D20444AD /* LateWorkTalk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LateWorkTalk.swift; sourceTree = "<group>"; };
 		DDA3F978F5BBF0205DAF2742 /* FanReportPlaceholder1108Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanReportPlaceholder1108Tests.swift; sourceTree = "<group>"; };
 		DDE6F88FDDEC06B2068F2343 /* NotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookView.swift; sourceTree = "<group>"; };
 		DEAB942AD0DB2AB951504DBE /* MPLUSRounded1c-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MPLUSRounded1c-Bold.ttf"; sourceTree = "<group>"; };
@@ -434,6 +438,7 @@
 				915FB4D3357203506A4F5A67 /* IntroFlow.swift */,
 				F5D08F932A4334F422E73881 /* JudgeData.swift */,
 				F6A618381798F759B9F5580F /* Juice.swift */,
+				DC09C66A8082E1F1D20444AD /* LateWorkTalk.swift */,
 				0419DEBBB5870F13F4CCB037 /* ManzaiGameApp.swift */,
 				B7DF85596F9C0B35A83AC7E1 /* MeetingKind.swift */,
 				B0E3F060B3BD1C022EB88F6C /* Meta.swift */,
@@ -552,6 +557,7 @@
 				E1E22C76349AA19C4DB0E3CE /* InnerVoice1026Tests.swift */,
 				491663CE3624DC37D70977B8 /* KirokuBreakAtSpaces1116Tests.swift */,
 				95B96675CA30EB03A4395279 /* KirokuCalendarHana1107Tests.swift */,
+				92971B213D17638FA8C254F3 /* LateWork1130AppTests.swift */,
 				DADF63CFDC2C3AC6F53F3AD4 /* LoadsTheme1109Tests.swift */,
 				7F6EE2F3EED1EA43FDF2F924 /* LogRoundTrip1026Tests.swift */,
 				A7AA9F09135C86DEFF334300 /* ManzaiGameTests.swift */,
@@ -773,6 +779,7 @@
 				5BADE503B455BBE21D888C20 /* IntroFlow.swift in Sources */,
 				6B0231312E498F6023B914D2 /* JudgeData.swift in Sources */,
 				4340CE1B5B2F1D0D2E931667 /* Juice.swift in Sources */,
+				48FD0AEDE39AD96AAFB434E9 /* LateWorkTalk.swift in Sources */,
 				4F1A708C4340C7CFE93D4F28 /* MZSpeed.swift in Sources */,
 				54AEEB5805E21D970D9266D8 /* ManzaiGameApp.swift in Sources */,
 				7925116C6D907BF9D2036CEE /* MeetingKind.swift in Sources */,
@@ -851,6 +858,7 @@
 				90937A43A894A0D5C4F51B58 /* InnerVoice1026Tests.swift in Sources */,
 				ACC3A92E9510118052C7CEA8 /* KirokuBreakAtSpaces1116Tests.swift in Sources */,
 				91739408737C3DF915CFEF2D /* KirokuCalendarHana1107Tests.swift in Sources */,
+				C2FC0B03D75C5DD30955F2E9 /* LateWork1130AppTests.swift in Sources */,
 				A7F7AD0B63218B226448BFAB /* LoadsTheme1109Tests.swift in Sources */,
 				C941978CE9B7B3F368E23E5C /* LogRoundTrip1026Tests.swift in Sources */,
 				E4B39C7D4F7EEAFD2FC6A65B /* ManzaiGameTests.swift in Sources */,
