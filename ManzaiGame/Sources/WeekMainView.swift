@@ -231,7 +231,7 @@ struct WeekMainView: View {
             if let r = rent { RentStatementView(statement: r) { rent = nil }.transition(.opacity) }
         }
         .overlay {
-            if let m = session.theaterNotice, injuryNotice == nil, session.pendingChoiceEvent == nil, !showEvent, !burstHold, pulledID == nil, rent == nil {
+            if let m = session.theaterNotice, injuryNotice == nil, debtNotice == nil, riftNotice == nil, session.pendingChoiceEvent == nil, !showEvent, !burstHold, pulledID == nil, rent == nil {
                 YoseModal(title: m.title, primaryTitle: "わかった", primaryAction: { session.dismissTheaterNotice() }, cancelTitle: nil) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(m.body).font(YoseFont.gothic(15, weight: .bold)).foregroundStyle(YoseColor.sumi)

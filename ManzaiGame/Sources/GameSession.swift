@@ -115,7 +115,9 @@ final class GameSession {
     /// 劇場バトル・本劇場・出番の結果の知らせ（週メインで1回だけモーダル表示）
     private(set) var theaterNotice: (title: String, body: String, talk: [Advice])?
     private var lastLateKey = -1
-    func dismissTheaterNotice() { theaterNotice = nil }
+    /// 先に出ている知らせ（行動の結果）が残っている所へ次の週頭の知らせ（劇場バトル等）が来た時は、上書きせず順番待ちにする（1201 点検）
+    private var theaterNoticeQueue: [(title: String, body: String, talk: [Advice])] = []
+    func dismissTheaterNotice() { theaterNotice = theaterNoticeQueue.isEmpty ? nil : theaterNoticeQueue.removeFirst() }
     private var lateSeed: UInt64 { runner.inviteSeed ?? 424242 }
     /// 今週ネタ番組に呼ばれているか（年週・シード・今のネタの完成度から決まる＝何度読んでも同じ）
     var lateTV: LateAction? {
@@ -736,7 +738,9 @@ final class GameSession {
             }
         }
         state = runner.state
-        if let n = notice { theaterNotice = (n.0, n.1, n.2) }
+        if let n = notice {
+            if theaterNotice != nil { theaterNoticeQueue.append((n.0, n.1, n.2)) } else { theaterNotice = (n.0, n.1, n.2) }
+        }
         // 営業：本編の抽選でオファーが無かった週に、劇場の段と知名度で別抽選して足す
         if case .freeAction(let o) = phase, o == nil, let eigyo = LateWork.eigyoOffer(config: cfg) {
             var g = LateWork.rng(seed: lateSeed, year: y, week: w, salt: 1)
