@@ -113,11 +113,13 @@ public struct GameState: Codable {
     public var hanaWins: Int? = nil
 
     // --- 劇場・単独ライブ・ネタ番組（LateWork.swift・2026-11-30・【仮】）。全て Optional＝旧セーブは nil＝今と同一 ---
-    /// 劇場の段：nil/0＝なし・1＝若手劇場の控え・2＝若手劇場のレギュラー・3＝本劇場（9年目〜）
+    /// 劇場の段：nil/0＝所属外（入門オーディション）・1＝入門を抜けた（昇格バトル）・2＝若手劇場の若手ランク・3＝上位ランク（9年目〜）・4＝別の劇場（11年目〜）
     public var theaterRank: Int? = nil
     /// 次の劇場バトルの通算週（(年-1)*週数+週）。nil＝まだ始まっていない
     public var theaterNextBattle: Int? = nil
-    /// 本劇場に上がった時にレギュラーだったか（本劇場の出番が多い）
+    /// 昇格バトルで好成績を取った通算回数（3回でメンバー入り）
+    public var theaterGood: Int? = nil
+    /// 別の劇場へ移る時に上位ランクだったか（出番が多い）
     public var theaterVeteran: Bool? = nil
     /// 寄席の出番順の見せ場を済ませた年
     public var theaterHighlightYear: Int? = nil

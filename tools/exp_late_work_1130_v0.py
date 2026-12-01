@@ -14,15 +14,17 @@ import exp_balance_snapshot_v0 as S
 import measure_band_reference_v1 as BR
 
 # --- LateWorkTuning の鏡像（Swift と同じ値） ---
-BATTLE_INT = 8; YOUNG_LAST = 8
+BATTLE_INT = 8; YOUNG_LAST = 10; UPPER_FROM = 9; GOOD_NEEDED = 3; GOOD_AFTER_DEMOTE = 2
 POL_W, AB_W, FAME_W = 0.40, 0.35, 0.15
 GP_PER, GP_CAP, LUCK = 1.0, 4.0, 6.0
-ENTER, PROMOTE, DEMOTE = 16.0, 36.0, 26.0
+AUD1, AUD2 = 14.0, 24.0
+GOOD_LINE, POOR_LINE, SWAP_LINE = 32.0, 22.0, 24.0
 SLOT_R = dict(money=3000, fame=0.8, stam=-8.0, pol=1.5)
+SLOT_U = dict(money=4000, fame=1.0, stam=-9.0, pol=1.7)
 SLOT_H = dict(money=5000, fame=1.2, fameV=1.6, stam=-10.0, pol=2.0)
 HL_FROM = 36; HL_MID, HL_TOP = 45.0, 70.0
 HL_MONEY = [8000, 15000, 30000]; HL_FAME = [2.0, 3.0, 4.0]
-EIGYO_BASE, EIGYO_FAME, EIGYO_RANK, EIGYO_YEAR, EIGYO_CAP = 0.02, 0.0006, [0.0, 0.005, 0.015, 0.03], 0.0015, 0.10
+EIGYO_BASE, EIGYO_FAME, EIGYO_RANK, EIGYO_YEAR, EIGYO_CAP = 0.02, 0.0006, [0.0, 0.005, 0.015, 0.02, 0.03], 0.0015, 0.10
 SOLO_FROM, SOLO_PREP, SOLO_LAST = 6, 4, 40
 SOLO_SHARE, SOLO_STAM, SOLO_POL = 0.3, -25.0, 1.5
 FILL0, FILL_FAME, FILL_POL, SOLO_FAME = 0.30, 0.015, 0.005, 0.8
@@ -52,11 +54,11 @@ def polish_best(s, gain):
 def lw(s):
     d = s.__dict__.get("_lw")
     if d is None:
-        d = s.__dict__["_lw"] = dict(rank=0, next=BATTLE_INT, vet=False, hl=None, plan=None, venue=0, prep=0, solo_done=None, kan=False)
+        d = s.__dict__["_lw"] = dict(rank=0, next=BATTLE_INT, vet=False, hl=None, good=0, join=None, plan=None, venue=0, prep=0, solo_done=None, kan=False)
     return d
 
 def eigyo_chance(s, d, year):
-    return min(EIGYO_CAP, EIGYO_BASE + s.fame * EIGYO_FAME + EIGYO_RANK[min(3, d["rank"])] + year * EIGYO_YEAR)
+    return min(EIGYO_CAP, EIGYO_BASE + s.fame * EIGYO_FAME + EIGYO_RANK[min(4, d["rank"])] + year * EIGYO_YEAR)
 
 def fill(s, tier):
     mf = VENUES[tier][0]
@@ -95,7 +97,8 @@ def install_hooks(mode):
             pol.choose = choose; pol._lw_wrapped = True
         r = o_ry(pol, s, year, rng, **kw)
         ST["lastgp"] = r[1]
-        STATS["rank_year"].setdefault(year, [0, 0, 0, 0]); STATS["rank_year"][year][lw(s)["rank"]] += 1
+        STATS["rank_year"].setdefault(year, [0, 0, 0, 0, 0]); STATS["rank_year"][year][lw(s)["rank"]] += 1
+        if year == 1: pass
         return r
     C.run_year = ry
 
@@ -106,17 +109,30 @@ def late_choose(oc, s, week, offer, rng):
         # 足した営業は、お金に余裕がある時は断って今まで通りの行動（稽古）を続ける＝稽古の週を奪わない想定
         alt = oc(s, week, None, rng)
         if alt[0] != "job" and s.money >= POOR_MONEY: base = alt
-    if year > YOUNG_LAST and d["rank"] < 3 and ST["theater"]:
-        d["vet"] = d["rank"] == 2; d["rank"] = 3
+    if ST["theater"]:
+        if year > YOUNG_LAST and d["rank"] in (2, 3):
+            d["vet"] = d["rank"] == 3; d["rank"] = 4
+        elif UPPER_FROM <= year <= YOUNG_LAST and d["rank"] == 2:
+            d["rank"] = 3
     absw = (year - 1) * B.WEEKS + week
-    if ST["theater"] and year <= YOUNG_LAST and absw >= d["next"]:
+    if ST["theater"] and year <= YOUNG_LAST and d["rank"] < 4 and absw >= d["next"]:
         ab = (s.expr + s.chara) / 2 / ABILITY_CAP * 100
         gp = min(GP_CAP, ST["lastgp"] * GP_PER)
-        sc = top_pol(s) * POL_W + ab * AB_W + s.fame * FAME_W + gp + (g.random() * 2 - 1) * LUCK
+        base_sc = top_pol(s) * POL_W + ab * AB_W + s.fame * FAME_W + gp
+        def roll(): return base_sc + (g.random() * 2 - 1) * LUCK
+        sc = roll()
         STATS["battles"] += 1; STATS.setdefault("sc", {}).setdefault(year, []).append(sc)
-        if d["rank"] == 0: d["rank"] = 1 if sc >= ENTER else 0
-        elif d["rank"] == 1: d["rank"] = 2 if sc >= PROMOTE else 1
-        else: d["rank"] = 1 if sc < DEMOTE else d["rank"]
+        if d["rank"] == 0:
+            STATS["aud"] = STATS.get("aud", 0) + 1
+            if sc >= AUD1:
+                sc2 = roll()
+                if sc2 >= AUD2: d["rank"] = 1; d["pass_year"] = year
+        elif d["rank"] == 1:
+            if sc >= GOOD_LINE:
+                d["good"] += 1
+                if d["good"] >= GOOD_NEEDED: d["rank"] = 2; d["join"] = year; STATS.setdefault("join", []).append(year)
+        else:
+            if sc < SWAP_LINE: d["rank"] = 1; d["good"] = GOOD_AFTER_DEMOTE; STATS["demote"] = STATS.get("demote", 0) + 1
         d["next"] = absw + BATTLE_INT
     if d["plan"] is not None and d["plan"] < year: d["plan"] = None
     act = base[0]
@@ -146,10 +162,12 @@ def late_choose(oc, s, week, offer, rng):
             return ("noop", None)
     # 劇場の出番（休む・バイトの週に入れ替える）
     if ST["slot"] and d["rank"] >= 2 and act == "job" and s.stamina >= 45 and s.money >= SAFE_MONEY:
-        if d["rank"] >= 3 and d["hl"] != year and week >= HL_FROM:
+        if d["rank"] >= 4 and d["hl"] != year and week >= HL_FROM:
             i = 0 if s.fame < HL_MID else (1 if s.fame < HL_TOP else 2)
             apply_eff(s, HL_MONEY[i], HL_FAME[i], SLOT_H["stam"], SLOT_H["pol"]); d["hl"] = year
-        elif d["rank"] >= 3:
+        elif d["rank"] == 3:
+            apply_eff(s, SLOT_U["money"], SLOT_U["fame"], SLOT_U["stam"], SLOT_U["pol"])
+        elif d["rank"] >= 4:
             apply_eff(s, SLOT_H["money"], SLOT_H["fameV"] if d["vet"] else SLOT_H["fame"], SLOT_H["stam"], SLOT_H["pol"])
         else:
             apply_eff(s, SLOT_R["money"], SLOT_R["fame"], SLOT_R["stam"], SLOT_R["pol"])
@@ -165,6 +183,7 @@ def one(args):
         install_hooks(mode)
     S.install = inst
     r = BR.one((True, True, name, n))[3]
+    STATS["careers"] = ST["career"]
     return mode, name, r, STATS
 
 def main():
@@ -186,7 +205,12 @@ def main():
     for v, name, r, st in res:
         if v == "T" and M.SHORT[M.BOTS.index(name)] in ("のんびり改", "やり込み"):
             print(M.SHORT[M.BOTS.index(name)] + "|" + " ".join(f"{y}:{sorted(x)[len(x)//4]:.0f}/{sorted(x)[len(x)//2]:.0f}/{sorted(x)[3*len(x)//4]:.0f}" for y, x in sorted(st.get("sc", {}).items())))
-    print("\n劇場の段（年末・人数比 なし/控え/レギュラー/本劇場）：T のやり込み")
+    print("\n若手劇場のメンバーになった年（キャリア全体に対する%・T の4ボット）")
+    for v, name, r, st in res:
+        if v == "T":
+            j = st.get("join", []); c = max(1, st.get("careers", 1))
+            print(M.SHORT[M.BOTS.index(name)] + "|" + " ".join(f"{y}年目:{100*j.count(y)/c:.0f}" for y in range(1, 11)) + f" 未入団:{100*(c-len(j))/c:.0f} 降格{st.get('demote',0)}回/{c}")
+    print("\n劇場の段（年末・人数比 所属外/入門後/若手/上位/別の劇場）：T のやり込み")
     for v, name, r, st in res:
         if v == "T" and M.SHORT[M.BOTS.index(name)] == "やり込み":
             for y in sorted(st["rank_year"]):

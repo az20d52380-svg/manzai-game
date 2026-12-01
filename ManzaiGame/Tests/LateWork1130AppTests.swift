@@ -15,8 +15,10 @@ final class LateWork1130AppTests: XCTestCase {
         return s
     }
 
-    func testTheaterCardOnlyForRegular() {
+    func testTheaterCardOnlyForMembers() {
         var st = GameState(config: GameConfig())
+        XCTAssertTrue(CommandCatalog.lateCards(state: st, year: 1, week: 10, tv: nil).isEmpty)
+        st.theaterRank = 1
         XCTAssertTrue(CommandCatalog.lateCards(state: st, year: 1, week: 10, tv: nil).isEmpty)
         st.theaterRank = 2
         let ids = CommandCatalog.lateCards(state: st, year: 1, week: 10, tv: nil).map(\.id)
@@ -77,9 +79,9 @@ final class LateWorkTalk1130Tests: XCTestCase {
     }
 
     func testEveryResultHasTalk() {
-        for k: TheaterBattleResult.Kind in [.entered, .promoted, .demoted, .stayed, .missed] {
-            for before in 0...2 { XCTAssertFalse(LateWorkTalk.battle(k, before: before, salt: 7).isEmpty) }
-        }
+        let kinds: [TheaterBattleResult.Kind] = [.entryPassed, .entryFirstOnly, .entryMissed, .battleGood, .battleFair, .battlePoor, .joined, .swapKept, .swapDemoted]
+        for k in kinds { XCTAssertFalse(LateWorkTalk.battle(k, salt: 7).isEmpty) }
+        XCTAssertFalse(LateWorkTalk.upperRank.isEmpty)
         for t in 0...2 { XCTAssertFalse(LateWorkTalk.highlight(tier: t, salt: 3).isEmpty) }
         for v in 0...3 { XCTAssertFalse(LateWorkTalk.soloDecide(venue: v).isEmpty) }
         XCTAssertNotEqual(LateWorkTalk.tv(kanmuri: false, first: true, salt: 0).first?.text,

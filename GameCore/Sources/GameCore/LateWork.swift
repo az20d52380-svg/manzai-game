@@ -9,11 +9,18 @@
 
 /// 数値の一か所（【仮】）
 public enum LateWorkTuning {
-    // --- 劇場のメンバー ---
-    /// 劇場バトルの間隔（週）＝2か月に1回
+    // --- 劇場の段（v1・2026-12-01：docs/work_late_design_1130_v0.md §v1・調査 docs/theater_ladder_research_1201_v0.md） ---
+    // 0=所属外（入門オーディション）→1=入門を抜けた（昇格バトル）→2=若手劇場の若手ランク（〜8年目）→3=上位ランク（9〜10年目）→4=別の劇場（11年目〜）
+    /// 入門オーディション・昇格バトル・入れ替え戦の間隔（週）＝2か月に1回
     public static let battleIntervalWeeks = 8
-    /// 若手劇場の最終年（9年目から本劇場）
-    public static let youngTheaterLastYear = 8
+    /// 若手劇場の最終年（11年目から別の劇場）
+    public static let youngTheaterLastYear = 10
+    /// 上位ランクに上がる年（9年目から）
+    public static let upperRankFromYear = 9
+    /// 昇格バトルで好成績を取る通算回数（これでメンバー入り）
+    public static let goodNeeded = 3
+    /// 好成績を取った後に入れ替え戦で負けた時、戻る好成績の数
+    public static let goodAfterDemote = 2
     /// バトルの点＝ネタの完成度(上位2本の平均)×w1＋(表現と華の平均を100点満点にして)×w2＋知名度×w3＋前年の大会の加点＋運
     public static let battlePolishW = 0.40
     public static let battleAbilityW = 0.35
@@ -23,15 +30,23 @@ public enum LateWorkTuning {
     public static let battleGPBonusCap = 4.0
     /// 運の幅（±）
     public static let battleLuck = 6.0
-    /// 入団（なし→控え）／昇格（控え→レギュラー）／降格（レギュラー→控え：これ未満）
-    public static let battleEnterLine = 16.0
-    public static let battlePromoteLine = 36.0
-    public static let battleDemoteLine = 26.0
+    /// 入門オーディション：1次の通過線・2次の合格線
+    public static let auditionFirstLine = 14.0
+    public static let auditionSecondLine = 24.0
+    /// 昇格バトル：好成績の線／不振（これ未満）
+    public static let battleGoodLine = 32.0
+    public static let battlePoorLine = 22.0
+    /// 入れ替え戦：これ未満で若手劇場から出る（昇格バトルの組に戻る）
+    public static let swapDemoteLine = 24.0
     // --- 劇場の出番（自由週のカード） ---
     public static let slotRegularMoney = 3_000
     public static let slotRegularFame = 0.8
     public static let slotRegularStamina = -8.0
     public static let slotRegularPolish = 1.5
+    public static let slotUpperMoney = 4_000
+    public static let slotUpperFame = 1.0
+    public static let slotUpperStamina = -9.0
+    public static let slotUpperPolish = 1.7
     public static let slotHonMoney = 5_000
     public static let slotHonFame = 1.2
     public static let slotHonVeteranFame = 1.6
@@ -46,7 +61,7 @@ public enum LateWorkTuning {
     // --- 営業の出やすさ（本編の抽選でオファーが無かった自由週に、別抽選で営業を足す） ---
     public static let eigyoBase = 0.02
     public static let eigyoFameW = 0.0006
-    public static let eigyoRank = [0.0, 0.005, 0.015, 0.03]   // 劇場の段（なし/控え/レギュラー/本劇場）
+    public static let eigyoRank = [0.0, 0.005, 0.015, 0.02, 0.03]   // 劇場の段（所属外/入門後/若手/上位/別の劇場）
     public static let eigyoYearW = 0.0015                   // ベテランほど多い（年×）
     public static let eigyoCap = 0.10
     // --- 単独ライブ ---
@@ -101,12 +116,21 @@ public struct LatePlan {
 
 /// 劇場バトルの結果
 public struct TheaterBattleResult {
-    public enum Kind { case entered, promoted, demoted, stayed, missed }
+    public enum Kind {
+        case entryPassed, entryFirstOnly, entryMissed      // 入門オーディション（2次合格／1次だけ／1次で落ちた）
+        case battleGood, battleFair, battlePoor, joined    // 昇格バトル（好成績／ふつう／不振／3回目の好成績でメンバー入り）
+        case swapKept, swapDemoted                         // 若手劇場の入れ替え戦
+    }
     public let kind: Kind
     public let score: Double
     public let before: Int
     public let after: Int
+    /// 昇格バトルでの好成績の通算（この結果の後）
+    public let good: Int
 }
+
+/// 年の切り替えで起きる段の移動
+public enum TheaterMove { case upper, main }
 
 public enum LateWork {
 
@@ -138,7 +162,7 @@ public enum LateWork {
     // MARK: 劇場のメンバー
 
     public static func rankName(_ r: Int) -> String {
-        switch r { case 1: return "控え"; case 2: return "レギュラー"; case 3: return "本劇場"; default: return "なし" }
+        switch r { case 1: return "昇格バトル組"; case 2: return "若手ランク"; case 3: return "上位ランク"; case 4: return "別の劇場"; default: return "所属外" }
     }
     /// 劇場の名前（架空）
     public static let youngTheaterName = "あおば座"
@@ -152,47 +176,73 @@ public enum LateWork {
             + s.fame * LateWorkTuning.battleFameW + gp
     }
 
-    /// 9年目から本劇場へ（冪等）。レギュラーだった人は veteran。上がったら true
+    /// 年の切り替えによる移動（冪等）：9年目から上位ランク／11年目から別の劇場（上位ランクだった人は veteran）。動いたら返す
     @discardableResult
-    public static func promoteToMainTheater(_ s: inout GameState, year: Int) -> Bool {
-        guard year > LateWorkTuning.youngTheaterLastYear, rank(s) < 3 else { return false }
-        s.theaterVeteran = rank(s) == 2
-        s.theaterRank = 3
-        return true
+    public static func advanceByYear(_ s: inout GameState, year: Int) -> TheaterMove? {
+        let r = rank(s)
+        if year > LateWorkTuning.youngTheaterLastYear, r == 2 || r == 3 {
+            s.theaterVeteran = r == 3
+            s.theaterRank = 4
+            return .main
+        }
+        if year >= LateWorkTuning.upperRankFromYear, year <= LateWorkTuning.youngTheaterLastYear, r == 2 {
+            s.theaterRank = 3
+            return .upper
+        }
+        return nil
     }
 
-    /// 劇場バトルが今週の頭にあるか（若手劇場の間だけ・通算週が次の日に届いたら）
+    /// 入門オーディション・昇格バトル・入れ替え戦が今週の頭にあるか（若手劇場の間だけ・通算週が次の日に届いたら）
     public static func battleDue(_ s: GameState, year: Int, week: Int, config: GameConfig) -> Bool {
-        guard year <= LateWorkTuning.youngTheaterLastYear else { return false }
+        guard year <= LateWorkTuning.youngTheaterLastYear, rank(s) < 4 else { return false }
         return absWeek(year: year, week: week, config: config) >= (s.theaterNextBattle ?? LateWorkTuning.battleIntervalWeeks)
     }
 
-    /// バトルを1回行う（乱数は渡された別乱数から1回）。結果で段が動く。次のバトルは8週後
+    /// 2か月に1回の催しを1回行う（乱数は渡された別乱数から。入門は1次・2次で2回、他は1回）。次は8週後
     public static func runBattle<R: RandomSource>(_ s: inout GameState, year: Int, week: Int, config: GameConfig,
                                                   lastGPRounds: Int, rng: inout R) -> TheaterBattleResult {
+        let T = LateWorkTuning.self
         let before = rank(s)
-        let score = battleBase(s, config: config, lastGPRounds: lastGPRounds) + (rng.nextUniform() * 2 - 1) * LateWorkTuning.battleLuck
+        let base = battleBase(s, config: config, lastGPRounds: lastGPRounds)
+        func roll() -> Double { base + (rng.nextUniform() * 2 - 1) * T.battleLuck }
         var after = before
+        var score = 0.0
+        var good = s.theaterGood ?? 0
         let kind: TheaterBattleResult.Kind
         switch before {
         case 0:
-            if score >= LateWorkTuning.battleEnterLine { after = 1; kind = .entered } else { kind = .missed }
+            score = roll()
+            if score < T.auditionFirstLine { kind = .entryMissed }
+            else {
+                let second = roll()
+                score = second
+                if second >= T.auditionSecondLine { after = 1; kind = .entryPassed } else { kind = .entryFirstOnly }
+            }
         case 1:
-            if score >= LateWorkTuning.battlePromoteLine { after = 2; kind = .promoted } else { kind = .stayed }
+            score = roll()
+            if score >= T.battleGoodLine {
+                good += 1
+                if good >= T.goodNeeded { after = 2; kind = .joined } else { kind = .battleGood }
+            } else { kind = score < T.battlePoorLine ? .battlePoor : .battleFair }
         default:
-            if score < LateWorkTuning.battleDemoteLine { after = 1; kind = .demoted } else { kind = .stayed }
+            score = roll()
+            if score < T.swapDemoteLine { after = 1; good = T.goodAfterDemote; kind = .swapDemoted } else { kind = .swapKept }
         }
         s.theaterRank = after
-        s.theaterNextBattle = absWeek(year: year, week: week, config: config) + LateWorkTuning.battleIntervalWeeks
-        return TheaterBattleResult(kind: kind, score: score, before: before, after: after)
+        s.theaterGood = good
+        s.theaterNextBattle = absWeek(year: year, week: week, config: config) + T.battleIntervalWeeks
+        return TheaterBattleResult(kind: kind, score: score, before: before, after: after, good: good)
     }
 
-    /// 劇場の出番に立てるか（レギュラー以上）
+    /// 劇場の出番に立てるか（若手劇場のメンバー以上）
     public static func slotAvailable(_ s: GameState) -> Bool { rank(s) >= 2 }
 
-    /// 今週が寄席の出番順の見せ場か（本劇場・年1回・後半の自由週）
+    /// 劇場の名前（段に応じて）
+    public static func theaterName(_ s: GameState) -> String { rank(s) >= 4 ? mainTheaterName : youngTheaterName }
+
+    /// 今週が出番順の見せ場か（別の劇場・年1回・後半の自由週）
     public static func isHighlightWeek(_ s: GameState, year: Int, week: Int) -> Bool {
-        rank(s) >= 3 && s.theaterHighlightYear != year && week >= LateWorkTuning.highlightFromWeek
+        rank(s) >= 4 && s.theaterHighlightYear != year && week >= LateWorkTuning.highlightFromWeek
     }
 
     /// 出番順の名前（知名度の線）：0＝中盤／1＝中トリ／2＝トリ
@@ -209,9 +259,13 @@ public enum LateWork {
                             polish: T.slotHonPolish, title: "寄席の出番",
                             lines: ["\(mainTheaterName)の出番順は\(highlightNames[i])。", i == 2 ? "最後を任された。客席が静かに待っている。" : "出番順をもらった日は、いつもより客席が近い。"])
         }
-        if rank(s) >= 3 {
+        if rank(s) >= 4 {
             return LatePlan(effects: [.money(T.slotHonMoney), .fame(s.theaterVeteran == true ? T.slotHonVeteranFame : T.slotHonFame), .stamina(T.slotHonStamina)],
                             polish: T.slotHonPolish, title: "劇場の出番", lines: ["\(mainTheaterName)の出番に立った。"])
+        }
+        if rank(s) == 3 {
+            return LatePlan(effects: [.money(T.slotUpperMoney), .fame(T.slotUpperFame), .stamina(T.slotUpperStamina)],
+                            polish: T.slotUpperPolish, title: "劇場の出番", lines: ["\(youngTheaterName)の出番に立った。上位ランクの枠だ。"])
         }
         return LatePlan(effects: [.money(T.slotRegularMoney), .fame(T.slotRegularFame), .stamina(T.slotRegularStamina)],
                         polish: T.slotRegularPolish, title: "劇場の出番", lines: ["\(youngTheaterName)の出番に立った。"])
@@ -222,7 +276,7 @@ public enum LateWork {
     /// 本編の抽選でオファーが無かった自由週に、営業を足す確率（劇場の段と知名度とベテランで上がる）
     public static func eigyoChance(_ s: GameState, year: Int) -> Double {
         let T = LateWorkTuning.self
-        let p = T.eigyoBase + s.fame * T.eigyoFameW + T.eigyoRank[min(3, rank(s))] + Double(year) * T.eigyoYearW
+        let p = T.eigyoBase + s.fame * T.eigyoFameW + T.eigyoRank[min(4, rank(s))] + Double(year) * T.eigyoYearW
         return min(T.eigyoCap, p)
     }
 

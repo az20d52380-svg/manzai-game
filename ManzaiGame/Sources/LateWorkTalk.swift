@@ -10,76 +10,110 @@ enum LateWorkTalk {
     private static func a(_ n: String, _ t: String) -> Advice { Advice(name: n, text: t) }
     private static func pick(_ c: [[Advice]], _ salt: Int) -> [Advice] { c.isEmpty ? [] : c[abs(salt) % c.count] }
 
-    // MARK: 劇場バトルの結果（before＝バトル前の段）
+    // MARK: 入門オーディション・昇格バトル・入れ替え戦の結果
 
-    static func battle(_ kind: TheaterBattleResult.Kind, before: Int, salt: Int) -> [Advice] {
+    static func battle(_ kind: TheaterBattleResult.Kind, salt: Int) -> [Advice] {
         switch kind {
-        case .entered: return pick(entered, salt)
-        case .missed: return pick(missed, salt)
-        case .promoted: return pick(promoted, salt)
-        case .demoted: return pick(demoted, salt)
-        case .stayed: return pick(before >= 2 ? stayedRegular : stayedReserve, salt)
+        case .entryPassed: return pick(entryPassed, salt)
+        case .entryFirstOnly: return pick(entryFirstOnly, salt)
+        case .entryMissed: return pick(entryMissed, salt)
+        case .battleGood: return pick(battleGood, salt)
+        case .battleFair: return pick(battleFair, salt)
+        case .battlePoor: return pick(battlePoor, salt)
+        case .joined: return pick(joined, salt)
+        case .swapKept: return pick(swapKept, salt)
+        case .swapDemoted: return pick(swapDemoted, salt)
         }
     }
 
-    static let entered: [[Advice]] = [
-        [a("大塚", "お二人、合格です。来月から控えとして楽屋に入ってください"),
-         a("谷口", "やっと劇場に名前が載るね。家族にも言っていい？"),
-         a("俺", "うん、言っていいよ。まずは毎回顔を出そう")],
-        [a("大塚", "オーディションの結果です。お二人は控えで入ってもらいます"),
-         a("俺", "ありがとうございます。楽屋の決まりを教えてください"),
-         a("谷口", "控えでもうれしいよ。明日から、ここに通えるんだね")],
+    static let entryPassed: [[Advice]] = [
+        [a("大塚", "二次も通りました。来月から、昇格バトルに出てもらいます"),
+         a("谷口", "やっと入口に立てたね。ここからが本番だ"),
+         a("俺", "うん。バトルで三回、いい点を取ろう")],
+        [a("大塚", "お二人は二次も合格です。次は二か月後の昇格バトルです"),
+         a("俺", "ありがとうございます。ネタを仕上げて出ます"),
+         a("谷口", "家族にも言っていい？ まだ入口だけど、うれしいよ")],
     ]
-    static let missed: [[Advice]] = [
-        [a("大塚", "今回は見送りです。二か月後に、また受けられます"),
+    static let entryFirstOnly: [[Advice]] = [
+        [a("大塚", "一次は通りましたが、二次は届きませんでした"),
+         a("谷口", "惜しかったね。あと少しだったのに"),
+         a("俺", "うん。二か月後に、もう一度受けよう")],
+        [a("浅見", "二次まで進んだんですね。見ていて、すごいと思いました"),
+         a("谷口", "ありがとう。でも、結果は出なかったよ"),
+         a("俺", "次は二次を通る。それまでネタを直しておく")],
+    ]
+    static let entryMissed: [[Advice]] = [
+        [a("大塚", "今回は一次で見送りです。二か月後に、また受けられます"),
          a("谷口", "そっか。帰りに、あったかいものでも食べようよ"),
          a("俺", "うん。二か月後、もう一回受けよう")],
         [a("大塚", "お疲れさまでした。今回は、お二人の名前はありませんでした"),
          a("俺", "わかりました。次の日程だけ教えてください"),
-         a("谷口", "悔しいね。でも、まだ何回でも受けられるよ")],
+         a("谷口", "悔しいね。でも、年に何回も受けられるよ")],
     ]
-    static let promoted: [[Advice]] = [
-        [a("大塚", "お二人、来月からレギュラーです。出番表に名前を入れます"),
-         a("谷口", "レギュラーだって。控えの部屋も、今日で最後だね"),
-         a("俺", "うん。出番の日は、バイトを入れないようにする")],
-        [a("浅見", "レギュラー、おめでとうございます。ずっと見てました"),
-         a("谷口", "ありがとう。浅見たちも、すぐ上がってくるよ"),
+    static let battleGood: [[Advice]] = [
+        [a("大塚", "今日は上位に入りました。好成績の記録に付けておきます"),
+         a("谷口", "好成績、また一つ増えたね"),
+         a("俺", "うん。この調子で、三回そろえよう")],
+        [a("浅見", "今日の客席、お二人のところが一番静かでした"),
+         a("谷口", "ありがとう。聞いてもらえている感じがしたよ"),
+         a("俺", "次も同じ形で出す。ネタは崩さない")],
+    ]
+    static let battleFair: [[Advice]] = [
+        [a("大塚", "今回は中ほどでした。好成績には届いていません"),
+         a("谷口", "悪くはなかったけど、決め手が足りなかったね"),
+         a("俺", "次は、一本目のネタをもう少し磨こう")],
+        [a("野々村", "中ほどか。崩れてはいないから、焦るな"),
+         a("俺", "はい。二か月後に、もう一度出ます"),
+         a("谷口", "うん。ネタの順番も、見直してみよう")],
+    ]
+    static let battlePoor: [[Advice]] = [
+        [a("大塚", "今回は下のほうでした。ネタの見直しが必要です"),
+         a("谷口", "緊張して、早口になってたよね"),
+         a("俺", "稽古で、ゆっくり話す練習をしよう")],
+        [a("野々村", "今日は厳しかったな。ネタが古いままじゃないか"),
+         a("俺", "そうかもしれません。作り直します"),
+         a("谷口", "悔しいけど、次に向けて動こう")],
+    ]
+    static let joined: [[Advice]] = [
+        [a("大塚", "三回目の好成績です。お二人は、あおば座のメンバーです"),
+         a("谷口", "名前が、劇場の出番表に載るんだね"),
+         a("俺", "うん。出る日は、バイトを入れないようにする")],
+        [a("浅見", "メンバー入り、おめでとうございます。ずっと目標にしてました"),
+         a("谷口", "ありがとう。浅見も、すぐ上がってくるよ"),
          a("俺", "ありがとう。出番の日、よかったら見に来て")],
     ]
-    static let stayedReserve: [[Advice]] = [
-        [a("大塚", "今回も控えのままです。次は二か月後です"),
-         a("谷口", "また控えだね。でも、楽屋にはだいぶ慣れたよ"),
-         a("俺", "うん。次の二か月で、上がれるようにしよう")],
-        [a("浅見", "お二人、今回も控えなんですか。意外でした"),
-         a("谷口", "そう言ってもらえると、少し救われるよ"),
-         a("俺", "次は上がりたいね。今日は帰って休もう")],
-    ]
-    static let stayedRegular: [[Advice]] = [
-        [a("大塚", "お二人はレギュラーのままです。来月も出番表に入れます"),
-         a("俺", "ありがとうございます。来月もお願いします"),
+    static let swapKept: [[Advice]] = [
+        [a("大塚", "入れ替え戦は、お二人は残留です。次は二か月後です"),
+         a("俺", "ありがとうございます。次も残れるようにします"),
          a("谷口", "ほっとしたね。今日はぐっすり眠れそう")],
-        [a("大塚", "次の二か月も、レギュラーでお願いします"),
+        [a("大塚", "今回の入れ替え戦も、メンバーのままです"),
          a("谷口", "よかった。落ちるかもって、ずっと思ってたよ"),
-         a("俺", "{me}も同じだった。次も残れるようにしよう")],
+         a("俺", "{me}も同じだった。次も残ろう")],
     ]
-    static let demoted: [[Advice]] = [
-        [a("大塚", "残念ですが、来月から控えに戻ってもらいます"),
+    static let swapDemoted: [[Advice]] = [
+        [a("大塚", "残念ですが、入れ替え戦で負けました。メンバーから外れます"),
          a("谷口", "そっか……。楽屋の荷物、まとめなきゃね"),
-         a("俺", "二か月後に、もう一回上がろう")],
-        [a("野々村", "控えに戻ったと聞いた。次のバトルで取り返してくれ"),
+         a("俺", "昇格バトルで、もう一度上がろう")],
+        [a("野々村", "入れ替え戦で外れたと聞いた。次のバトルで取り返してくれ"),
          a("谷口", "はい。今度は落ちないようにします"),
          a("俺", "次のバトルまで、バイトを減らします")],
     ]
 
-    // MARK: 本劇場へ上がる日（veteran＝若手劇場のレギュラーだった）
+    // MARK: 年の切り替え：上位ランクへ（9年目）／別の劇場へ（11年目・veteran＝上位ランクだった）
+
+    static let upperRank: [[Advice]] = [
+        [a("大塚", "9年目に入りました。お二人は、今日から上位ランクです"),
+         a("谷口", "上位ランクか。出番も増えるのかな"),
+         a("俺", "うん。10年目までは、ここでバトルが続くよ")],
+    ]
 
     static func mainTheater(veteran: Bool) -> [Advice] {
         veteran
-        ? [a("大塚", "金華亭の支配人から連絡がありました。来月からあちらの出番です"),
+        ? [a("大塚", "金華亭から連絡がありました。11年目から、あちらの出番です"),
            a("谷口", "あおば座、長く通ったね。大塚さんにお礼を言いたいな"),
            a("俺", "うん。荷物を出す日に、二人で挨拶しよう")]
-        : [a("野々村", "金華亭から声がかかった。来月から寄席の出番に入れる"),
-           a("谷口", "寄席だって。服、ちゃんとしたのを買おうかな"),
+        : [a("野々村", "金華亭から声がかかった。11年目から、あちらの舞台に立てる"),
+           a("谷口", "あおば座を出るんだね。服、ちゃんとしたのを買おうかな"),
            a("俺", "うん。最初の出番の前に、二人で一回見に行こう")]
     }
 
@@ -212,7 +246,7 @@ enum LateWorkTalk {
 
     /// 全ての候補（テスト用）
     static var all: [[Advice]] {
-        entered + missed + promoted + stayedReserve + stayedRegular + demoted
+        entryPassed + entryFirstOnly + entryMissed + battleGood + battleFair + battlePoor + joined + swapKept + swapDemoted + upperRank
         + [mainTheater(veteran: true), mainTheater(veteran: false)]
         + chuban + nakatori + tori + (0...3).map { soloDecide(venue: $0) }
         + soloFull + soloBlack + soloRed + tvFirst + tvAgain + kanmuriTalk

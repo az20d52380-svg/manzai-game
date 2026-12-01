@@ -711,28 +711,38 @@ final class GameSession {
         let salt = y * 100 + w
         let lastGP = yearHistory.last?.roundsPassed ?? 0
         var battle: TheaterBattleResult?
-        var promoted = false
+        var moved: TheaterMove?
         runner.mutateLate { s in
             LateWork.soloExpire(&s, year: y)
-            promoted = LateWork.promoteToMainTheater(&s, year: y)
+            moved = LateWork.advanceByYear(&s, year: y)
             if LateWork.battleDue(s, year: y, week: w, config: cfg) {
                 var g = LateWork.rng(seed: seed, year: y, week: w, salt: 2)
                 battle = LateWork.runBattle(&s, year: y, week: w, config: cfg, lastGPRounds: lastGP, rng: &g)
             }
         }
-        if promoted {
-            let vet = runner.state.theaterVeteran == true
-            notice = ("本劇場へ", "\(LateWork.mainTheaterName)から声がかかった。" + (vet ? "若手劇場のレギュラーだった分、出番は多めになる。" : "ここからは寄席の舞台に立つ。"),
-                      LateWorkTalk.mainTheater(veteran: vet))
+        if let m = moved {
+            switch m {
+            case .upper:
+                notice = ("上位ランクへ", "\(LateWork.youngTheaterName)の上位ランクに上がった。出番の枠が少し大きくなる。", LateWorkTalk.upperRank[0])
+            case .main:
+                let vet = runner.state.theaterVeteran == true
+                notice = ("別の劇場へ", "\(LateWork.mainTheaterName)から声がかかった。" + (vet ? "上位ランクだった分、出番は多めになる。" : "ここからは寄席の舞台に立つ。"),
+                          LateWorkTalk.mainTheater(veteran: vet))
+            }
         }
         if let b = battle {
-            let talk = LateWorkTalk.battle(b.kind, before: b.before, salt: salt)
+            let talk = LateWorkTalk.battle(b.kind, salt: salt)
+            let n = LateWorkTuning.goodNeeded
             switch b.kind {
-            case .entered: notice = ("劇場バトル", "\(LateWork.youngTheaterName)のオーディションに受かった。まずは控えから。", talk)
-            case .promoted: notice = ("劇場バトル", "レギュラーに上がった。これから劇場の出番に立てる。", talk)
-            case .demoted: notice = ("劇場バトル", "レギュラーから控えに戻った。ネタを磨き直そう。", talk)
-            case .stayed: notice = ("劇場バトル", b.before >= 2 ? "レギュラーのまま残った。" : "今回も控えのまま。", talk)
-            case .missed: notice = ("劇場バトル", "\(LateWork.youngTheaterName)のオーディションは、今回は通らなかった。", talk)
+            case .entryPassed: notice = ("入門オーディション", "1次も2次も通った。次は2か月ごとの昇格バトル。好成績を通算\(n)回で\(LateWork.youngTheaterName)のメンバーになれる。", talk)
+            case .entryFirstOnly: notice = ("入門オーディション", "1次は通ったが、2次で落ちた。2か月後にまた受けられる。", talk)
+            case .entryMissed: notice = ("入門オーディション", "今回は1次で落ちた。2か月後にまた受けられる。", talk)
+            case .battleGood: notice = ("昇格バトル", "好成績。通算\(b.good)回目（メンバー入りまであと\(n - b.good)回）。", talk)
+            case .battleFair: notice = ("昇格バトル", "今回は中ほど。好成績は通算\(b.good)回のまま。", talk)
+            case .battlePoor: notice = ("昇格バトル", "今回は不振。ネタを磨き直そう。好成績は通算\(b.good)回のまま。", talk)
+            case .joined: notice = ("劇場のメンバーに", "好成績が通算\(n)回。\(LateWork.youngTheaterName)のメンバーになった。これから劇場の出番に立てる。", talk)
+            case .swapKept: notice = ("入れ替え戦", "メンバーのまま残った。次は2か月後。", talk)
+            case .swapDemoted: notice = ("入れ替え戦", "入れ替え戦で負けて、メンバーから外れた。昇格バトルでまた上がろう。", talk)
             }
         }
         state = runner.state
@@ -1648,7 +1658,7 @@ final class GameSession {
             s.netas = [neta(1), neta(2)]; s.money = 400_000
             switch mode {
             case "theater": s.theaterRank = 2; s.fame = 30
-            case "main": s.theaterRank = 3; s.theaterVeteran = true; s.fame = 50
+            case "main": s.theaterRank = 4; s.theaterVeteran = true; s.fame = 50
             case "solo", "solopick": s.fame = 50
             case "tv": s.fame = 40
             default: break
@@ -1660,7 +1670,8 @@ final class GameSession {
         switch mode {
         case "n_tori": theaterNotice = ("寄席の出番", "\(LateWork.mainTheaterName)の出番順はトリ。\n最後を任された。客席が静かに待っている。", LateWorkTalk.tori[1])
         case "n_red": theaterNotice = ("単独ライブ", "中劇場で単独ライブ。客は95人。\n客席は寂しかった。", LateWorkTalk.soloRed[0])
-        case "n_battle": theaterNotice = ("劇場バトル", "レギュラーから控えに戻った。ネタを磨き直そう。", LateWorkTalk.demoted[1])
+        case "n_battle": theaterNotice = ("入れ替え戦", "入れ替え戦で負けて、メンバーから外れた。昇格バトルでまた上がろう。", LateWorkTalk.swapDemoted[1])
+        case "n_entry": theaterNotice = ("入門オーディション", "1次は通ったが、2次で落ちた。2か月後にまた受けられる。", LateWorkTalk.entryFirstOnly[0])
         default: break
         }
     }

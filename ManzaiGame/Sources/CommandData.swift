@@ -153,7 +153,7 @@ extension CommandCatalog {
         if LateWork.slotAvailable(s) {
             let hl = LateWork.isHighlightWeek(s, year: year, week: week)
             let name = hl ? "寄席の出番（\(LateWork.highlightNames[LateWork.highlightTier(s)])）" : "劇場の出番"
-            let theater = LateWork.rank(s) >= 3 ? LateWork.mainTheaterName : LateWork.youngTheaterName
+            let theater = LateWork.theaterName(s)
             cards.append(CommandVariant(id: "late_theater", name: name, desc: hl ? "年に一度の出番順" : "\(theater)の舞台。お金は少し、ネタが育つ",
                                         glyph: "theatermasks.fill", action: .rest(.完全休養), isTrain: true, late: .theater(highlight: hl)))
         }
