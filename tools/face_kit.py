@@ -211,7 +211,7 @@ def person(cx, cy, p, scale=1.0):
     s = [f'<g transform="translate({cx},{cy}) scale({scale}) translate({-cx},{-cy})">']
     sk, skS = SKIN[p.get("skin", "n")]
     w, h = 62*hwf, 56
-    s.append(hair_back(cx, cy, w, h, p))
+    s.append(f'<g transform="translate({cx},{cy+6}) scale({1+(p.get("hv",1.18)-1)*0.5},{p.get("hv",1.18)}) translate({-cx},{-(cy+6)})">' + hair_back(cx, cy, w, h, p) + '</g>')
     s.append(torso(cx, cy, p))
     s.append(f'<rect x="{cx-14}" y="{cy+40}" width="28" height="22" fill="{sk}"/>')
     jaw = 18 if build in ("big",) else (34 if build == "chubby" else 28)
@@ -221,7 +221,8 @@ def person(cx, cy, p, scale=1.0):
         s.append(P(f"M{cx-w+1},{cy+2} q-10,4 0,16", sk) + P(f"M{cx+w-1},{cy+2} q10,4 0,16", sk))
     if p.get("earring"):
         s.append(f'<circle cx="{cx-w-2}" cy="{cy+22}" r="3.5" fill="#c1a550" stroke="{LINE}" stroke-width="1.5"/>')
-    s.append(hair_front(cx, cy, w, h, p))
+    hv = p.get("hv", 1.18)   # 髪の量（事務所の宣材の傾向：髪のシルエットが一番効く）
+    s.append(f'<g transform="translate({cx},{cy+6}) scale({1+(hv-1)*0.5},{hv}) translate({-cx},{-(cy+6)})">' + hair_front(cx, cy, w, h, p) + '</g>')
     if p.get("hair") not in ("bald", "thin", "buzz", "kaku", "perm", "afro", None) and not p.get("hat"):
         s.append(f'<path d="M{cx-w*0.55},{cy-h+2} Q{cx-w*0.2},{cy-h-8} {cx+w*0.15},{cy-h-6}" stroke="#ffffff" stroke-width="4" opacity="0.28" fill="none" stroke-linecap="round"/>')
     s.append(hat(cx, cy, w, h, p))
