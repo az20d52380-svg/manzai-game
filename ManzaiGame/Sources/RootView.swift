@@ -433,8 +433,8 @@ struct RootView: View {
             } else {
                 YearResultView(session: session,
                                onRestart: { returnToTitle() },
-                               onEnding: session.endingID != nil ? { showEnding = true } : nil,
-                               onNextYear: session.careerOver ? nil : { beginYearTurn() },
+                               onEnding: session.endingID != nil ? { AdGate.shared.showInterstitial(at: .yearEnd) { showEnding = true } } : nil,   // 【仮】年末総決算を閉じた後だけ広告（広告カット持ちは素通り）
+                               onNextYear: session.careerOver ? nil : { AdGate.shared.showInterstitial(at: .yearEnd) { beginYearTurn() } },
                                onRetire: session.canChooseRetire ? { session.retireAfterWin(); showEnding = true } : nil)
             }
         } else if let result = session.pendingResult {

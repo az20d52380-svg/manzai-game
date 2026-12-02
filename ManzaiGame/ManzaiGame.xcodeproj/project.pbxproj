@@ -119,6 +119,7 @@
 		9F1AFE6D5A19399C306975A3 /* CalendarPreoccupied1115Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E648FAD15E0681C8BFD554D /* CalendarPreoccupied1115Tests.swift */; };
 		9FB3C8B8D6363401D9B7EEFD /* S6bView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AAFBC0284B7A53A0A48C18D /* S6bView.swift */; };
 		A04542CD185A20BC467338C6 /* AppCoverage1025Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E271E3EB3BF64D4F08ABCC74 /* AppCoverage1025Tests.swift */; };
+		A1B529B6F893DD862F701792 /* AdMobProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4053A2C3FB13DEAD8F3BCDD9 /* AdMobProvider.swift */; };
 		A5261165B97770A127810577 /* CommandData.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBC4BFE7F49C021AD57F4D7 /* CommandData.swift */; };
 		A66F8433F9545816B3A9765C /* GachaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F066C29B4170D0D02565018 /* GachaView.swift */; };
 		A7F7AD0B63218B226448BFAB /* LoadsTheme1109Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DADF63CFDC2C3AC6F53F3AD4 /* LoadsTheme1109Tests.swift */; };
@@ -144,6 +145,7 @@
 		BCB4203ADB23680A3BB77E36 /* SmallCountSave1107Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B0571B153FA12FD6EAB8D5 /* SmallCountSave1107Tests.swift */; };
 		C0950C8F14B9A8C3050D4C9B /* OutfitM1Tests1202.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E881B63152B33BD230C9217 /* OutfitM1Tests1202.swift */; };
 		C135C70C43982811F7AD0254 /* ShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F4BD130E2E1C169A1A5799E /* ShopView.swift */; };
+		C248BD88575A193D1AC8221D /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D5DF3F3AE3F08EB0BFAA9FB4 /* GoogleMobileAds */; };
 		C2FC0B03D75C5DD30955F2E9 /* LateWork1130AppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92971B213D17638FA8C254F3 /* LateWork1130AppTests.swift */; };
 		C712E78003F444653742469B /* Names.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8BA6562B8B9B90803319E52 /* Names.swift */; };
 		C79CF09C294C4862B830F20A /* QualifierNoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AD82B142FBAB45CCE873CB9 /* QualifierNoticeView.swift */; };
@@ -230,6 +232,7 @@
 		3E034762E4A6192639CA2DCF /* WaIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaIcons.swift; sourceTree = "<group>"; };
 		3E0B0769E2FD9798657ADACB /* DynastyPlaytest1107Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynastyPlaytest1107Tests.swift; sourceTree = "<group>"; };
 		3F066C29B4170D0D02565018 /* GachaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GachaView.swift; sourceTree = "<group>"; };
+		4053A2C3FB13DEAD8F3BCDD9 /* AdMobProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdMobProvider.swift; sourceTree = "<group>"; };
 		4492DE4A3DD4D05998D96B2B /* StoreMeta1107Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreMeta1107Tests.swift; sourceTree = "<group>"; };
 		4515D0344B31D3E335F45E87 /* EndingReplayKind1117Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndingReplayKind1117Tests.swift; sourceTree = "<group>"; };
 		491663CE3624DC37D70977B8 /* KirokuBreakAtSpaces1116Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KirokuBreakAtSpaces1116Tests.swift; sourceTree = "<group>"; };
@@ -380,6 +383,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				74DDE7A5903D2D4934E9536F /* GameCore in Frameworks */,
+				C248BD88575A193D1AC8221D /* GoogleMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -507,6 +511,7 @@
 		734E0FBC1D89EFBB0B5DE8F6 /* Store */ = {
 			isa = PBXGroup;
 			children = (
+				4053A2C3FB13DEAD8F3BCDD9 /* AdMobProvider.swift */,
 				D8E215A1A530CA3FBC2B0257 /* AdProvider.swift */,
 				D10B1C879654055E2170C2C4 /* GachaState.swift */,
 				7FF328C240994A9AE25E60A6 /* GachaStore.swift */,
@@ -659,6 +664,7 @@
 			name = ManzaiGame;
 			packageProductDependencies = (
 				27B231D4CDB45E90519F75D6 /* GameCore */,
+				D5DF3F3AE3F08EB0BFAA9FB4 /* GoogleMobileAds */,
 			);
 			productName = ManzaiGame;
 			productReference = EC27C4A85A610F060F476DE5 /* ManzaiGame.app */;
@@ -703,6 +709,7 @@
 			mainGroup = 7B411AEBB469FC2723056E31;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				BA0F7C8C107C2B858F4EA6FB /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
 				60318896C25CEF3BA59E52E6 /* XCLocalSwiftPackageReference "../GameCore" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -765,6 +772,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5179064A2B5912376290FD3B /* AbilityUpView.swift in Sources */,
+				A1B529B6F893DD862F701792 /* AdMobProvider.swift in Sources */,
 				B72677A6EA7E5081CA546D98 /* AdProvider.swift in Sources */,
 				9C0D027CDCFED1A3CCE43054 /* CalendarView.swift in Sources */,
 				4671A140B09142E5B42D60D7 /* CharacterAvatars.swift in Sources */,
@@ -935,6 +943,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "漫才王になろう";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1016,6 +1025,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "漫才王になろう";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1172,10 +1182,26 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		BA0F7C8C107C2B858F4EA6FB /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = exactVersion;
+				version = 13.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		27B231D4CDB45E90519F75D6 /* GameCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GameCore;
+		};
+		D5DF3F3AE3F08EB0BFAA9FB4 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BA0F7C8C107C2B858F4EA6FB /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

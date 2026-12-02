@@ -52,7 +52,8 @@
 - 「Appのプライバシー」の回答、トラッキングの許可（ATT）を出すかを決める。
 【C】
 - 広告 SDK の組み込み（AdProvider の実装・区切りの3箇所：大会の結果の後／年の幕間／ログボ2倍のごほうび）。広告カット購入後に出さない分岐。テスト広告での確認。
-- ATT の確認画面と `NSUserTrackingUsageDescription` の文面。`PrivacyInfo.xcprivacy` の更新（収集データ・追跡先ドメイン）。
+- 【12/02 実装済み・仮】AdMob を AdMobProvider でつないだ（年末総決算の後のみ・非パーソナライズ・ATTなし）。**本物のID差し替え：広告ユニットID＝`Sources/Store/AdMobProvider.swift` の `unitID`、アプリID＝`project.yml` の `GADApplicationIdentifier（info.properties）`（→ `xcodegen generate`）。いまは Google のテスト用ID。**
+- （ATTは出さない決定。以下は不要）ATT の確認画面と `NSUserTrackingUsageDescription` の文面。`PrivacyInfo.xcprivacy` の更新（収集データ・追跡先ドメイン）。
 - privacy_policy_ja.md の【広告会社名】【URL】の差し替え。age_rating_answers.md の広告の項の更新。
 
 ## 6. app-ads.txt と GitHub Pages（目安：2〜3時間＋反映 数日）
