@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><g transform="translate(128,118) scale(1.0) translate(-128,-118)">
+<g transform="translate(128,124) scale(1.0899999999999999,1.18) translate(-128,-124)"></g>
+<clipPath id="t53"><path d="M53.760000000000005,258 Q55.760000000000005,184 128,178 Q200.24,184 202.24,258 Z"/></clipPath>
+<path d="M53.760000000000005,258 Q55.760000000000005,184 128,178 Q200.24,184 202.24,258 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g clip-path="url(#t53)">
+<path d="M156.16,180 Q196.24,190 202.24,258 L166.4,258 Z" fill="#bfbeb9" opacity="0.55"/>
+<path d="M94.72,182 L97.28,258 M161.28,182 L158.72,258" stroke="#2a2a30" stroke-width="6"/>
+</g>
+<path d="M112,178 L126,188 L118,194 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
+<path d="M144,178 L130,188 L138,194 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
+<path d="M123,184 L133,184 L134,218 L128,226 L122,218 Z" fill="#c8302a" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
+<rect x="114" y="158" width="28" height="22" fill="#f6d2b0"/>
+<path d="M62.28,112 Q62.28,62.0 128,62.0 Q193.72,62.0 193.72,112 Q193.72,156.0 128,174.0 Q62.28,156.0 62.28,112 Z" fill="#f6d2b0" stroke="#2b2020" stroke-width="4.16" stroke-linejoin="round" />
+<path d="M181.72,120 Q179.72,156.0 136,171.0 Q191.72,156.0 192.72,118 Z" fill="#e6b48e"/>
+<path d="M63.28,120 q-10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M192.72,120 q10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g transform="translate(128,124) scale(1.0899999999999999,1.18) translate(-128,-124)"><path d="M62.28,110 Q62.28,58.0 78.28,56.0 L177.72,56.0 Q193.72,58.0 193.72,110 Q128,90 62.28,110 Z" fill="#5a3a2a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
+
+<ellipse cx="94" cy="138" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/><ellipse cx="162" cy="138" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/>
+<path d="M97,101 L115,111" stroke="#482e21" stroke-width="7.68" stroke-linecap="round"/>
+<path d="M141,111 L159,101" stroke="#482e21" stroke-width="7.68" stroke-linecap="round"/>
+<path d="M100,122 L112,122" stroke="#2b2020" stroke-width="3.84" stroke-linecap="round"/>
+<path d="M144,122 L156,122" stroke="#2b2020" stroke-width="3.84" stroke-linecap="round"/>
+<path d="M117,145 Q128,162 139,145 Z" fill="#9a2a2a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+</g></svg>

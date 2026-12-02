@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><g transform="translate(128,118) scale(1.0) translate(-128,-118)">
+<g transform="translate(128,124) scale(1.0899999999999999,1.18) translate(-128,-124)"></g>
+<clipPath id="t111"><path d="M70.0,258 Q72.0,184 128,178 Q184.0,184 186.0,258 Z"/></clipPath>
+<path d="M70.0,258 Q72.0,184 128,178 Q184.0,184 186.0,258 Z" fill="#5a5a62" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g clip-path="url(#t111)">
+<path d="M150.0,180 Q180.0,190 186.0,258 L158.0,258 Z" fill="#46464c" opacity="0.55"/>
+</g>
+<path d="M112,179 Q128,192 144,179" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
+<rect x="114" y="158" width="28" height="22" fill="#f6d2b0"/>
+<path d="M66.0,112 Q66.0,62.0 128,62.0 Q190.0,62.0 190.0,112 Q190.0,146.0 128,174.0 Q66.0,146.0 66.0,112 Z" fill="#f6d2b0" stroke="#2b2020" stroke-width="4.16" stroke-linejoin="round" />
+<path d="M178.0,120 Q176.0,146.0 136,171.0 Q188.0,146.0 189.0,118 Z" fill="#e6b48e"/>
+<path d="M67.0,120 q-10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M189.0,120 q10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g transform="translate(128,124) scale(1.0899999999999999,1.18) translate(-128,-124)"><path d="M64.0,120 Q62.0,94 80.0,84 L76.0,108 Z" fill="#3a3036" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M192.0,120 Q194.0,94 176.0,84 L180.0,108 Z" fill="#3a3036" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M114,64.0 q14,-6 28,0" stroke="#3a3036" stroke-width="2.5" fill="none"/></g>
+
+<ellipse cx="94" cy="138" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/><ellipse cx="162" cy="138" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/>
+<path d="M97,106 L115,106" stroke="#2e262b" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<path d="M141,106 L159,106" stroke="#2e262b" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<path d="M100,122 L112,122" stroke="#2b2020" stroke-width="3.84" stroke-linecap="round"/>
+<path d="M144,122 L156,122" stroke="#2b2020" stroke-width="3.84" stroke-linecap="round"/>
+<path d="M119,146 Q128,155 137,146" stroke="#2b2020" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M114,88 q14,-4 28,0" stroke="#e6b48e" stroke-width="2.5" fill="none"/>
+<path d="M98,144 q4,6 10,6 M158,144 q-4,6 -10,6" stroke="#e6b48e" stroke-width="2" fill="none"/>
+</g></svg>

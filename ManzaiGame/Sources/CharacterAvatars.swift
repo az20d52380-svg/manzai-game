@@ -30,8 +30,14 @@ struct FaceSpec {
 struct CharacterFace: View {
     let spec: FaceSpec
     var size: CGFloat = 56
+    /// 顔画像（Assets の Faces）。あればコード描きの代わりにこちらを出す。
+    var art: String? = nil
 
     var body: some View {
+        if let art { FaceArtImage(name: art, size: size) } else { drawn }
+    }
+
+    @ViewBuilder private var drawn: some View {
         let faceR = size * 0.78
         ZStack {
             // 襟（顔の下の服・台形っぽく）
@@ -151,6 +157,38 @@ enum FaceCatalog {
         case nil, "俺": return ore(for: Names.kind)
         case FinalsMC.name: return mc
         default: return judge(name ?? "")   // 審査員の名前なら審査員の顔、それ以外は汎用
+        }
+    }
+}
+
+
+// MARK: 顔画像（1人1枚の SVG→Assets）
+
+/// 256x256 の顔画像を丸枠に出す。頭が中央よりやや上なので、拡大して顔を枠の中央へ寄せる。
+struct FaceArtImage: View {
+    let name: String
+    var size: CGFloat = 56
+    var body: some View {
+        Image(name).resizable().scaledToFill()
+            .frame(width: size, height: size)
+            .scaleEffect(1.12, anchor: UnitPoint(x: 0.5, y: 0.40))
+            .background(Color.white)
+            .clipShape(Circle())
+            .accessibilityHidden(true)
+    }
+}
+
+/// 組名から二人の顔を小さな丸で並べる（画像が無い組・自組は何も出さない）。
+struct ComboFacePair: View {
+    let comboName: String
+    var isSelf = false
+    var size: CGFloat = 28
+    var body: some View {
+        if !isSelf, let pair = FaceArt.rival(comboName) {
+            HStack(spacing: -size * 0.18) {
+                FaceArtImage(name: pair.0, size: size).overlay(Circle().stroke(YoseColor.washi, lineWidth: 1.5))
+                FaceArtImage(name: pair.1, size: size).overlay(Circle().stroke(YoseColor.washi, lineWidth: 1.5))
+            }
         }
     }
 }

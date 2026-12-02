@@ -642,6 +642,7 @@ struct FinalsPresentationView: View {
                     YoseTag(text: "暫定\(r)位", style: .outlineShu)
                 }
             }
+            ComboFacePair(comboName: e.name, isSelf: e.isSelf, size: 28)
             Text(displayName(e)).font(YoseFont.mincho(22)).foregroundStyle(YoseColor.sumi)
                 .lineLimit(1).minimumScaleFactor(0.6)
             Spacer(minLength: 6)
@@ -716,6 +717,7 @@ struct FinalsPresentationView: View {
                 HStack(spacing: 10) {
                     Text("\(i + 4)").font(YoseFont.number(15, weight: .black)).foregroundStyle(YoseColor.haiSumi)
                         .lineLimit(1).minimumScaleFactor(0.7).frame(width: 26)
+                    ComboFacePair(comboName: e.name, isSelf: e.isSelf, size: 22)
                     Text(displayName(e)).font(YoseFont.mincho(e.isSelf ? 15 : 13))
                         .foregroundStyle(YoseColor.sumi).lineLimit(1).minimumScaleFactor(0.7)
                     if e.isSelf { YoseTag(text: "あなた", style: .outlineShu) }
@@ -757,7 +759,7 @@ struct FinalsPresentationView: View {
 
     // MARK: 司会の吹き出し（決勝の進行役）
     private func mcBubble(_ text: String, cue: Bool = true) -> some View {
-        YoseSpeechBox(speaker: family(FinalsMC.name), text: text, roleLabel: "司会", showCue: cue)
+        YoseSpeechBox(speaker: family(FinalsMC.name), text: text, roleLabel: "司会", showCue: cue, faceArt: FaceArt.mc)
             .transition(.opacity)
     }
     /// 名前札には姓だけ（「鳴海 ジョー」→「鳴海」）
@@ -790,7 +792,7 @@ struct FinalsPresentationView: View {
     }
 
     private func judgeBox(_ j: JudgeScore, text: String, cue: Bool = true) -> some View {
-        YoseSpeechBox(speaker: family(j.name), text: text, roleLabel: "審査員", showCue: cue)
+        YoseSpeechBox(speaker: family(j.name), text: text, roleLabel: "審査員", showCue: cue, faceArt: FaceArt.judge(j.name))
             .overlay(alignment: .topTrailing) { YoseHankoStamp(text: "\(j.score)", isSquare: true, angle: 6).scaleEffect(0.72).offset(x: 6, y: -34) }   // 点数札は吹き出しの上へ出す（本文の右上に被らない）
             .padding(.top, 24)
     }

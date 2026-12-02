@@ -233,7 +233,7 @@ struct ChoiceEventOverlay: View {
             .overlay(alignment: .leading) { Rectangle().fill(YoseColor.enji).frame(width: 6) }
             .overlay(Rectangle().stroke(YoseColor.sumi, lineWidth: 1.5))
         } else {
-            YoseSpeechBox(speaker: a.name ?? "俺", text: a.text, showCue: cue)
+            YoseSpeechBox(speaker: a.name ?? "俺", text: a.text, showCue: cue, faceArt: FaceArt.speakerArt(a.name))
         }
     }
 

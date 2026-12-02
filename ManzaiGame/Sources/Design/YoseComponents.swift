@@ -308,11 +308,14 @@ struct YoseSpeechBox: View {
     let text: String
     var roleLabel: String? = nil
     var showCue = true
+    /// 話者の顔画像（Faces）。あれば名札の上に小さな丸で出す。
+    var faceArt: String? = nil
     @State private var blink = false
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
             VStack(spacing: 2) {
+                if let faceArt { FaceArtImage(name: faceArt, size: 44).overlay(Circle().stroke(YoseColor.kin, lineWidth: 1.5)) }
                 if let roleLabel {
                     Text(roleLabel).font(.system(size: Font.mzScaled(12, cap: 1.1), weight: .heavy)).lineLimit(1).minimumScaleFactor(0.85).foregroundStyle(YoseColor.kin)
                         .padding(.horizontal, 4).padding(.vertical, 1).background(YoseColor.kuroUrushi)

@@ -45,6 +45,7 @@
 		274A09C6852CB442400DAE49 /* se_taiko.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 90F1CCD211EF9B53B4DA3AF7 /* se_taiko.mp3 */; };
 		290A540EAC4D4FD7912614B4 /* se_tada.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = EDB0AA57D3930ABAC02C8D8D /* se_tada.mp3 */; };
 		29383121F034EDCD512A2999 /* YoseMilestoneFX.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3922B827A8BB6C8A1576AAC /* YoseMilestoneFX.swift */; };
+		2A0B64D2BE48DEA9DD9F8207 /* FaceArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057614130E4F7F9C4A3A3F29 /* FaceArt.swift */; };
 		2A0C4D15DED110C70394538A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F49ED139642FC2518E962F8 /* RootView.swift */; };
 		2CF0DA6FF334100C755ADEDF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C28779B3A3A70B4A8256AD4F /* PrivacyInfo.xcprivacy */; };
 		2D7CCCC64634FD7E538BAFAA /* se_drumroll.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AC61E4DA1FE6EF7E62016D0F /* se_drumroll.mp3 */; };
@@ -198,6 +199,7 @@
 		02D4C1B21E1D9D3943E6AB9C /* GachaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GachaTests.swift; sourceTree = "<group>"; };
 		03CD35C357DC138BA0BD8FF9 /* NetaCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetaCatalog.swift; sourceTree = "<group>"; };
 		0419DEBBB5870F13F4CCB037 /* ManzaiGameApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManzaiGameApp.swift; sourceTree = "<group>"; };
+		057614130E4F7F9C4A3A3F29 /* FaceArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceArt.swift; sourceTree = "<group>"; };
 		08B86D882DE6689C655ADD0C /* FanReportData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanReportData.swift; sourceTree = "<group>"; };
 		095D2F1E44B7AE4090BC3A7E /* StateSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateSyncTests.swift; sourceTree = "<group>"; };
 		0B56CF2CC9552602E05AC67B /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
@@ -433,6 +435,7 @@
 				CC1F100811789DF64591C427 /* DialogueData.swift */,
 				AFDB5AAD38FD1DA6F6F41B71 /* Endings.swift */,
 				16007007DF00D086ECC94A4C /* EndingViews.swift */,
+				057614130E4F7F9C4A3A3F29 /* FaceArt.swift */,
 				08B86D882DE6689C655ADD0C /* FanReportData.swift */,
 				24E06D95088D26FB3DC94453 /* FinalistAnnounceView.swift */,
 				117A684500F20F43E1885BB1 /* FinalsBroadcastIntro.swift */,
@@ -776,6 +779,7 @@
 				8F8EA73EBE8FB72EF969B0BE /* Endings.swift in Sources */,
 				D1ADCEC11D059311E59DF4F1 /* EventBackdropTable.swift in Sources */,
 				557A44DC9CC271F9216143B1 /* EventBackgrounds.swift in Sources */,
+				2A0B64D2BE48DEA9DD9F8207 /* FaceArt.swift in Sources */,
 				7929C910D01A177FA32BE25C /* FanReportData.swift in Sources */,
 				EADAE9F564AE5007CBDB8773 /* FinalistAnnounceView.swift in Sources */,
 				25EF8ED4FC7376A54D93FB3C /* FinalsBroadcastIntro.swift in Sources */,

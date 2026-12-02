@@ -74,7 +74,7 @@ struct TalkBubble: View {
             }
             .overlay(alignment: .topLeading) {
                 HStack(alignment: .bottom, spacing: 6) {
-                    CharacterFace(spec: FaceCatalog.speaker(name), size: faceSize)
+                    CharacterFace(spec: FaceCatalog.speaker(name), size: faceSize, art: FaceArt.speakerArt(name))
                         .overlay(Circle().stroke(.white, lineWidth: 3))
                         .shadow(color: Theme.ink.opacity(0.2), radius: 0, y: 2)
                     NameTag(name: name).padding(.bottom, 4)

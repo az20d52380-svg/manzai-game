@@ -71,7 +71,7 @@ struct ReminiscencePlayer: View {
                     RecallScriptRow(advice: lines[i])
                 }
                 if let last = lines.last {
-                    YoseSpeechBox(speaker: Names.show(last.name ?? "俺"), text: Names.show(last.text))
+                    YoseSpeechBox(speaker: Names.show(last.name ?? "俺"), text: Names.show(last.text), faceArt: FaceArt.speakerArt(last.name))
                 }
             }
             .frame(minHeight: 112, alignment: .bottom)

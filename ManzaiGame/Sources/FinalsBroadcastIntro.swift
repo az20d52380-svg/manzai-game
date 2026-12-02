@@ -185,7 +185,7 @@ struct FinalsBroadcastIntro: View {
                                 }
                                 .frame(height: 100)
                                 // 席札（顔）
-                                CharacterFace(spec: FaceCatalog.judge(judges[i]), size: 42)
+                                CharacterFace(spec: FaceCatalog.judge(judges[i]), size: 42, art: FaceArt.judge(judges[i]))
                                     .brightness(on ? 0 : -0.75).opacity(on ? 1 : 0.55)
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 140)
