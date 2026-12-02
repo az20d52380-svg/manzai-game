@@ -28,7 +28,9 @@ def prompt(pid):
     text = open(SHEET, encoding="utf-8").read()
     blocks = dict(re.findall(r"```prompt:(\w+)\n(.*?)```", text, re.S))
     if pid not in blocks: sys.exit(f"プロンプト {pid} が無い（あるもの: {', '.join(blocks)}）")
-    return (blocks.get("STYLE", "") + "\n" + blocks[pid]).strip()
+    # 顔（審査員・対戦相手）は和風フラットの共通画風を使わない＝ID が FACES_ で始まる物は STYLE を足さない
+    style = "" if pid.startswith("FACES_") else blocks.get("STYLE", "")
+    return (style + "\n" + blocks[pid]).strip()
 
 def draw(pid, n):
     if "flash" in MODEL.lower(): sys.exit("Flash 系は使わない決まり")
