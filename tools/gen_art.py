@@ -26,6 +26,8 @@ def add_spent():
 
 def prompt(pid):
     text = open(SHEET, encoding="utf-8").read()
+    rp = os.path.join(ROOT, "docs", "art_rival_prompts_1202.md")
+    if os.path.exists(rp): text += "\n" + open(rp, encoding="utf-8").read()
     blocks = dict(re.findall(r"```prompt:(\w+)\n(.*?)```", text, re.S))
     if pid not in blocks: sys.exit(f"プロンプト {pid} が無い（あるもの: {', '.join(blocks)}）")
     # 顔（審査員・対戦相手）は和風フラットの共通画風を使わない＝ID が FACES_ で始まる物は STYLE を足さない
