@@ -3,9 +3,9 @@
 <ellipse cx="105.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(105.0,92) scale(1.0) translate(-105.0,-92)">
 <g transform="translate(105.0,98) scale(1.0899999999999999,1.18) translate(-105.0,-98)"></g>
-<clipPath id="t109"><path d="M47.0,232 Q49.0,158 105.0,152 Q161.0,158 163.0,232 Z"/></clipPath>
+<clipPath id="t113"><path d="M47.0,232 Q49.0,158 105.0,152 Q161.0,158 163.0,232 Z"/></clipPath>
 <path d="M47.0,232 Q49.0,158 105.0,152 Q161.0,158 163.0,232 Z" fill="#2a2a30" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t109)">
+<g clip-path="url(#t113)">
 <path d="M127.0,154 Q157.0,164 163.0,232 L135.0,232 Z" fill="#202025" opacity="0.55"/>
 </g>
 <path d="M87.0,153 L105.0,192 L123.0,153 Z" fill="#5a5a62" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -31,9 +31,9 @@
 <ellipse cx="315.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(315.0,92) scale(1.0) translate(-315.0,-92)">
 <g transform="translate(315.0,98) scale(1.0899999999999999,1.18) translate(-315.0,-98)"></g>
-<clipPath id="t110"><path d="M240.76,232 Q242.76,158 315.0,152 Q387.24,158 389.24,232 Z"/></clipPath>
+<clipPath id="t114"><path d="M240.76,232 Q242.76,158 315.0,152 Q387.24,158 389.24,232 Z"/></clipPath>
 <path d="M240.76,232 Q242.76,158 315.0,152 Q387.24,158 389.24,232 Z" fill="#8a5a3a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t110)">
+<g clip-path="url(#t114)">
 <path d="M343.16,154 Q383.24,164 389.24,232 L353.4,232 Z" fill="#6b462d" opacity="0.55"/>
 </g>
 <path d="M297.0,153 L315.0,192 L333.0,153 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -66,9 +66,9 @@
 <ellipse cx="525.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(525.0,92) scale(1.0) translate(-525.0,-92)">
 <g transform="translate(525.0,98) scale(1.0899999999999999,1.18) translate(-525.0,-98)"></g>
-<clipPath id="t111"><path d="M467.0,232 Q469.0,158 525.0,152 Q581.0,158 583.0,232 Z"/></clipPath>
+<clipPath id="t115"><path d="M467.0,232 Q469.0,158 525.0,152 Q581.0,158 583.0,232 Z"/></clipPath>
 <path d="M467.0,232 Q469.0,158 525.0,152 Q581.0,158 583.0,232 Z" fill="#5a5a62" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t111)">
+<g clip-path="url(#t115)">
 <path d="M547.0,154 Q577.0,164 583.0,232 L555.0,232 Z" fill="#46464c" opacity="0.55"/>
 </g>
 <path d="M509.0,153 Q525.0,166 541.0,153" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
@@ -92,9 +92,9 @@
 <ellipse cx="735.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(735.0,92) scale(1.0) translate(-735.0,-92)">
 <g transform="translate(735.0,98) scale(1.0899999999999999,1.18) translate(-735.0,-98)"></g>
-<clipPath id="t112"><path d="M677.0,232 Q679.0,158 735.0,152 Q791.0,158 793.0,232 Z"/></clipPath>
+<clipPath id="t116"><path d="M677.0,232 Q679.0,158 735.0,152 Q791.0,158 793.0,232 Z"/></clipPath>
 <path d="M677.0,232 Q679.0,158 735.0,152 Q791.0,158 793.0,232 Z" fill="#3a5a8a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t112)">
+<g clip-path="url(#t116)">
 <path d="M757.0,154 Q787.0,164 793.0,232 L765.0,232 Z" fill="#2d466b" opacity="0.55"/>
 <path d="M727.0,162 L725.0,192 M743.0,162 L745.0,192" stroke="#f6f4ee" stroke-width="2.5"/>
 <path d="M709.0,210 L761.0,210 L757.0,232 L713.0,232 Z" fill="#2d466b" opacity="0.7"/>
@@ -117,9 +117,9 @@
 <ellipse cx="945.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(945.0,92) scale(1.0) translate(-945.0,-92)">
 <g transform="translate(945.0,98) scale(1.0899999999999999,1.18) translate(-945.0,-98)"></g>
-<clipPath id="t113"><path d="M896.28,232 Q898.28,158 945.0,152 Q991.72,158 993.72,232 Z"/></clipPath>
+<clipPath id="t117"><path d="M896.28,232 Q898.28,158 945.0,152 Q991.72,158 993.72,232 Z"/></clipPath>
 <path d="M896.28,232 Q898.28,158 945.0,152 Q991.72,158 993.72,232 Z" fill="#4a4a52" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t113)">
+<g clip-path="url(#t117)">
 <path d="M963.48,154 Q987.72,164 993.72,232 L970.2,232 Z" fill="#39393f" opacity="0.55"/>
 </g>
 <path d="M927.0,153 L945.0,192 L963.0,153 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -148,9 +148,9 @@
 <ellipse cx="1155.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(1155.0,92) scale(1.0) translate(-1155.0,-92)">
 <g transform="translate(1155.0,98) scale(1.0899999999999999,1.18) translate(-1155.0,-98)"></g>
-<clipPath id="t114"><path d="M1097.0,232 Q1099.0,158 1155.0,152 Q1211.0,158 1213.0,232 Z"/></clipPath>
+<clipPath id="t118"><path d="M1097.0,232 Q1099.0,158 1155.0,152 Q1211.0,158 1213.0,232 Z"/></clipPath>
 <path d="M1097.0,232 Q1099.0,158 1155.0,152 Q1211.0,158 1213.0,232 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t114)">
+<g clip-path="url(#t118)">
 <path d="M1177.0,154 Q1207.0,164 1213.0,232 L1185.0,232 Z" fill="#bcbbb6" opacity="0.55"/>
 </g>
 <path d="M1137.0,153 L1155.0,192 L1173.0,153 Z" fill="#1e1e24" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -176,9 +176,9 @@
 <ellipse cx="105.0" cy="320" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(105.0,362) scale(1.0) translate(-105.0,-362)">
 <g transform="translate(105.0,368) scale(1.0899999999999999,1.18) translate(-105.0,-368)"><path d="M161.0,310 Q201.0,316 189.0,402 Q177.0,372 157.0,330 Z" fill="#2a2026" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
-<clipPath id="t115"><path d="M47.0,502 Q49.0,428 105.0,422 Q161.0,428 163.0,502 Z"/></clipPath>
+<clipPath id="t119"><path d="M47.0,502 Q49.0,428 105.0,422 Q161.0,428 163.0,502 Z"/></clipPath>
 <path d="M47.0,502 Q49.0,428 105.0,422 Q161.0,428 163.0,502 Z" fill="#7d221e" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t115)">
+<g clip-path="url(#t119)">
 <path d="M127.0,424 Q157.0,434 163.0,502 L135.0,502 Z" fill="#611a17" opacity="0.55"/>
 </g>
 <path d="M87.0,423 L105.0,462 L123.0,423 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -204,9 +204,9 @@
 <ellipse cx="315.0" cy="320" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(315.0,362) scale(1.0) translate(-315.0,-362)">
 <g transform="translate(315.0,368) scale(1.0899999999999999,1.18) translate(-315.0,-368)"></g>
-<clipPath id="t116"><path d="M262.8,502 Q264.8,428 315.0,422 Q365.2,428 367.2,502 Z"/></clipPath>
+<clipPath id="t120"><path d="M262.8,502 Q264.8,428 315.0,422 Q365.2,428 367.2,502 Z"/></clipPath>
 <path d="M262.8,502 Q264.8,428 315.0,422 Q365.2,428 367.2,502 Z" fill="#e0b63a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t116)">
+<g clip-path="url(#t120)">
 <path d="M334.8,424 Q361.2,434 367.2,502 L342.0,502 Z" fill="#ae8d2d" opacity="0.55"/>
 </g>
 <path d="M299.0,423 Q315.0,436 331.0,423" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
@@ -227,9 +227,9 @@
 <ellipse cx="525.0" cy="320" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(525.0,362) scale(1.0) translate(-525.0,-362)">
 <g transform="translate(525.0,368) scale(1.0899999999999999,1.18) translate(-525.0,-368)"><path d="M457.48,354 Q455.48,402 467.48,408 L582.52,408 Q594.52,402 592.52,354 Z" fill="#4a3020" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
-<clipPath id="t117"><path d="M472.8,502 Q474.8,428 525.0,422 Q575.2,428 577.2,502 Z"/></clipPath>
+<clipPath id="t121"><path d="M472.8,502 Q474.8,428 525.0,422 Q575.2,428 577.2,502 Z"/></clipPath>
 <path d="M472.8,502 Q474.8,428 525.0,422 Q575.2,428 577.2,502 Z" fill="#8ec5e8" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t117)">
+<g clip-path="url(#t121)">
 <path d="M544.8,424 Q571.2,434 577.2,502 L552.0,502 Z" fill="#6e99b4" opacity="0.55"/>
 </g>
 <path d="M509.0,423 Q525.0,436 541.0,423" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
@@ -251,9 +251,9 @@
 <ellipse cx="735.0" cy="320" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(735.0,362) scale(1.0) translate(-735.0,-362)">
 <g transform="translate(735.0,368) scale(1.0899999999999999,1.18) translate(-735.0,-368)"><circle cx="735.0" cy="288" r="20" fill="#2a2026" stroke="#2b2020" stroke-width="3.2"/></g>
-<clipPath id="t118"><path d="M677.0,502 Q679.0,428 735.0,422 Q791.0,428 793.0,502 Z"/></clipPath>
+<clipPath id="t122"><path d="M677.0,502 Q679.0,428 735.0,422 Q791.0,428 793.0,502 Z"/></clipPath>
 <path d="M677.0,502 Q679.0,428 735.0,422 Q791.0,428 793.0,502 Z" fill="#cdb894" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t118)">
+<g clip-path="url(#t122)">
 <path d="M757.0,424 Q787.0,434 793.0,502 L765.0,502 Z" fill="#9f8f73" opacity="0.55"/>
 </g>
 <path d="M717.0,423 L735.0,462 L753.0,423 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -282,9 +282,9 @@
 <ellipse cx="945.0" cy="320" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(945.0,362) scale(1.0) translate(-945.0,-362)">
 <g transform="translate(945.0,368) scale(1.0899999999999999,1.18) translate(-945.0,-368)"></g>
-<clipPath id="t119"><path d="M896.28,502 Q898.28,428 945.0,422 Q991.72,428 993.72,502 Z"/></clipPath>
+<clipPath id="t123"><path d="M896.28,502 Q898.28,428 945.0,422 Q991.72,428 993.72,502 Z"/></clipPath>
 <path d="M896.28,502 Q898.28,428 945.0,422 Q991.72,428 993.72,502 Z" fill="#2c447f" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t119)">
+<g clip-path="url(#t123)">
 <path d="M963.48,424 Q987.72,434 993.72,502 L970.2,502 Z" fill="#223563" opacity="0.55"/>
 </g>
 <path d="M927.0,423 L945.0,462 L963.0,423 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -314,9 +314,9 @@
 <ellipse cx="1155.0" cy="320" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(1155.0,362) scale(1.0) translate(-1155.0,-362)">
 <g transform="translate(1155.0,368) scale(1.0899999999999999,1.18) translate(-1155.0,-368)"></g>
-<clipPath id="t120"><path d="M1097.0,502 Q1099.0,428 1155.0,422 Q1211.0,428 1213.0,502 Z"/></clipPath>
+<clipPath id="t124"><path d="M1097.0,502 Q1099.0,428 1155.0,422 Q1211.0,428 1213.0,502 Z"/></clipPath>
 <path d="M1097.0,502 Q1099.0,428 1155.0,422 Q1211.0,428 1213.0,502 Z" fill="#4a4a52" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t120)">
+<g clip-path="url(#t124)">
 <path d="M1177.0,424 Q1207.0,434 1213.0,502 L1185.0,502 Z" fill="#39393f" opacity="0.55"/>
 </g>
 <path d="M1137.0,423 L1155.0,462 L1173.0,423 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -343,9 +343,9 @@
 <ellipse cx="105.0" cy="590" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(105.0,632) scale(1.0) translate(-105.0,-632)">
 <g transform="translate(105.0,638) scale(1.0899999999999999,1.18) translate(-105.0,-638)"></g>
-<clipPath id="t121"><path d="M34.239999999999995,772 Q36.239999999999995,698 105.0,692 Q173.76,698 175.76,772 Z"/></clipPath>
+<clipPath id="t125"><path d="M34.239999999999995,772 Q36.239999999999995,698 105.0,692 Q173.76,698 175.76,772 Z"/></clipPath>
 <path d="M34.239999999999995,772 Q36.239999999999995,698 105.0,692 Q173.76,698 175.76,772 Z" fill="#8a5a3a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t121)">
+<g clip-path="url(#t125)">
 <path d="M131.84,694 Q169.76,704 175.76,772 L141.6,772 Z" fill="#6b462d" opacity="0.55"/>
 </g>
 <path d="M87.0,693 L105.0,732 L123.0,693 Z" fill="#6a4a2a" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -375,9 +375,9 @@
 <ellipse cx="315.0" cy="590" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(315.0,632) scale(1.0) translate(-315.0,-632)">
 <g transform="translate(315.0,638) scale(1.0899999999999999,1.18) translate(-315.0,-638)"><path d="M247.0,622 Q241.0,704 257.0,716 L373.0,716 Q389.0,704 383.0,622 Z" fill="#3a2a22" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
-<clipPath id="t122"><path d="M257.0,772 Q259.0,698 315.0,692 Q371.0,698 373.0,772 Z"/></clipPath>
+<clipPath id="t126"><path d="M257.0,772 Q259.0,698 315.0,692 Q371.0,698 373.0,772 Z"/></clipPath>
 <path d="M257.0,772 Q259.0,698 315.0,692 Q371.0,698 373.0,772 Z" fill="#7d221e" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t122)">
+<g clip-path="url(#t126)">
 <path d="M337.0,694 Q367.0,704 373.0,772 L345.0,772 Z" fill="#611a17" opacity="0.55"/>
 </g>
 <path d="M297.0,693 L315.0,732 L333.0,693 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -404,9 +404,9 @@
 <ellipse cx="525.0" cy="590" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(525.0,632) scale(1.0) translate(-525.0,-632)">
 <g transform="translate(525.0,638) scale(1.0899999999999999,1.18) translate(-525.0,-638)"></g>
-<clipPath id="t123"><path d="M467.0,772 Q469.0,698 525.0,692 Q581.0,698 583.0,772 Z"/></clipPath>
+<clipPath id="t127"><path d="M467.0,772 Q469.0,698 525.0,692 Q581.0,698 583.0,772 Z"/></clipPath>
 <path d="M467.0,772 Q469.0,698 525.0,692 Q581.0,698 583.0,772 Z" fill="#4a5a4a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t123)">
+<g clip-path="url(#t127)">
 <path d="M547.0,694 Q577.0,704 583.0,772 L555.0,772 Z" fill="#394639" opacity="0.55"/>
 </g>
 <path d="M509.0,693 Q525.0,706 541.0,693" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
@@ -431,9 +431,9 @@
 <ellipse cx="735.0" cy="590" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(735.0,632) scale(1.0) translate(-735.0,-632)">
 <g transform="translate(735.0,638) scale(1.0899999999999999,1.18) translate(-735.0,-638)"></g>
-<clipPath id="t124"><path d="M677.0,772 Q679.0,698 735.0,692 Q791.0,698 793.0,772 Z"/></clipPath>
+<clipPath id="t128"><path d="M677.0,772 Q679.0,698 735.0,692 Q791.0,698 793.0,772 Z"/></clipPath>
 <path d="M677.0,772 Q679.0,698 735.0,692 Q791.0,698 793.0,772 Z" fill="#1e1e24" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t124)">
+<g clip-path="url(#t128)">
 <path d="M757.0,694 Q787.0,704 793.0,772 L765.0,772 Z" fill="#17171c" opacity="0.55"/>
 <path d="M727.0,702 L725.0,732 M743.0,702 L745.0,732" stroke="#f6f4ee" stroke-width="2.5"/>
 <path d="M709.0,750 L761.0,750 L757.0,772 L713.0,772 Z" fill="#17171c" opacity="0.7"/>
@@ -458,9 +458,9 @@
 <ellipse cx="945.0" cy="590" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(945.0,632) scale(1.0) translate(-945.0,-632)">
 <g transform="translate(945.0,638) scale(1.0899999999999999,1.18) translate(-945.0,-638)"></g>
-<clipPath id="t125"><path d="M887.0,772 Q889.0,698 945.0,692 Q1001.0,698 1003.0,772 Z"/></clipPath>
+<clipPath id="t129"><path d="M887.0,772 Q889.0,698 945.0,692 Q1001.0,698 1003.0,772 Z"/></clipPath>
 <path d="M887.0,772 Q889.0,698 945.0,692 Q1001.0,698 1003.0,772 Z" fill="#2a2a30" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t125)">
+<g clip-path="url(#t129)">
 <path d="M967.0,694 Q997.0,704 1003.0,772 L975.0,772 Z" fill="#202025" opacity="0.55"/>
 </g>
 <path d="M929.0,693 Q945.0,706 961.0,693" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
@@ -486,9 +486,9 @@
 <ellipse cx="1155.0" cy="590" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(1155.0,632) scale(1.0) translate(-1155.0,-632)">
 <g transform="translate(1155.0,638) scale(1.0899999999999999,1.18) translate(-1155.0,-638)"></g>
-<clipPath id="t126"><path d="M1084.24,772 Q1086.24,698 1155.0,692 Q1223.76,698 1225.76,772 Z"/></clipPath>
+<clipPath id="t130"><path d="M1084.24,772 Q1086.24,698 1155.0,692 Q1223.76,698 1225.76,772 Z"/></clipPath>
 <path d="M1084.24,772 Q1086.24,698 1155.0,692 Q1223.76,698 1225.76,772 Z" fill="#3a6a5a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t126)">
+<g clip-path="url(#t130)">
 <path d="M1181.84,694 Q1219.76,704 1225.76,772 L1191.6,772 Z" fill="#2d5246" opacity="0.55"/>
 <path d="M1092.24,712 L1104.24,772 M1217.76,712 L1205.76,772" stroke="#f3d75a" stroke-width="5"/>
 <path d="M1155.0,698 L1155.0,772" stroke="#2b2020" stroke-width="2.5"/>
@@ -513,9 +513,9 @@
 <ellipse cx="105.0" cy="860" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(105.0,902) scale(1.0) translate(-105.0,-902)">
 <g transform="translate(105.0,908) scale(1.0899999999999999,1.18) translate(-105.0,-908)"></g>
-<clipPath id="t127"><path d="M56.28,1042 Q58.28,968 105.0,962 Q151.72,968 153.72,1042 Z"/></clipPath>
+<clipPath id="t131"><path d="M56.28,1042 Q58.28,968 105.0,962 Q151.72,968 153.72,1042 Z"/></clipPath>
 <path d="M56.28,1042 Q58.28,968 105.0,962 Q151.72,968 153.72,1042 Z" fill="#6a5a4a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t127)">
+<g clip-path="url(#t131)">
 <path d="M123.48,964 Q147.72,974 153.72,1042 L130.2,1042 Z" fill="#524639" opacity="0.55"/>
 </g>
 <path d="M87.0,963 L105.0,1002 L123.0,963 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -543,9 +543,9 @@
 <ellipse cx="315.0" cy="860" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(315.0,902) scale(1.0) translate(-315.0,-902)">
 <g transform="translate(315.0,908) scale(1.0899999999999999,1.18) translate(-315.0,-908)"><path d="M245.0,894 Q243.0,942 255.0,948 L375.0,948 Q387.0,942 385.0,894 Z" fill="#1e1a26" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
-<clipPath id="t128"><path d="M257.0,1042 Q259.0,968 315.0,962 Q371.0,968 373.0,1042 Z"/></clipPath>
+<clipPath id="t132"><path d="M257.0,1042 Q259.0,968 315.0,962 Q371.0,968 373.0,1042 Z"/></clipPath>
 <path d="M257.0,1042 Q259.0,968 315.0,962 Q371.0,968 373.0,1042 Z" fill="#4a4a52" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t128)">
+<g clip-path="url(#t132)">
 <path d="M337.0,964 Q367.0,974 373.0,1042 L345.0,1042 Z" fill="#39393f" opacity="0.55"/>
 </g>
 <path d="M297.0,963 L315.0,1002 L333.0,963 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -573,9 +573,9 @@
 <ellipse cx="525.0" cy="860" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(525.0,902) scale(1.0) translate(-525.0,-902)">
 <g transform="translate(525.0,908) scale(1.0899999999999999,1.18) translate(-525.0,-908)"></g>
-<clipPath id="t129"><path d="M467.0,1042 Q469.0,968 525.0,962 Q581.0,968 583.0,1042 Z"/></clipPath>
+<clipPath id="t133"><path d="M467.0,1042 Q469.0,968 525.0,962 Q581.0,968 583.0,1042 Z"/></clipPath>
 <path d="M467.0,1042 Q469.0,968 525.0,962 Q581.0,968 583.0,1042 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t129)">
+<g clip-path="url(#t133)">
 <path d="M547.0,964 Q577.0,974 583.0,1042 L555.0,1042 Z" fill="#bfbeb9" opacity="0.55"/>
 </g>
 <path d="M509.0,962 L523.0,972 L515.0,978 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
@@ -600,9 +600,9 @@
 <ellipse cx="735.0" cy="860" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(735.0,902) scale(1.0) translate(-735.0,-902)">
 <g transform="translate(735.0,908) scale(1.0899999999999999,1.18) translate(-735.0,-908)"></g>
-<clipPath id="t130"><path d="M664.24,1042 Q666.24,968 735.0,962 Q803.76,968 805.76,1042 Z"/></clipPath>
+<clipPath id="t134"><path d="M664.24,1042 Q666.24,968 735.0,962 Q803.76,968 805.76,1042 Z"/></clipPath>
 <path d="M664.24,1042 Q666.24,968 735.0,962 Q803.76,968 805.76,1042 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t130)">
+<g clip-path="url(#t134)">
 <path d="M761.84,964 Q799.76,974 805.76,1042 L771.6,1042 Z" fill="#bcbbb6" opacity="0.55"/>
 </g>
 <path d="M719.0,963 Q735.0,976 751.0,963" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
@@ -627,9 +627,9 @@
 <ellipse cx="945.0" cy="860" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(945.0,902) scale(1.0) translate(-945.0,-902)">
 <g transform="translate(945.0,908) scale(1.0899999999999999,1.18) translate(-945.0,-908)"><path d="M1001.0,850 Q1041.0,856 1029.0,942 Q1017.0,912 997.0,870 Z" fill="#4a3020" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
-<clipPath id="t131"><path d="M887.0,1042 Q889.0,968 945.0,962 Q1001.0,968 1003.0,1042 Z"/></clipPath>
+<clipPath id="t135"><path d="M887.0,1042 Q889.0,968 945.0,962 Q1001.0,968 1003.0,1042 Z"/></clipPath>
 <path d="M887.0,1042 Q889.0,968 945.0,962 Q1001.0,968 1003.0,1042 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t131)">
+<g clip-path="url(#t135)">
 <path d="M967.0,964 Q997.0,974 1003.0,1042 L975.0,1042 Z" fill="#bfbeb9" opacity="0.55"/>
 </g>
 <path d="M929.0,962 L943.0,972 L935.0,978 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
@@ -654,9 +654,9 @@
 <ellipse cx="1155.0" cy="860" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(1155.0,902) scale(1.0) translate(-1155.0,-902)">
 <g transform="translate(1155.0,908) scale(1.0899999999999999,1.18) translate(-1155.0,-908)"></g>
-<clipPath id="t132"><path d="M1097.0,1042 Q1099.0,968 1155.0,962 Q1211.0,968 1213.0,1042 Z"/></clipPath>
+<clipPath id="t136"><path d="M1097.0,1042 Q1099.0,968 1155.0,962 Q1211.0,968 1213.0,1042 Z"/></clipPath>
 <path d="M1097.0,1042 Q1099.0,968 1155.0,962 Q1211.0,968 1213.0,1042 Z" fill="#8ec5e8" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t132)">
+<g clip-path="url(#t136)">
 <path d="M1177.0,964 Q1207.0,974 1213.0,1042 L1185.0,1042 Z" fill="#6e99b4" opacity="0.55"/>
 </g>
 <path d="M1139.0,962 L1153.0,972 L1145.0,978 Z" fill="#8ec5e8" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
@@ -681,9 +681,9 @@
 <ellipse cx="105.0" cy="1130" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(105.0,1172) scale(1.0) translate(-105.0,-1172)">
 <g transform="translate(105.0,1178) scale(1.0899999999999999,1.18) translate(-105.0,-1178)"><path d="M161.0,1120 Q201.0,1126 189.0,1212 Q177.0,1182 157.0,1140 Z" fill="#2a2026" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
-<clipPath id="t133"><path d="M47.0,1312 Q49.0,1238 105.0,1232 Q161.0,1238 163.0,1312 Z"/></clipPath>
+<clipPath id="t137"><path d="M47.0,1312 Q49.0,1238 105.0,1232 Q161.0,1238 163.0,1312 Z"/></clipPath>
 <path d="M47.0,1312 Q49.0,1238 105.0,1232 Q161.0,1238 163.0,1312 Z" fill="#8ed8b8" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t133)">
+<g clip-path="url(#t137)">
 <path d="M127.0,1234 Q157.0,1244 163.0,1312 L135.0,1312 Z" fill="#6ea88f" opacity="0.55"/>
 </g>
 <path d="M87.0,1233 L105.0,1272 L123.0,1233 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -709,9 +709,9 @@
 <ellipse cx="315.0" cy="1130" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(315.0,1172) scale(1.0) translate(-315.0,-1172)">
 <g transform="translate(315.0,1178) scale(1.0899999999999999,1.18) translate(-315.0,-1178)"></g>
-<clipPath id="t134"><path d="M262.8,1312 Q264.8,1238 315.0,1232 Q365.2,1238 367.2,1312 Z"/></clipPath>
+<clipPath id="t138"><path d="M262.8,1312 Q264.8,1238 315.0,1232 Q365.2,1238 367.2,1312 Z"/></clipPath>
 <path d="M262.8,1312 Q264.8,1238 315.0,1232 Q365.2,1238 367.2,1312 Z" fill="#a07a5a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t134)">
+<g clip-path="url(#t138)">
 <path d="M334.8,1234 Q361.2,1244 367.2,1312 L342.0,1312 Z" fill="#7c5f46" opacity="0.55"/>
 </g>
 <path d="M297.0,1233 L315.0,1272 L333.0,1233 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -738,9 +738,9 @@
 <ellipse cx="525.0" cy="1130" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(525.0,1172) scale(1.0) translate(-525.0,-1172)">
 <g transform="translate(525.0,1178) scale(1.0899999999999999,1.18) translate(-525.0,-1178)"><path d="M455.0,1164 Q453.0,1212 465.0,1218 L585.0,1218 Q597.0,1212 595.0,1164 Z" fill="#3a2a22" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
-<clipPath id="t135"><path d="M467.0,1312 Q469.0,1238 525.0,1232 Q581.0,1238 583.0,1312 Z"/></clipPath>
+<clipPath id="t139"><path d="M467.0,1312 Q469.0,1238 525.0,1232 Q581.0,1238 583.0,1312 Z"/></clipPath>
 <path d="M467.0,1312 Q469.0,1238 525.0,1232 Q581.0,1238 583.0,1312 Z" fill="#c8a0a0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t135)">
+<g clip-path="url(#t139)">
 <path d="M547.0,1234 Q577.0,1244 583.0,1312 L555.0,1312 Z" fill="#9c7c7c" opacity="0.55"/>
 </g>
 <path d="M507.0,1233 L525.0,1272 L543.0,1233 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -767,9 +767,9 @@
 <ellipse cx="735.0" cy="1130" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(735.0,1172) scale(1.0) translate(-735.0,-1172)">
 <g transform="translate(735.0,1178) scale(1.0899999999999999,1.18) translate(-735.0,-1178)"></g>
-<clipPath id="t136"><path d="M677.0,1312 Q679.0,1238 735.0,1232 Q791.0,1238 793.0,1312 Z"/></clipPath>
+<clipPath id="t140"><path d="M677.0,1312 Q679.0,1238 735.0,1232 Q791.0,1238 793.0,1312 Z"/></clipPath>
 <path d="M677.0,1312 Q679.0,1238 735.0,1232 Q791.0,1238 793.0,1312 Z" fill="#6a6a72" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t136)">
+<g clip-path="url(#t140)">
 <path d="M757.0,1234 Q787.0,1244 793.0,1312 L765.0,1312 Z" fill="#525258" opacity="0.55"/>
 </g>
 <path d="M719.0,1233 Q735.0,1246 751.0,1233" stroke="#2b2020" stroke-width="2.5600000000000005" fill="#f6d2b0"/>
@@ -796,9 +796,9 @@
 <ellipse cx="945.0" cy="1130" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(945.0,1172) scale(1.0) translate(-945.0,-1172)">
 <g transform="translate(945.0,1178) scale(1.0899999999999999,1.18) translate(-945.0,-1178)"></g>
-<clipPath id="t137"><path d="M887.0,1312 Q889.0,1238 945.0,1232 Q1001.0,1238 1003.0,1312 Z"/></clipPath>
+<clipPath id="t141"><path d="M887.0,1312 Q889.0,1238 945.0,1232 Q1001.0,1238 1003.0,1312 Z"/></clipPath>
 <path d="M887.0,1312 Q889.0,1238 945.0,1232 Q1001.0,1238 1003.0,1312 Z" fill="#4a4a52" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t137)">
+<g clip-path="url(#t141)">
 <path d="M967.0,1234 Q997.0,1244 1003.0,1312 L975.0,1312 Z" fill="#39393f" opacity="0.55"/>
 </g>
 <path d="M927.0,1233 L945.0,1272 L963.0,1233 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -827,9 +827,9 @@
 <ellipse cx="1155.0" cy="1130" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(1155.0,1172) scale(1.0) translate(-1155.0,-1172)">
 <g transform="translate(1155.0,1178) scale(1.0899999999999999,1.18) translate(-1155.0,-1178)"></g>
-<clipPath id="t138"><path d="M1097.0,1312 Q1099.0,1238 1155.0,1232 Q1211.0,1238 1213.0,1312 Z"/></clipPath>
+<clipPath id="t142"><path d="M1097.0,1312 Q1099.0,1238 1155.0,1232 Q1211.0,1238 1213.0,1312 Z"/></clipPath>
 <path d="M1097.0,1312 Q1099.0,1238 1155.0,1232 Q1211.0,1238 1213.0,1312 Z" fill="#c8b48a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t138)">
+<g clip-path="url(#t142)">
 <path d="M1177.0,1234 Q1207.0,1244 1213.0,1312 L1185.0,1312 Z" fill="#9c8c6b" opacity="0.55"/>
 </g>
 <path d="M1137.0,1233 L1155.0,1272 L1173.0,1233 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -853,9 +853,9 @@
 <ellipse cx="105.0" cy="1400" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(105.0,1442) scale(1.0) translate(-105.0,-1442)">
 <g transform="translate(105.0,1448) scale(1.0899999999999999,1.18) translate(-105.0,-1448)"></g>
-<clipPath id="t139"><path d="M52.8,1582 Q54.8,1508 105.0,1502 Q155.2,1508 157.2,1582 Z"/></clipPath>
+<clipPath id="t143"><path d="M52.8,1582 Q54.8,1508 105.0,1502 Q155.2,1508 157.2,1582 Z"/></clipPath>
 <path d="M52.8,1582 Q54.8,1508 105.0,1502 Q155.2,1508 157.2,1582 Z" fill="#1e1e24" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t139)">
+<g clip-path="url(#t143)">
 <path d="M124.8,1504 Q151.2,1514 157.2,1582 L132.0,1582 Z" fill="#17171c" opacity="0.55"/>
 </g>
 <path d="M87.0,1503 L105.0,1542 L123.0,1503 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
@@ -881,9 +881,9 @@
 <ellipse cx="315.0" cy="1400" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
 <g transform="translate(315.0,1442) scale(1.0) translate(-315.0,-1442)">
 <g transform="translate(315.0,1448) scale(1.0899999999999999,1.18) translate(-315.0,-1448)"></g>
-<clipPath id="t140"><path d="M257.0,1582 Q259.0,1508 315.0,1502 Q371.0,1508 373.0,1582 Z"/></clipPath>
+<clipPath id="t144"><path d="M257.0,1582 Q259.0,1508 315.0,1502 Q371.0,1508 373.0,1582 Z"/></clipPath>
 <path d="M257.0,1582 Q259.0,1508 315.0,1502 Q371.0,1508 373.0,1582 Z" fill="#1b2b55" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
-<g clip-path="url(#t140)">
+<g clip-path="url(#t144)">
 <path d="M337.0,1504 Q367.0,1514 373.0,1582 L345.0,1582 Z" fill="#152142" opacity="0.55"/>
 </g>
 <path d="M297.0,1503 L315.0,1542 L333.0,1503 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />

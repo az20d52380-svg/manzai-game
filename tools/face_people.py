@@ -197,3 +197,11 @@ def _vary(lst, kind):
     return out
 RIVALS = _vary(RIVALS, "r")
 EVENTS = _vary(EVENTS, "e")
+
+# 主人公の二人（性別で4通り・衣装 standard の色＝CharacterAvatars の FaceSpec と同じ色味）
+PLAYERS = [
+    ("俺（男）", M(hair="short", hc="#40394F", eyes="white", es=1.1, brow=2, mouth="smile", **suit("#4A7BE8", "tie", "#2E55B0"))),
+    ("俺（女）", F(hair="long", hc="#40394F", es=1.1, brow=1, mouth="smile", top="jacket", cloth="#8A7BE8", shirt=SHIRO)),
+    ("相方（男）", M(hair="mash", hc="#2E2838", eyes="gyoro", mouth="open", **suit("#F0533E", "tie", "#B02318"))),
+    ("相方（女）", F(hair="bun", hc="#2E2838", es=1.15, mouth="open", top="jacket", cloth="#F07FA0", shirt=SHIRO)),
+]

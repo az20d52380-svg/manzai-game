@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 270" width="840" height="270" font-family="Hiragino Sans, sans-serif"><rect width="840" height="270" fill="#140e0c"/>
+<rect x="5" y="5" width="200" height="260" rx="8" fill="#22303a"/>
+<ellipse cx="105.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
+<g transform="translate(105.0,92) scale(1.0) translate(-105.0,-92)">
+<g transform="translate(105.0,98) scale(1.0899999999999999,1.18) translate(-105.0,-98)"></g>
+<clipPath id="t1"><path d="M47.0,232 Q49.0,158 105.0,152 Q161.0,158 163.0,232 Z"/></clipPath>
+<path d="M47.0,232 Q49.0,158 105.0,152 Q161.0,158 163.0,232 Z" fill="#4A7BE8" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g clip-path="url(#t1)">
+<path d="M127.0,154 Q157.0,164 163.0,232 L135.0,232 Z" fill="#395fb4" opacity="0.55"/>
+</g>
+<path d="M87.0,153 L105.0,192 L123.0,153 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
+<path d="M87.0,152 L99.0,196 L71.0,172 L79.0,156 Z" fill="#395fb4" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M123.0,152 L111.0,196 L139.0,172 L131.0,156 Z" fill="#395fb4" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M90.0,152 L102.0,162 L93.0,168 Z M120.0,152 L108.0,162 L117.0,168 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M100.0,158 L110.0,158 L111.0,192 L105.0,200 L99.0,192 Z" fill="#2E55B0" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
+<rect x="91.0" y="132" width="28" height="22" fill="#f6d2b0"/>
+<path d="M43.0,86 Q43.0,36 105.0,36 Q167.0,36 167.0,86 Q167.0,120 105.0,148 Q43.0,120 43.0,86 Z" fill="#f6d2b0" stroke="#2b2020" stroke-width="4.16" stroke-linejoin="round" />
+<path d="M155.0,94 Q153.0,120 113.0,145 Q165.0,120 166.0,92 Z" fill="#e6b48e"/>
+<path d="M44.0,94 q-10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M166.0,94 q10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g transform="translate(105.0,98) scale(1.0899999999999999,1.18) translate(-105.0,-98)"><path d="M41.0,90 Q37.0,24 105.0,26 Q173.0,24 169.0,90 L161.0,70 Q117.0,56 97.0,64 Q75.0,56 49.0,72 Z" fill="#40394F" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M99.0,30 q6,10 2,18 M127.0,34 q2,10 -4,16" stroke="#2b2020" stroke-width="2" fill="none"/></g>
+<path d="M70.9,38 Q92.6,28 114.3,30" stroke="#ffffff" stroke-width="4" opacity="0.28" fill="none" stroke-linecap="round"/>
+
+<ellipse cx="71.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/><ellipse cx="139.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/>
+<path d="M74.0,78 L92.0,82" stroke="#332d3f" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<path d="M118.0,82 L136.0,78" stroke="#332d3f" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<g transform="rotate(0 83.0 96)"><ellipse cx="83.0" cy="96" rx="7.700000000000001" ry="7.15" fill="#ffffff" stroke="#2b2020" stroke-width="2.4"/><circle cx="82.5" cy="96.5" r="4.433" fill="#2b2020"/><circle cx="84.8" cy="94.2" r="1.5730000000000002" fill="#fff"/><path d="M74.3,92.0675 Q83.0,85.85 91.7,92.0675" stroke="#2b2020" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+<g transform="rotate(0 127.0 96)"><ellipse cx="127.0" cy="96" rx="7.700000000000001" ry="7.15" fill="#ffffff" stroke="#2b2020" stroke-width="2.4"/><circle cx="127.5" cy="96.5" r="4.433" fill="#2b2020"/><circle cx="128.8" cy="94.2" r="1.5730000000000002" fill="#fff"/><path d="M118.3,92.0675 Q127.0,85.85 135.7,92.0675" stroke="#2b2020" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+<path d="M96.0,120 Q105.0,129 114.0,120" stroke="#2b2020" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+</g>
+<text x="105.0" y="256" fill="#e5d7b0" font-size="15" text-anchor="middle">俺（男）</text>
+<rect x="215" y="5" width="200" height="260" rx="8" fill="#22303a"/>
+<ellipse cx="315.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
+<g transform="translate(315.0,92) scale(1.0) translate(-315.0,-92)">
+<g transform="translate(315.0,98) scale(1.0899999999999999,1.18) translate(-315.0,-98)"><path d="M247.0,82 Q241.0,164 257.0,176 L373.0,176 Q389.0,164 383.0,82 Z" fill="#40394F" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
+<clipPath id="t2"><path d="M257.0,232 Q259.0,158 315.0,152 Q371.0,158 373.0,232 Z"/></clipPath>
+<path d="M257.0,232 Q259.0,158 315.0,152 Q371.0,158 373.0,232 Z" fill="#8A7BE8" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g clip-path="url(#t2)">
+<path d="M337.0,154 Q367.0,164 373.0,232 L345.0,232 Z" fill="#6b5fb4" opacity="0.55"/>
+</g>
+<path d="M297.0,153 L315.0,192 L333.0,153 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
+<path d="M297.0,152 L309.0,196 L281.0,172 L289.0,156 Z" fill="#6b5fb4" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M333.0,152 L321.0,196 L349.0,172 L341.0,156 Z" fill="#6b5fb4" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M300.0,152 L312.0,162 L303.0,168 Z M330.0,152 L318.0,162 L327.0,168 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="1.8" stroke-linejoin="round" />
+<rect x="301.0" y="132" width="28" height="22" fill="#f6d2b0"/>
+<path d="M253.0,86 Q253.0,36 315.0,36 Q377.0,36 377.0,86 Q377.0,120 315.0,148 Q253.0,120 253.0,86 Z" fill="#f6d2b0" stroke="#2b2020" stroke-width="4.16" stroke-linejoin="round" />
+<path d="M365.0,94 Q363.0,120 323.0,145 Q375.0,120 376.0,92 Z" fill="#e6b48e"/>
+<g transform="translate(315.0,98) scale(1.0899999999999999,1.18) translate(-315.0,-98)"><path d="M249.0,98 Q245.0,24 315.0,26 Q385.0,24 381.0,98 Q369.0,68 331.0,58 Q305.0,62 285.0,56 Q257.0,70 249.0,98 Z" fill="#40394F" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /></g>
+<path d="M280.9,38 Q302.6,28 324.3,30" stroke="#ffffff" stroke-width="4" opacity="0.28" fill="none" stroke-linecap="round"/>
+
+<ellipse cx="281.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/><ellipse cx="349.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/>
+<path d="M284.0,79 L302.0,81" stroke="#332d3f" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<path d="M328.0,81 L346.0,79" stroke="#332d3f" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<ellipse cx="293.0" cy="96" rx="5" ry="7.5" fill="#2b2020"/><circle cx="294.5" cy="93" r="2" fill="#fff"/><path d="M289.0,89 l-5,-3" stroke="#2b2020" stroke-width="2"/>
+<ellipse cx="337.0" cy="96" rx="5" ry="7.5" fill="#2b2020"/><circle cx="338.5" cy="93" r="2" fill="#fff"/><path d="M341.0,89 l5,-3" stroke="#2b2020" stroke-width="2"/>
+<path d="M306.0,120 Q315.0,129 324.0,120" stroke="#2b2020" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+</g>
+<text x="315.0" y="256" fill="#e5d7b0" font-size="15" text-anchor="middle">俺（女）</text>
+<rect x="425" y="5" width="200" height="260" rx="8" fill="#22303a"/>
+<ellipse cx="525.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
+<g transform="translate(525.0,92) scale(1.0) translate(-525.0,-92)">
+<g transform="translate(525.0,98) scale(1.0899999999999999,1.18) translate(-525.0,-98)"></g>
+<clipPath id="t3"><path d="M467.0,232 Q469.0,158 525.0,152 Q581.0,158 583.0,232 Z"/></clipPath>
+<path d="M467.0,232 Q469.0,158 525.0,152 Q581.0,158 583.0,232 Z" fill="#F0533E" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g clip-path="url(#t3)">
+<path d="M547.0,154 Q577.0,164 583.0,232 L555.0,232 Z" fill="#bb4030" opacity="0.55"/>
+</g>
+<path d="M507.0,153 L525.0,192 L543.0,153 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
+<path d="M507.0,152 L519.0,196 L491.0,172 L499.0,156 Z" fill="#bb4030" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M543.0,152 L531.0,196 L559.0,172 L551.0,156 Z" fill="#bb4030" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M510.0,152 L522.0,162 L513.0,168 Z M540.0,152 L528.0,162 L537.0,168 Z" fill="#f6f4ee" stroke="#2b2020" stroke-width="1.8" stroke-linejoin="round" />
+<path d="M520.0,158 L530.0,158 L531.0,192 L525.0,200 L519.0,192 Z" fill="#B02318" stroke="#2b2020" stroke-width="2" stroke-linejoin="round" />
+<rect x="511.0" y="132" width="28" height="22" fill="#f6d2b0"/>
+<path d="M463.0,86 Q463.0,36 525.0,36 Q587.0,36 587.0,86 Q587.0,120 525.0,148 Q463.0,120 463.0,86 Z" fill="#f6d2b0" stroke="#2b2020" stroke-width="4.16" stroke-linejoin="round" />
+<path d="M575.0,94 Q573.0,120 533.0,145 Q585.0,120 586.0,92 Z" fill="#e6b48e"/>
+<path d="M464.0,94 q-10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M586.0,94 q10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g transform="translate(525.0,98) scale(1.0899999999999999,1.18) translate(-525.0,-98)"><path d="M457.0,96 Q455.0,22 525.0,24 Q595.0,22 593.0,96 L583.0,78 L467.0,78 Z" fill="#2E2838" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M505.0,78 l2,-12 M529.0,78 l2,-12 M553.0,78 l-2,-12" stroke="#201c27" stroke-width="2.2"/></g>
+<path d="M490.9,38 Q512.6,28 534.3,30" stroke="#ffffff" stroke-width="4" opacity="0.28" fill="none" stroke-linecap="round"/>
+
+<ellipse cx="491.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/><ellipse cx="559.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/>
+<g transform="rotate(0 503.0 96)"><ellipse cx="503.0" cy="96" rx="8.75" ry="8.125" fill="#ffffff" stroke="#2b2020" stroke-width="2.4"/><circle cx="502.5" cy="96.5" r="5.0375" fill="#2b2020"/><circle cx="504.8" cy="94.2" r="1.7875" fill="#fff"/><path d="M493.25,91.53125 Q503.0,84.875 512.75,91.53125" stroke="#2b2020" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+<g transform="rotate(0 547.0 96)"><ellipse cx="547.0" cy="96" rx="8.75" ry="8.125" fill="#ffffff" stroke="#2b2020" stroke-width="2.4"/><circle cx="547.5" cy="96.5" r="5.0375" fill="#2b2020"/><circle cx="548.8" cy="94.2" r="1.7875" fill="#fff"/><path d="M537.25,91.53125 Q547.0,84.875 556.75,91.53125" stroke="#2b2020" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+<path d="M514.0,119 Q525.0,136 536.0,119 Z" fill="#9a2a2a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+</g>
+<text x="525.0" y="256" fill="#e5d7b0" font-size="15" text-anchor="middle">相方（男）</text>
+<rect x="635" y="5" width="200" height="260" rx="8" fill="#22303a"/>
+<ellipse cx="735.0" cy="50" rx="88.2" ry="46" fill="#e5b842" opacity="0.07"/>
+<g transform="translate(735.0,92) scale(1.0) translate(-735.0,-92)">
+<g transform="translate(735.0,98) scale(1.0899999999999999,1.18) translate(-735.0,-98)"><circle cx="735.0" cy="18" r="20" fill="#2E2838" stroke="#2b2020" stroke-width="3.2"/></g>
+<clipPath id="t4"><path d="M677.0,232 Q679.0,158 735.0,152 Q791.0,158 793.0,232 Z"/></clipPath>
+<path d="M677.0,232 Q679.0,158 735.0,152 Q791.0,158 793.0,232 Z" fill="#F07FA0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g clip-path="url(#t4)">
+<path d="M757.0,154 Q787.0,164 793.0,232 L765.0,232 Z" fill="#bb637c" opacity="0.55"/>
+</g>
+<path d="M717.0,153 L735.0,192 L753.0,153 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="2.5600000000000005" stroke-linejoin="round" />
+<path d="M717.0,152 L729.0,196 L701.0,172 L709.0,156 Z" fill="#bb637c" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M753.0,152 L741.0,196 L769.0,172 L761.0,156 Z" fill="#bb637c" stroke="#2b2020" stroke-width="2.4" stroke-linejoin="round" />
+<path d="M720.0,152 L732.0,162 L723.0,168 Z M750.0,152 L738.0,162 L747.0,168 Z" fill="#f2f0ea" stroke="#2b2020" stroke-width="1.8" stroke-linejoin="round" />
+<rect x="721.0" y="132" width="28" height="22" fill="#f6d2b0"/>
+<path d="M673.0,86 Q673.0,36 735.0,36 Q797.0,36 797.0,86 Q797.0,120 735.0,148 Q673.0,120 673.0,86 Z" fill="#f6d2b0" stroke="#2b2020" stroke-width="4.16" stroke-linejoin="round" />
+<path d="M785.0,94 Q783.0,120 743.0,145 Q795.0,120 796.0,92 Z" fill="#e6b48e"/>
+<path d="M674.0,94 q-10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M796.0,94 q10,4 0,16" fill="#f6d2b0" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+<g transform="translate(735.0,98) scale(1.0899999999999999,1.18) translate(-735.0,-98)"><path d="M671.0,90 Q667.0,24 735.0,26 Q803.0,24 799.0,90 L791.0,70 Q747.0,56 727.0,64 Q705.0,56 679.0,72 Z" fill="#2E2838" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" /><path d="M729.0,30 q6,10 2,18 M757.0,34 q2,10 -4,16" stroke="#2b2020" stroke-width="2" fill="none"/></g>
+<path d="M700.9,38 Q722.6,28 744.3,30" stroke="#ffffff" stroke-width="4" opacity="0.28" fill="none" stroke-linecap="round"/>
+
+<ellipse cx="701.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/><ellipse cx="769.0" cy="112" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/>
+<path d="M704.0,80 L722.0,80" stroke="#24202c" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<path d="M748.0,80 L766.0,80" stroke="#24202c" stroke-width="5.120000000000001" stroke-linecap="round"/>
+<ellipse cx="713.0" cy="96" rx="5" ry="7.5" fill="#2b2020"/><circle cx="714.5" cy="93" r="2" fill="#fff"/><path d="M709.0,89 l-5,-3" stroke="#2b2020" stroke-width="2"/>
+<ellipse cx="757.0" cy="96" rx="5" ry="7.5" fill="#2b2020"/><circle cx="758.5" cy="93" r="2" fill="#fff"/><path d="M761.0,89 l5,-3" stroke="#2b2020" stroke-width="2"/>
+<path d="M724.0,119 Q735.0,136 746.0,119 Z" fill="#9a2a2a" stroke="#2b2020" stroke-width="3.2" stroke-linejoin="round" />
+</g>
+<text x="735.0" y="256" fill="#e5d7b0" font-size="15" text-anchor="middle">相方（女）</text>
+</svg>
