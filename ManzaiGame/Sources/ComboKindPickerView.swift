@@ -41,8 +41,8 @@ struct ComboKindPickerView: View {
         } label: {
             VStack(spacing: 10) {
                 HStack(spacing: 10) {   // 二人の顔（仮の色替え。左＝自分・右＝相方）
-                    CharacterFace(spec: FaceCatalog.ore(for: kind), size: 52)
-                    CharacterFace(spec: FaceCatalog.taniguchi(for: kind), size: 52)
+                    CharacterFace(spec: FaceCatalog.ore(for: kind), size: 52, art: FaceArt.player(isPartner: false, kind: kind))
+                    CharacterFace(spec: FaceCatalog.taniguchi(for: kind), size: 52, art: FaceArt.player(isPartner: true, kind: kind))
                 }
                 .padding(.top, 6)
                 Text(kind.cardTitle).font(YoseFont.gothic(17, weight: .heavy))
