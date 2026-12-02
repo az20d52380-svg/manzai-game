@@ -210,11 +210,13 @@ def person(cx, cy, p, scale=1.0):
     p = dict(p); p["bw"] = bw
     s = [f'<g transform="translate({cx},{cy}) scale({scale}) translate({-cx},{-cy})">']
     sk, skS = SKIN[p.get("skin", "n")]
-    w, h = 62*hwf, 56
+    face = p.get("face", "egg")   # 顔の形：egg（ふつう）・round（丸顔）・long（面長）・base（えら）・small（小顔）
+    w, h = 62*hwf*{"round": 1.06, "long": 0.92, "small": 0.9}.get(face, 1.0), 56*{"long": 1.12, "round": 0.96, "small": 0.92}.get(face, 1.0)
     s.append(f'<g transform="translate({cx},{cy+6}) scale({1+(p.get("hv",1.18)-1)*0.5},{p.get("hv",1.18)}) translate({-cx},{-(cy+6)})">' + hair_back(cx, cy, w, h, p) + '</g>')
     s.append(torso(cx, cy, p))
     s.append(f'<rect x="{cx-14}" y="{cy+40}" width="28" height="22" fill="{sk}"/>')
     jaw = 18 if build in ("big",) else (34 if build == "chubby" else 28)
+    jaw = {"round": 40, "base": 10, "long": 24}.get(face, jaw)
     s.append(P(f"M{cx-w},{cy-6} Q{cx-w},{cy-h} {cx},{cy-h} Q{cx+w},{cy-h} {cx+w},{cy-6} Q{cx+w},{cy+h-jaw} {cx},{cy+h} Q{cx-w},{cy+h-jaw} {cx-w},{cy-6} Z", sk, W*1.3))
     s.append(f'<path d="M{cx+w-12},{cy+2} Q{cx+w-14},{cy+h-jaw} {cx+8},{cy+h-3} Q{cx+w-2},{cy+h-jaw} {cx+w-1},{cy} Z" fill="{skS}"/>')
     if p.get("hair") not in ("long", "wavy", "longmesh", "bob", "okappa", "afro"):

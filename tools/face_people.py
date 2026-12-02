@@ -210,6 +210,35 @@ PHOTO = [
     (M(build="big", hair="bald", mouth="open", **suit(KURO, "tie", "#3a3a40")), M(hair="short", mouth="smirk", **jk_tee(AO))),
     (M(hair="short", mouth="flat", top="shirt", shirt="#5a3a2a"), M(hair="afro", hc="#6a4a3a", mouth="o", **jk_tee(BEIGE, inner="#5a3a2a"))),
 ]
+
+# 顔立ちを写真に寄せる（12/02 オーナー「顔も似せていい・リーガルチェック済み」）。PHOTO の番号＝写真の組の順。
+FACE = {
+    0: ({"face": "round", "eyes": "white", "es": 1.1}, {"face": "long", "eyes": "narrow", "brow": -2}),
+    1: ({"face": "round", "eyes": "dot", "es": 1.2}, {"face": "egg", "eyes": "tare"}),
+    2: ({"face": "small", "eyes": "f", "es": 1.15}, {"face": "base", "eyes": "tsuri", "brow": 3}),
+    3: ({"face": "base", "eyes": "narrow", "brow": 3}, {"face": "long", "eyes": "tare"}),
+    4: ({"face": "round", "eyes": "gyoro", "es": 1.1}, {"face": "base", "eyes": "dot", "thickbrow": True}),
+    5: ({"face": "long", "eyes": "white"}, {"face": "round", "eyes": "dot", "es": 1.3}),
+    6: ({"face": "egg", "eyes": "tsuri"}, {"face": "round", "eyes": "white"}),
+    7: ({"face": "long", "eyes": "gyoro"}, {"face": "base", "eyes": "narrow"}),
+    8: ({"face": "long", "eyes": "white"}, {"face": "base", "eyes": "dot"}),
+    9: ({"face": "round", "eyes": "dot", "es": 1.2}, {"face": "egg", "eyes": "gyoro"}),
+    10: ({"face": "round", "eyes": "gyoro", "es": 1.2}, {"face": "small", "eyes": "f"}),
+    11: ({"face": "round", "eyes": "narrow"}, {"face": "round", "eyes": "dot"}),
+    15: ({"face": "long", "eyes": "narrow"}, {"face": "round", "eyes": "gyoro", "es": 1.2}),
+    16: ({"face": "egg", "eyes": "tare"}, {"face": "long", "eyes": "tsuri", "brow": 3}),
+    20: ({"face": "egg", "eyes": "white"}, {"face": "round", "eyes": "white"}),
+    21: ({"face": "round", "eyes": "gyoro", "es": 1.25}, {"face": "long", "eyes": "dot"}),
+    25: ({"face": "long", "eyes": "narrow"}, {"face": "egg", "eyes": "tsuri", "brow": 2}),
+    28: ({"face": "egg", "eyes": "tsuri", "brow": 3}, {"face": "long", "eyes": "narrow"}),
+    33: ({"face": "long", "eyes": "white"}, {"face": "round", "eyes": "dot", "es": 1.25}),
+    35: ({"face": "round", "eyes": "white", "es": 1.15}, {"face": "long", "eyes": "dot"}),
+    36: ({"face": "round", "eyes": "gyoro"}, {"face": "egg", "eyes": "tare"}),
+    37: ({"face": "long", "eyes": "tare"}, {"face": "egg", "eyes": "gyoro", "es": 1.2}),
+}
+for _n, (_a, _b) in FACE.items():
+    PHOTO[_n] = (dict(PHOTO[_n][0], **_a), dict(PHOTO[_n][1], **_b))
+
 _rows = [r for r in RIVALS]
 _k = 0
 for _i, _r in enumerate(_rows):
