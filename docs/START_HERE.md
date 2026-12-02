@@ -113,6 +113,8 @@ cd GameCore && swift test
 - `agency_fanbase_design_v0.md` — 事務所・冠番組・ファン層設計 v0 — タレント化のジレンマ
 - `agency_options_v0.md` — 事務所の案 v0（1周目の大手の架空名・2周目以降の4種・キュー104）・2026-10-18
 - `art_order_sheet_v0.md` — アート発注書 v0（画像生成AI用プロンプト集）
+- `art_order_sheet_v1.md` — アート発注書 v1（今のゲームに合わせ直し・Gemini 用・tools/gen_art.py で描く）2026-12-02
+- `art_inventory_1202_v0.md` — ゲーム内の絵の棚卸し（全部コードの図形・画像0枚）2026-12-02
 - `balance report v0.md` — バランス検証レポート v0（初回・実装前シミュレーション）
 - `booking_design_v0.md` — 予約仕事とバックれ・遅刻システム v0
 - `career_report_v0.md` — 10年キャリア検証レポート v0（本番想定・理想形バランス）

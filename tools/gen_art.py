@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Gemini の絵のモデルで1枚ずつ描く（2026-12-02）。
+使い方: python3 tools/gen_art.py <プロンプトのID> [枚数]
+  プロンプトは docs/art_order_sheet_v1.md の ```prompt:<ID> ブロックから読む（共通の画風 ```prompt:STYLE を先頭に足す）。
+  キーは環境変数 GEMINI_API_KEY（画面・ログに出さない）。モデルは GEMINI_IMAGE_MODEL（既定 gemini-3-pro-image-preview・Flash 系は使わない）。
+  出力: art_out/<ID>_<n>.png（git に入れない。採用した1枚だけ Resources へ移す）。
+"""
+import base64, json, os, re, sys, urllib.request, urllib.error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHEET = os.path.join(ROOT, "docs", "art_order_sheet_v1.md")
+OUT = os.path.join(ROOT, "art_out")
+MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3-pro-image-preview")
+
+def prompt(pid):
+    text = open(SHEET, encoding="utf-8").read()
+    blocks = dict(re.findall(r"```prompt:(\w+)\n(.*?)```", text, re.S))
+    if pid not in blocks: sys.exit(f"プロンプト {pid} が無い（あるもの: {', '.join(blocks)}）")
+    return (blocks.get("STYLE", "") + "\n" + blocks[pid]).strip()
+
+def draw(pid, n):
+    if "flash" in MODEL.lower(): sys.exit("Flash 系は使わない決まり")
+    key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY が無い")
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt(pid)}]}],
+            "generationConfig": {"responseModalities": ["IMAGE"]}}
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    try:
+        d = json.load(urllib.request.urlopen(req, timeout=180))
+    except urllib.error.HTTPError as e:
+        msg = json.loads(e.read() or b"{}").get("error", {}).get("message", "")
+        sys.exit(f"失敗 {e.code}: {msg[:200]}")
+    os.makedirs(OUT, exist_ok=True)
+    for c in d.get("candidates", []):
+        for p in c.get("content", {}).get("parts", []):
+            if "inlineData" in p:
+                path = os.path.join(OUT, f"{pid}_{n}.png")
+                open(path, "wb").write(base64.b64decode(p["inlineData"]["data"]))
+                return path
+    sys.exit("絵が返らなかった: " + json.dumps(d)[:300])
+
+if __name__ == "__main__":
+    pid = sys.argv[1]; k = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    for i in range(1, k + 1): print(draw(pid, i))
