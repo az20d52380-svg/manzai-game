@@ -49,7 +49,7 @@ struct TournamentResultView: View {
 
     /// この週の代表結果（複数戦なら最後＝最新）。非空はGameSession.pump()の`!big.isEmpty`ガードで
     /// pendingResult生成時に保証済み（WeekSummary.resultsは型としては0件も許すが、この経路では届かない）。
-    private var result: StageResult { summary.results.last! }
+    private var result: StageResult { summary.results.last ?? StageResult(name: "", passed: false, prize: 0) }
     private var needsAnnounce: Bool { result.name == "GP準決勝" }
     /// 判の前に流す観客の声（2〜4枚）。点数は出さない・乱数非消費（salt の剰余）
     private var fanVoices: [String] {
