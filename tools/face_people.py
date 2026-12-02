@@ -166,20 +166,56 @@ EVENTS = [
 # ---- はっきり描き分ける（12/02 オーナー「服装と目の大きさ・髪型をもう少しはっきり」＋準決勝の写真）----
 # 写真から借りた見た目の型（実名なし）：革ジャン＋黄色T／アロハ／緑のブレザーにエンブレム／ピンクの格子の上着／
 # 胸にひまわり／サーモンピンクの上着／長髪の男に黄色ネクタイ／スキンヘッド／天然パーマ／青い背広に縞ネクタイ／黒髪ぱっつんの女性
-def _tweak(i, side, **k):
-    RIVALS[i] = (RIVALS[i][0],) + tuple(dict(RIVALS[i][1 + j], **k) if j == side else RIVALS[i][1 + j] for j in range(2))
-_tweak(8, 0, top="jacket", cloth="#1e1e24", shirt="#f3d75a", leather=True)          # 帰り道：革ジャン＋黄色T
-_tweak(11, 0, hair="bald", beard=None)                                                # 東口：スキンヘッド
-_tweak(13, 0, hair="longm", hc="#2a2026", tie="tie", tiec="#e0b63a")                  # トランジスタ：長髪に黄色ネクタイ
-_tweak(17, 1, top="shirt", shirt="#3a8a6a", pattern="aloha", patc="#f08ab0", tie=None) # 合鍵：アロハ
-_tweak(22, 0, top="blazer", cloth="#2e6a3a", emblem="#e0b63a")                        # 手旗信号：緑のブレザー
-_tweak(24, 1, hair="patsun", hc="#1e1a26")                                            # 栞：ぱっつん
-_tweak(27, 0, hair="longm", hc="#1e1a26")
-_tweak(35, 0, cloth="#e89a8a")                                                        # 給水塔：サーモンピンク
-_tweak(37, 1, top="shirt", shirt=SHIRO, flower="#f3c220", tie=None)                   # 画鋲：胸にひまわり
-_tweak(41, 0, cloth="#e8a0b8", pattern="check", patc="#b04a70")                       # 曇天予報：ピンクの格子
-_tweak(46, 1, top="jacket", cloth=AO, shirt=SHIRO, tie="tie", tiec="#c0302a", tiepat="stripe")   # 乾電池：青い背広に縞ネクタイ
-_tweak(30, 0, hair="perm", hc="#4a3020")                                              # 屋上庭園：天然パーマ
+# 写真（準決勝の宣材2枚・12/02 オーナー提供）の「組み合わせ」で描き直す。名前は出さない・顔は似せない（服・髪・体型の型だけ）。
+# ガチャに流用した12組（夜明けの犬・サーカス・回送電車・角部屋・手旗信号・遠回り・二重丸・冬支度・古時計・薄荷・乾電池・空き瓶）は服を変えない。
+GACHA_KEEP = {"夜明けの犬", "サーカス", "回送電車", "角部屋", "手旗信号", "遠回り", "二重丸", "冬支度", "古時計", "薄荷", "乾電池", "空き瓶"}
+STRIPE_TIE = dict(tiepat="stripe", tiepc=YSHIRT)
+PHOTO = [
+    (M(hair="mash", hc="#e8c860", **suit(ENJI, "tie", NAVY_DK)), M(hair="longm", hc="#2a2026", beard="full", top="cardigan", cloth=SHIRO, pattern="aloha", patc="#7a9ac8", shirt=SHIRO)),
+    (M(build="chubby", hair="short", glasses="round", mouth="open", **suit("#8a2a2a", "tie", NAVY_DK)), M(hair="side", glasses="rect", mouth="smile", **suit("#8a2a2a", "tie", "#c8a040"))),
+    (F(hair="long", hc="#7a5a3a", mouth="open", top="sweat", cloth=SHIRO), M(hair="short", mouth="flat", **suit(KURO, "tie", AKA))),
+    (M(hair="short", mouth="flat", **suit(KURO, "tie", "#8a8a3a")), M(hair="side", beard="stubble", mouth="smirk", **suit("#a09a8a", "tie", NAVY_DK))),
+    (M(hair="buzz", hc="#e8d8a0", mouth="open", top="jacket", cloth=ORANGE, shirt=SHIRO, pattern="dots", patc="#2a6a8a"), M(build="big", hair="short", mouth="smile", **suit(NAVY_DK, "tie", AKA, pattern="stripe", patc="#5a6a9a"))),
+    (M(build="thin", hair="side", mouth="smile", **suit(MIZU, "tie", NAVY_DK)), M(build="chubby", hair="short", mouth="open", **suit("#c47a3c", "tie", ENJI, pattern="check", patc="#6a3a18"))),
+    (M(hair="mash", mouth="flat", **suit(KURO, "tie", "#3a3a40")), M(hair="short", glasses="rect", mouth="smile", **suit(KON, "tie", AKA))),
+    (M(hair="mash", eyes="tsuri", mouth="open", top="jacket", cloth=KURO, shirt="#1e1e24"), M(hair="allback", mouth="smirk", **suit(KURO, shirt="#1e1e24"))),
+    (M(hair="longm", hc="#2a2026", mouth="open", **jk_tee(AO)), M(hair="short", mouth="flat", **suit(CHA, "tie", "#4a3020"))),
+    (M(build="chubby", hair="short", glasses="round", mouth="smile", **suit(HAI, "tie", KI)), M(hair="short", mouth="open", **suit(HAI, "tie", MIDORI))),
+    (M(hair="buzz", mouth="open", **tee(AKA)), F(hair="okappa", hc="#1e1a26", mouth="flat", top="jacket", cloth=BEIGE, shirt=SHIRO)),
+    (M(build="chubby", hair="bald", mouth="smile", top="shirt", shirt="#f7c8d8", vest=MOMO), M(build="chubby", hair="short", glasses="rect", mouth="open", top="shirt", shirt="#f7c8d8", vest=MOMO)),
+    (M(hair="short", mouth="open", **suit("#d8d4cc", "tie", NAVY_DK, **STRIPE_TIE)), M(hair="side", mouth="flat", **suit(KON, "tie", NAVY_DK))),
+    (M(hair="side", mouth="flat", **suit(HAI, "tie", "#3a3a40")), M(hair="short", glasses="rect", mouth="smile", **suit(KON, "tie", ENJI))),
+    (M(hair="short", glasses="rect", mouth="flat", **suit(SUMI, "tie", NAVY_DK)), M(hair="mash", mouth="smile", **suit(BEIGE, "tie", NAVY_DK, **STRIPE_TIE))),
+    (M(hair="side", mouth="flat", **suit(CHA, "tie", AKA)), M(build="big", hair="short", mouth="open", **suit(MOMO, "bow", "#1e1e24"))),
+    (M(hair="side", mouth="smile", **suit(KON, "tie", NAVY_DK)), M(hair="allback", mouth="smirk", **suit(SHIRO, shirt=AKA))),
+    (F(hair="long", hc="#1e1a26", mouth="flat", top="cardigan", cloth=MURA, shirt=SHIRO), M(build="chubby", hair="short", mouth="smile", **suit(HAI, "tie", NAVY_DK))),
+    (M(hair="longm", hc="#1e1a26", mouth="flat", top="hoodie", cloth="#1e1e24"), M(hair="short", mouth="smile", top="shirt", shirt=MIZU, tie="tie", tiec=NAVY_DK)),
+    (F(hair="long", hc="#5a3a2a", mouth="smile", top="sweat", cloth=MOMO), M(hair="side", mouth="flat", **suit(KON, "tie", NAVY_DK))),
+    (M(hair="mash", glasses="rect", mouth="open", **suit("#2a5a6a", "tie", AKA)), M(hair="short", glasses="rect", mouth="smile", **suit("#2a5a6a", "tie", AKA))),
+    (M(build="big", hair="bald", mouth="open", top="shirt", shirt=SHIRO), M(hair="side", glasses="rect", mouth="flat", **suit(KON, "tie", MIDORI))),
+    (M(hair="longm", hc="#1e1a26", mouth="flat", **suit(KURO, shirt="#1e1e24")), M(hair="allback", hc="#2a2026", mouth="smirk", **suit(KURO, "tie", "#1e1e24"))),
+    (M(build="thin", hair="short", hc="#e8d8a0", glasses="rect", mouth="smile", **suit(AO, "tie", NAVY_DK, **STRIPE_TIE)), M(hair="mash", mouth="flat", **suit(HAI, "tie", AKA))),
+    (M(hair="buzz", mouth="smirk", **jk_tee(KURO, inner=SHIRO)), F(hair="patsun", hc="#1e1a26", mouth="flat", top="jacket", cloth=KURO, shirt=KURO)),
+    (M(hair="short", mouth="smile", **suit(KON)), M(hair="short", mouth="open", **suit(NAVY_DK))),
+    (M(hair="short", glasses="rect", mouth="open", **jk_tee(BEIGE)), M(hair="side", mouth="flat", **suit(KON))),
+    (M(hair="short", mouth="flat", **suit("#4a6a8a", "tie", NAVY_DK)), M(hair="mash", mouth="smile", **suit("#4a6a8a", "tie", NAVY_DK))),
+    (M(hair="mash", mouth="open", top="jacket", cloth="#1e1e24", shirt="#f3d75a", leather=True), M(hair="short", mouth="flat", **suit(KURO, "tie", "#3a3a40"))),
+    (M(hair="side", mouth="smile", **jk_tee(HAI)), M(build="small", hair="short", mouth="open", **suit(SHIRO, "bow", "#1e1e24"))),
+    (M(hair="short", mouth="open", top="shirt", shirt=AO), M(build="chubby", hair="side", glasses="rect", mouth="o", top="shirt", shirt=SHIRO)),
+    (M(build="chubby", hair="short", mouth="open", **suit(SHIRO, "tie", KI)), M(hair="side", mouth="flat", **suit(KURO, "tie", KI))),
+    (M(hair="longm", hc="#1e1a26", mouth="flat", **suit(KURO, "tie", AO)), M(build="chubby", hair="short", glasses="rect", mouth="smile", top="shirt", shirt=MOMO)),
+    (M(hair="longm", hc="#1e1a26", mouth="flat", top="jacket", cloth=SHIRO, shirt=SHIRO, tie="tie", tiec=KI), M(build="big", hair="bald", mouth="smile", **tee(SHIRO, print="#2a2a30"))),
+    (M(hair="short", mouth="open", **jk_tee(HAI, inner="#2a2a30")), M(build="chubby", hair="short", mouth="smile", top="shirt", shirt="#2a3a2a", pattern="aloha", patc="#e8c860")),
+    (M(build="chubby", hair="short", mouth="smile", **suit("#e8a0b8", "bow", AKA, pattern="check", patc="#b04a70")), M(hair="side", mouth="open", **suit(AO, "tie", NAVY_DK))),
+    (M(build="big", hair="bald", mouth="open", **suit(KURO, "tie", "#3a3a40")), M(hair="short", mouth="smirk", **jk_tee(AO))),
+    (M(hair="short", mouth="flat", top="shirt", shirt="#5a3a2a"), M(hair="afro", hc="#6a4a3a", mouth="o", **jk_tee(BEIGE, inner="#5a3a2a"))),
+]
+_rows = [r for r in RIVALS]
+_k = 0
+for _i, _r in enumerate(_rows):
+    if _r[0] in GACHA_KEEP: continue
+    if _k < len(PHOTO):
+        RIVALS[_i] = (_r[0], PHOTO[_k][0], PHOTO[_k][1]); _k += 1
 
 HAIR_COLORS = ["#2a2630", "#3a2a22", "#4a3020", "#1e1a26", "#5a3a2a", "#2a2026", "#6a4a3a", "#3a3036"]
 EYES = [("dot", 1.0), ("white", 1.0), ("tare", 1.0), ("dot", 1.25), ("tsuri", 1.0), ("gyoro", 1.0), ("dot", 0.8), ("white", 1.2), ("narrow", 1.0), ("tare", 1.2)]
