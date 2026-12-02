@@ -52,3 +52,19 @@ Vertical 9:16 illustration, no text. A small Japanese comedy theater stage at ni
 - 実在の芸人・既存のゲームやアニメに似せない。
 - 絵の中に日本語の長い文字を入れない（アイコンの1字だけ例外）。
 - ％の表示など、ゲームのルールに関わる文字を絵に描かない。
+
+## §6 審査員・司会・対戦相手の顔（12/02 オーナー指示・節約＝1枚に8人並べて切り分ける）
+1枚に横4×縦2の8マス。後で tools で8つに切る。顔と服はこのシートを基準に、他のシートにも同じ画風を使う。
+```prompt:FACES_JUDGES
+A character sheet: exactly 8 bust portraits arranged in a perfectly even grid of 4 columns and 2 rows, each cell the same square size, each on a plain off-white #F5F0E1 background, separated by thin even gaps. Each cell shows one person from the chest up, facing forward, friendly simple face (dot-like eyes, small mouth), consistent character design across all 8. No names, no text, no borders inside cells.
+Row 1, left to right:
+1. 78-year-old legendary comedy veteran, white slicked-back hair, short white beard, stern quiet expression, dark charcoal haori over kimono.
+2. 66-year-old warm but sharp veteran performer, silver hair in a neat bun, gentle smile, deep vermilion kimono.
+3. 34-year-old young genius champion, analytical, short brown hair, smart navy jacket with white t-shirt.
+4. 52-year-old famous loud tsukkomi turned actor, short black hair, intense big grin, black suit with red tie.
+Row 2, left to right:
+5. 47-year-old TV comedy writer, calm and precise, short dark hair, thin-rimmed glasses, grey cardigan over white shirt.
+6. 70-year-old eccentric rakugo master, long tied-back golden-dyed hair, playful half smile, mustard-yellow kimono.
+7. 41-year-old popular TV host and former comedian, wavy brown long hair, bright open expression, crimson blazer.
+8. The show's MC: 40s, slicked-back black hair, confident showman smile, black tuxedo with bow tie.
+```
