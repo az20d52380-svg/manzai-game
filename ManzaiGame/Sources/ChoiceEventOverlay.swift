@@ -369,7 +369,7 @@ struct ChoiceEventOverlay: View {
                 if Task.isCancelled { break }
                 advanceSilently()
             }
-            fastForwarding = false
+            if !Task.isCancelled { fastForwarding = false }   // 止めた直後に押し直した次の早送りの状態を消さない
         }
     }
 
