@@ -689,7 +689,7 @@ struct FinalsPresentationView: View {
                             Text("暫定\(rank + 1)位").font(YoseFont.captionBold).foregroundStyle(YoseColor.haiSumi)
                             Text("空席").font(YoseFont.mincho(14)).foregroundStyle(YoseColor.haiSumi)
                         }
-                        .frame(maxWidth: .infinity).frame(height: 84)
+                        .frame(maxWidth: .infinity).frame(height: 110)
                         .background(ZStack { YoseColor.ki; YoseColor.kiDark.opacity(0.55) })
                         .overlay(Rectangle().stroke(YoseColor.sumi, lineWidth: 1.5))
                         .accessibilityElement(children: .ignore)
@@ -719,10 +719,10 @@ struct FinalsPresentationView: View {
                         .lineLimit(1).minimumScaleFactor(0.7).frame(width: 26)
                     ComboFacePair(comboName: e.name, isSelf: e.isSelf, size: 22)
                     Text(displayName(e)).font(YoseFont.mincho(e.isSelf ? 15 : 13))
-                        .foregroundStyle(YoseColor.sumi).lineLimit(1).minimumScaleFactor(0.7)
-                    if e.isSelf { YoseTag(text: "あなた", style: .outlineShu) }
+                        .foregroundStyle(YoseColor.sumi).lineLimit(1).minimumScaleFactor(0.5)   // 顔が入った分、自組の名前は縮めて収める（札は縮めない）
+                    if e.isSelf { YoseTag(text: "あなた", style: .outlineShu).fixedSize() }
                     Spacer(minLength: 4)
-                    YoseTag(text: "敗退", style: .outlineSumi)
+                    YoseTag(text: "敗退", style: .outlineSumi).fixedSize()
                     Text("\(e.total)").font(YoseFont.number(15, weight: .heavy)).foregroundStyle(YoseColor.sumi)
                 }
                 .padding(.horizontal, 12).frame(height: 28)
@@ -737,6 +737,7 @@ struct FinalsPresentationView: View {
     private func seatCard(rank: Int, e: FinalsEntry, fresh: Bool) -> some View {
         VStack(spacing: 3) {
             YoseTag(text: "暫定\(rank + 1)位", style: rank == 0 ? .solidEnji : .outlineShu)
+            ComboFacePair(comboName: e.name, isSelf: e.isSelf, size: 22)   // 席の札にも二人の顔（12/02）
             Text(displayName(e)).font(YoseFont.mincho(e.isSelf ? 15 : 14)).foregroundStyle(YoseColor.sumi)
                 .lineLimit(2).minimumScaleFactor(0.55).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity).frame(minHeight: 34)
@@ -748,7 +749,7 @@ struct FinalsPresentationView: View {
                 .frame(maxWidth: .infinity).background(YoseColor.shu) }
         }
         .padding(.vertical, 5).padding(.horizontal, 3)
-        .frame(maxWidth: .infinity).frame(height: 98, alignment: .top)   // 名前2行＋「あなた」帯でも合計が切れない
+        .frame(maxWidth: .infinity).frame(height: 124, alignment: .top)   // 顔＋名前2行＋「あなた」帯でも合計が切れない
         .yoseHarigami(isFeatured: true)
         .overlay { if e.isSelf { Rectangle().stroke(YoseColor.shu, lineWidth: 2.5) } }
         .overlay { if fresh { Rectangle().stroke(YoseColor.kinBright, lineWidth: 2.5) } }

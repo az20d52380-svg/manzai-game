@@ -184,7 +184,8 @@ struct ComboFacePair: View {
     var isSelf = false
     var size: CGFloat = 28
     var body: some View {
-        if !isSelf, let pair = FaceArt.rival(comboName) {
+        // 自組は俺と相方の顔（12/02：他の組だけ顔があり自組の行が空いて見えた）
+        if let pair = isSelf ? (FaceArt.player(isPartner: false, kind: Names.kind), FaceArt.player(isPartner: true, kind: Names.kind)) : FaceArt.rival(comboName) {
             HStack(spacing: -size * 0.18) {
                 FaceArtImage(name: pair.0, size: size).overlay(Circle().stroke(YoseColor.washi, lineWidth: 1.5))
                 FaceArtImage(name: pair.1, size: size).overlay(Circle().stroke(YoseColor.washi, lineWidth: 1.5))
