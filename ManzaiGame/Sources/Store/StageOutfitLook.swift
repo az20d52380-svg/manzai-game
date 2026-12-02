@@ -5,7 +5,7 @@
 import SwiftUI
 
 enum NeckKind { case none, tie, bow }
-enum PatternKind { case none, stripe, check }
+enum PatternKind { case none, stripe, check, dots, aloha }
 
 struct OutfitLook {
     var shirt: Color
@@ -25,7 +25,7 @@ struct OutfitTorsoOverlay: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            if look.jacket && look.pattern != .none { patternLayer }
+            if look.pattern != .none && (look.jacket || look.pattern == .aloha) { patternLayer }
             if look.jacket { vOpening }
             if let v = look.vest { vestLayer(v) }
             switch look.neck {
@@ -41,6 +41,32 @@ struct OutfitTorsoOverlay: View {
 
     private var patternLayer: some View {
         Canvas { ctx, size in
+            if look.pattern == .dots || look.pattern == .aloha {
+                let step = size.width * (look.pattern == .dots ? 0.24 : 0.30)
+                var row = 0
+                var y = step * 0.5
+                while y < size.height {
+                    var x = step * (row % 2 == 0 ? 0.5 : 1.0)
+                    while x < size.width {
+                        if look.pattern == .dots {
+                            let r = size.width * 0.065
+                            ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), with: .color(look.patternColor))
+                        } else {
+                            // 小さな花：5枚の花びら
+                            let r = size.width * 0.05
+                            for k in 0..<5 {
+                                let a = Double(k) * 2 * .pi / 5
+                                let cx = x + CGFloat(cos(a)) * r * 1.1, cy = y + CGFloat(sin(a)) * r * 1.1
+                                ctx.fill(Path(ellipseIn: CGRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2)), with: .color(look.patternColor))
+                            }
+                            ctx.fill(Path(ellipseIn: CGRect(x: x - r * 0.5, y: y - r * 0.5, width: r, height: r)), with: .color(.white.opacity(0.85)))
+                        }
+                        x += step
+                    }
+                    y += step * 0.85; row += 1
+                }
+                return
+            }
             let lw = max(1.8, size.width * 0.05)
             let step = size.width * (look.pattern == .stripe ? 0.17 : 0.24)
             var p = Path()

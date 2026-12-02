@@ -16,12 +16,12 @@ struct SeededGen: RandomNumberGenerator {
 
 final class GachaTests: XCTestCase {
     func testCatalogRates() {
-        XCTAssertEqual(GachaCatalog.pool.count, 24)
+        XCTAssertEqual(GachaCatalog.pool.count, 36)
         XCTAssertEqual(OutfitRarity.allCases.map { $0.tierPercent }.reduce(0, +), 100)
         XCTAssertEqual(GachaCatalog.pool.map { GachaCatalog.percent(of: $0) }.reduce(0, +), 100, accuracy: 1e-9)
-        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .kon)), "6.66%")
-        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .check)), "3.75%")
-        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .momoBow)), "1.42%")
+        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .kon)), "4.61%")
+        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .check)), "2.50%")
+        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .momoBow)), "0.90%")
         XCTAssertNil(StageOutfit.kuromontsuki.rarity)
         XCTAssertNil(StageOutfit.standard.rarity)
     }
@@ -64,11 +64,11 @@ final class GachaTests: XCTestCase {
         var s = GachaState()
         var g = SeededGen(s: 3)
         s.totalPulls = 5
-        s.paidPending = 400
-        for _ in 0..<400 { _ = s.pullOne(&g) }
-        XCTAssertEqual(s.owned.count, 24)
+        s.paidPending = 1500
+        for _ in 0..<1500 { _ = s.pullOne(&g) }
+        XCTAssertEqual(s.owned.count, 36)
         XCTAssertGreaterThan(s.shards, 0)
-        XCTAssertEqual(s.pity, 400)
+        XCTAssertEqual(s.pity, 1500)
         XCTAssertTrue(GachaCatalog.pool.allSatisfy { !s.canExchangeShards(for: $0) && !s.canExchangePity(for: $0) })
     }
 

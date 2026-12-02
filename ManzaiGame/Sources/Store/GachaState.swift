@@ -23,7 +23,7 @@ enum GachaCatalog {
     static let price1 = 100           // 円【仮】
     static let price10 = 1000
 
-    /// ガチャの対象の衣装（24着）
+    /// ガチャの対象の衣装（36着）
     static var pool: [StageOutfit] { StageOutfit.allCases.filter { $0.rarity != nil } }
     static func items(_ r: OutfitRarity) -> [StageOutfit] { StageOutfit.allCases.filter { $0.rarity == r } }
 

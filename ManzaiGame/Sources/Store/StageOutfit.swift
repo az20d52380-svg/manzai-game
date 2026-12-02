@@ -13,7 +13,7 @@ struct OutfitColors {
     var look: OutfitLook? = nil         // nil=従来の見た目（standard・黒紋付・ライバル）
 }
 
-/// 衣装（見た目だけ）。standard=最初の1着、kuromontsuki=広告カットに付く1着、残り24着がガチャ。名前・色はすべて【仮】。
+/// 衣装（見た目だけ）。standard=最初の1着、kuromontsuki=広告カットに付く1着、残り36着がガチャ。名前・色はすべて【仮】。
 enum StageOutfit: String, CaseIterable {
     case standard, kuromontsuki
     case kon, gray, chakon, enji, kurozukume            // 普通（iro）
@@ -23,6 +23,10 @@ enum StageOutfit: String, CaseIterable {
     case olive, furudokei, kadobeya, tehata             // 普通（iro）
     case yoake, fuyujitaku, hakka, akibin               // 少し珍しい（gara）
     case circus, tomawari, nijumaru, kandenchi          // 珍しい（tokubetsu）
+    // 第2弾（docs/costume_from_rivals_batch2_1202_v0.md）
+    case koharu, hoshimi, mayoineko, uraki              // 普通（iro）
+    case gabyou, tenkiame, juusan, shiori               // 少し珍しい（gara）
+    case konya, telephone, bandai, teishoku             // 珍しい（tokubetsu）
 
     static let defaultsKey = "stage_outfit"
 
@@ -30,9 +34,9 @@ enum StageOutfit: String, CaseIterable {
     var rarity: OutfitRarity? {
         switch self {
         case .standard, .kuromontsuki: return nil
-        case .kon, .gray, .chakon, .enji, .kurozukume, .olive, .furudokei, .kadobeya, .tehata: return .iro
-        case .check, .akaT, .shirosebiro, .cardigan, .yoake, .fuyujitaku, .hakka, .akibin: return .gara
-        case .momoBow, .kinsuji, .momoVest, .circus, .tomawari, .nijumaru, .kandenchi: return .tokubetsu
+        case .kon, .gray, .chakon, .enji, .kurozukume, .olive, .furudokei, .kadobeya, .tehata, .koharu, .hoshimi, .mayoineko, .uraki: return .iro
+        case .check, .akaT, .shirosebiro, .cardigan, .yoake, .fuyujitaku, .hakka, .akibin, .gabyou, .tenkiame, .juusan, .shiori: return .gara
+        case .momoBow, .kinsuji, .momoVest, .circus, .tomawari, .nijumaru, .kandenchi, .konya, .telephone, .bandai, .teishoku: return .tokubetsu
         }
     }
 
@@ -41,29 +45,41 @@ enum StageOutfit: String, CaseIterable {
         case .standard: return "標準"
         case .kuromontsuki: return "黒紋付"
         case .kon: return "紺の背広"
-        case .gray: return "灰色背広"
-        case .chakon: return "茶と紺"
-        case .enji: return "そろいの臙脂"
+        case .gray: return "灰色の背広"
+        case .chakon: return "茶と紺の背広"
+        case .enji: return "そろいの赤い背広"
         case .kurozukume: return "黒ずくめ"
-        case .check: return "水色と格子"
+        case .check: return "水色とオレンジの格子"
         case .akaT: return "赤Tとベージュ"
         case .shirosebiro: return "白背広に赤シャツ"
-        case .cardigan: return "薄紫のカーディガン"
-        case .momoBow: return "桃色に蝶ネクタイ"
-        case .kinsuji: return "青に金の縞"
-        case .momoVest: return "そろいの桃色ベスト"
-        case .olive: return "回送電車の色違い"
-        case .furudokei: return "古時計の背広"
-        case .kadobeya: return "角部屋のベスト"
-        case .tehata: return "手旗信号のシャツ"
-        case .yoake: return "夜明けの犬の黄色"
-        case .fuyujitaku: return "冬支度のツイード"
-        case .hakka: return "薄荷のミント"
-        case .akibin: return "空き瓶の白黒"
-        case .circus: return "サーカスの赤"
-        case .tomawari: return "遠回りの橙"
-        case .nijumaru: return "二重丸の蝶ネクタイ"
-        case .kandenchi: return "乾電池の黄黒"
+        case .cardigan: return "紫のカーディガン"
+        case .momoBow: return "ピンクに蝶ネクタイ"
+        case .kinsuji: return "青に黄のしま"
+        case .momoVest: return "そろいのピンクのベスト"
+        case .olive: return "緑と赤の背広"
+        case .furudokei: return "紺と灰色の背広"
+        case .kadobeya: return "茶のベストと紺"
+        case .tehata: return "赤と青のネクタイ"
+        case .yoake: return "黄色の背広と紺"
+        case .fuyujitaku: return "茶の格子と黒"
+        case .hakka: return "緑の背広と水色ベスト"
+        case .akibin: return "白と黒の背広"
+        case .circus: return "赤の背広に蝶ネクタイ"
+        case .tomawari: return "オレンジと紺のしま"
+        case .nijumaru: return "黒ベストに赤い蝶ネクタイ"
+        case .kandenchi: return "黄と黒の入れ替え"
+        case .koharu: return "青の背広に赤ネクタイ"
+        case .hoshimi: return "白と黒に黄ネクタイ"
+        case .mayoineko: return "白の上着と白T"
+        case .uraki: return "茶のシャツとベージュ"
+        case .gabyou: return "黒の上着に黄シャツ"
+        case .tenkiame: return "灰色の上着と蝶ネクタイ"
+        case .juusan: return "白セーターと黒の背広"
+        case .shiori: return "ピンクのセーターと紺"
+        case .konya: return "赤の背広と花柄"
+        case .telephone: return "オレンジの水玉"
+        case .bandai: return "緑の花柄シャツ"
+        case .teishoku: return "ピンクの格子に蝶ネクタイ"
         }
     }
 
@@ -227,6 +243,42 @@ enum StageOutfit: String, CaseIterable {
         case .kandenchi:
             return (Garb(suit: 0xE0B63A, shirt: 0x1E1E24),
                     Garb(suit: 0x1E1E24, shirt: 0xE0B63A))
+        // 第2弾
+        case .koharu:
+            let g = Garb(suit: 0x2A5A6A, neck: .tie, neckHex: 0xC8302A); return (g, g)
+        case .hoshimi:
+            return (Garb(suit: 0xF2F0EA, neck: .tie, neckHex: 0xE0B63A),
+                    Garb(suit: 0x2A2A30, neck: .tie, neckHex: 0xE0B63A))
+        case .mayoineko:
+            return (Garb(suit: 0xF2F0EA, neck: .tie, neckHex: 0xE0B63A),
+                    Garb(suit: 0xF4F2EE, jacket: false))
+        case .uraki:
+            return (Garb(suit: 0x5A3A2A, shirt: 0x5A3A2A, jacket: false),
+                    Garb(suit: 0xCDB894, shirt: 0x5A3A2A))
+        case .gabyou:
+            return (Garb(suit: 0x1E1E24, shirt: 0xF3D75A),
+                    Garb(suit: 0x2A2A30, neck: .tie, neckHex: 0x3A3A40))
+        case .tenkiame:
+            return (Garb(suit: 0x8E929C),
+                    Garb(suit: 0xF2F0EA, neck: .bow, neckHex: 0x1E1E22))
+        case .juusan:
+            return (Garb(suit: 0xF2F0EA, shirt: 0xF2F0EA, jacket: false),
+                    Garb(suit: 0x2A2A30, neck: .tie, neckHex: 0xC8302A))
+        case .shiori:
+            return (Garb(suit: 0xF08AB0, shirt: 0xF08AB0, jacket: false),
+                    Garb(suit: S.navy, neck: .tie, neckHex: 0x1B2B55))
+        case .konya:
+            return (Garb(suit: S.enjiHex, neck: .tie, neckHex: 0x1B2B55),
+                    Garb(suit: 0xF2F0EA, pattern: .aloha, patternHex: 0x7A9AC8))
+        case .telephone:
+            return (Garb(suit: 0xE07A2A, pattern: .dots, patternHex: 0x2A6A8A),
+                    Garb(suit: 0x1B2B55, neck: .tie, neckHex: 0xC8302A, pattern: .stripe, patternHex: 0x5A6A9A))
+        case .bandai:
+            return (Garb(suit: 0x8E929C, shirt: 0x2A2A30),
+                    Garb(suit: 0x2A3A2A, shirt: 0x2A3A2A, pattern: .aloha, patternHex: 0xE8C860, jacket: false))
+        case .teishoku:
+            return (Garb(suit: 0xE8A0B8, neck: .bow, neckHex: 0xC8302A, pattern: .check, patternHex: 0xB04A70),
+                    Garb(suit: 0x2E55B0, neck: .tie, neckHex: 0x1B2B55))
         }
     }
 }

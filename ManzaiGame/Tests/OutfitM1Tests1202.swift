@@ -1,14 +1,14 @@
-// ガチャ衣装24着（M-1 の型）：数・段ごとの数・割合の合計・消えた rawValue の読み捨て。
+// ガチャ衣装36着（M-1 の型）：数・段ごとの数・割合の合計・消えた rawValue の読み捨て。
 import XCTest
 @testable import ManzaiGame
 
 final class OutfitM1Tests1202: XCTestCase {
     func testCounts() {
-        XCTAssertEqual(StageOutfit.allCases.count, 26)
-        XCTAssertEqual(GachaCatalog.pool.count, 24)
-        XCTAssertEqual(GachaCatalog.items(.iro).count, 9)
-        XCTAssertEqual(GachaCatalog.items(.gara).count, 8)
-        XCTAssertEqual(GachaCatalog.items(.tokubetsu).count, 7)
+        XCTAssertEqual(StageOutfit.allCases.count, 38)
+        XCTAssertEqual(GachaCatalog.pool.count, 36)
+        XCTAssertEqual(GachaCatalog.items(.iro).count, 13)
+        XCTAssertEqual(GachaCatalog.items(.gara).count, 12)
+        XCTAssertEqual(GachaCatalog.items(.tokubetsu).count, 11)
     }
     func testRateTotal100() {
         let sum = GachaCatalog.pool.map { GachaCatalog.percent(of: $0) }.reduce(0, +)
