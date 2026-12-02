@@ -39,7 +39,10 @@ def draw(pid, n):
     if (spent() + 1) * YEN_PER_IMAGE > BUDGET_YEN:
         sys.exit(f"予算の上限（{BUDGET_YEN}円）に達した：これまで {spent()} 枚・約{spent()*YEN_PER_IMAGE}円")
     key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY が無い")
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt(pid)}]}],
+    parts = [{"text": prompt(pid)}]
+    ref = os.environ.get("ART_REF")   # 参考の絵（絵柄をそろえる用・PNG）
+    if ref: parts.insert(0, {"inlineData": {"mimeType": "image/png", "data": base64.b64encode(open(ref, "rb").read()).decode()}})
+    body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"]}}
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",

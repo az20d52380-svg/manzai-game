@@ -85,3 +85,17 @@ Row 1: (1) 78-year-old legendary veteran comedian, short white hair, thick white
 Row 2: (5) 47-year-old TV comedy writer, neat side-parted dark hair, thin metal glasses, expressionless, charcoal suit and narrow tie. (6) 70-year-old rakugo master, swept-back white hair, thin white moustache, faint mysterious smile, grey-blue haori over kimono. (7) 41-year-old popular female TV host and former comedian, long wavy brown hair, sharp confident eyes, crimson blazer. (8) The show's MC in his 40s, slicked-back black hair, confident showman smile, black tuxedo with bow tie, slightly brighter light.
 All characters are original and fictional; do not resemble any real person or any existing game or anime character. No text, no captions.
 ```
+
+審査員・司会の4回目（12/02 オーナー「手描きの見本の方向で、デザインは Gemini に」）。参考の絵＝docs/face_sample_1202.svg を PNG にした物（ART_REF で渡す）。
+```prompt:FACES_JUDGES4
+The attached image is a rough style reference drawn by hand. Redraw it as a polished, professionally designed character sheet for a Japanese mobile game, keeping EXACTLY the same construction and art style:
+- Super-deformed proportions: very large rounded head, small body (about 2 heads tall), chest-up framing.
+- Eyes are simple solid black dots or small ovals (women: a vertical oval with one small white highlight). No anime eyes, no irises, no sparkles. No nose. Mouth is a single simple line or a small filled shape. Small pink cheek blush.
+- One uniform dark-brown outline weight on everything. Flat color fills with exactly one hard-edged shadow tone. No gradients, no airbrush, no painterly texture, no realistic lighting, no 3D.
+- Personality comes from eyebrow angle, mouth shape, hair silhouette, glasses, and clothes.
+Make the designs more appealing and distinctive than the reference: better hair shapes, clothing details (lapels, ties, kimono collars), clear silhouettes, harmonious colors.
+Layout: 4 columns x 2 rows of equal square cells, dark brown background in each cell with a faint spotlight. Same 8 characters as the reference, in this order:
+Row 1: stern 78-year-old veteran judge (short white hair, black suit, black tie, frowning); 66-year-old veteran woman (silver bun, round glasses, gentle smile, vermilion kimono); 34-year-old genius former champion (black side-swept hair, black glasses, grey suit, dark shirt, calm); 52-year-old passionate loud former tsukkomi (black buzz cut, tanned, gritted teeth, angry brows, navy suit).
+Row 2: 47-year-old TV comedy writer (neat dark hair, thin glasses, narrow eyes, charcoal suit, tie, expressionless); 70-year-old rakugo master (swept-back white hair, white moustache, narrow smiling eyes, grey-blue kimono); 41-year-old female TV host (long wavy brown hair, sharp look, crimson blazer); the show's MC (slicked-back black hair, big open-mouth smile, black tuxedo, bow tie).
+All characters are original. No text, no labels, no names.
+```
