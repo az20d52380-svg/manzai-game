@@ -202,8 +202,8 @@ struct GachaView: View {
         } label: {
             VStack(spacing: 4) {
                 HStack(spacing: -6) {
-                    ManzaiFigure(height: 54, tilt: 0, breathe: 0, colors: o.ore(rival: false))
-                    ManzaiFigure(height: 58, tilt: 0, breathe: 0, colors: o.taniguchi(rival: false))
+                    ManzaiFigure(height: 54, tilt: 0, breathe: 0, colors: o.ore(rival: false), face: FaceArt.playerHead(isPartner: false))
+                    ManzaiFigure(height: 58, tilt: 0, breathe: 0, colors: o.taniguchi(rival: false), face: FaceArt.playerHead(isPartner: true))
                 }
                 .opacity(owned ? 1 : 0.22)
                 .overlay { if !owned { Text("？").font(YoseFont.gothic(24, weight: .black)).foregroundStyle(YoseColor.haiSumi) } }
@@ -250,8 +250,8 @@ struct GachaView: View {
     private func resultCell(_ r: PullResult) -> some View {
         VStack(spacing: 4) {
             HStack(spacing: -6) {
-                ManzaiFigure(height: 70, tilt: 0, breathe: 0, colors: r.outfit.ore(rival: false))
-                ManzaiFigure(height: 76, tilt: 0, breathe: 0, colors: r.outfit.taniguchi(rival: false))
+                ManzaiFigure(height: 70, tilt: 0, breathe: 0, colors: r.outfit.ore(rival: false), face: FaceArt.playerHead(isPartner: false))
+                ManzaiFigure(height: 76, tilt: 0, breathe: 0, colors: r.outfit.taniguchi(rival: false), face: FaceArt.playerHead(isPartner: true))
             }
             Text(r.outfit.displayName).font(YoseFont.gothic(13, weight: .heavy)).foregroundStyle(YoseColor.sumi)
             HStack(spacing: 4) {

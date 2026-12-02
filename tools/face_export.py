@@ -9,10 +9,11 @@ base = os.path.join(root, "ManzaiGame/Resources/Assets.xcassets/Faces")
 os.makedirs(base, exist_ok=True)
 open(os.path.join(base, "Contents.json"), "w").write(json.dumps({"info": {"author": "xcode", "version": 1}, "properties": {"provides-namespace": False}}, indent=2))
 
-def write(ident, p):
+def write(ident, p, head_only=False):
     cx, cy = 128, 118
-    body = fk.person(cx, cy, p)
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">{body}</svg>'
+    body = fk.person(cx, cy, p, head_only=head_only)
+    vb = "34 30 188 188" if head_only else "0 0 256 256"   # 頭だけ＝あごが下から約2割の所
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="256" height="256">{body}</svg>'
     d = os.path.join(base, f"{ident}.imageset"); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, f"{ident}.svg"), "w").write(svg)
     open(os.path.join(d, "Contents.json"), "w").write(json.dumps({
@@ -23,7 +24,7 @@ def write(ident, p):
 SWIFT_ONLY = "--swift-only" in sys.argv
 if SWIFT_ONLY:
     index = json.load(open(os.path.join(root, "tools/faces_index.json")))
-    def write(ident, p): pass
+    def write(ident, p, head_only=False): pass
 else:
     index = {"judges": {}, "rivals": {}, "events": {}}
 for i, (label, p) in enumerate([] if SWIFT_ONLY else fp.JUDGES):
@@ -39,6 +40,7 @@ for i, (label, p) in enumerate([] if SWIFT_ONLY else fp.EVENTS):
 if not SWIFT_ONLY: index["players"] = {}
 for ident, (label, p) in zip(["face_ore_m", "face_ore_f", "face_tani_m", "face_tani_f"], fp.PLAYERS):
     write(ident, p); index["players"][label] = ident
+    write(ident.replace("face_", "head_"), p, head_only=True)   # 舞台の人形の頭
 json.dump(index, open(os.path.join(root, "tools/faces_index.json"), "w"), ensure_ascii=False, indent=1)
 if not SWIFT_ONLY: print(len(index["judges"]), len(index["rivals"]) * 2, len(index["events"]))
 
@@ -59,6 +61,10 @@ L += ["    ]", "",
       "    /// 主人公の二人（性別で絵が変わる）。衣装は標準のまま。",
       "    static func player(isPartner: Bool, kind: ComboKind) -> String {",
       "        isPartner ? (kind.partnerIsFemale ? \"face_tani_f\" : \"face_tani_m\") : (kind.meIsFemale ? \"face_ore_f\" : \"face_ore_m\")",
+      "    }",
+      "    /// 舞台の人形の頭（首から上だけ・今のコンビの性別）。",
+      "    static func playerHead(isPartner: Bool) -> String {",
+      "        player(isPartner: isPartner, kind: Names.kind).replacingOccurrences(of: \"face_\", with: \"head_\")",
       "    }",
       "    /// 会話の話者の顔画像。俺・相方（名前は変更可）・司会・審査員・出来事の人物。",
       "    static func speakerArt(_ name: String?) -> String? {",

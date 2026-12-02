@@ -106,6 +106,10 @@ enum FaceArt {
     static func player(isPartner: Bool, kind: ComboKind) -> String {
         isPartner ? (kind.partnerIsFemale ? "face_tani_f" : "face_tani_m") : (kind.meIsFemale ? "face_ore_f" : "face_ore_m")
     }
+    /// 舞台の人形の頭（首から上だけ・今のコンビの性別）。
+    static func playerHead(isPartner: Bool) -> String {
+        player(isPartner: isPartner, kind: Names.kind).replacingOccurrences(of: "face_", with: "head_")
+    }
     /// 会話の話者の顔画像。俺・相方（名前は変更可）・司会・審査員・出来事の人物。
     static func speakerArt(_ name: String?) -> String? {
         guard let name else { return player(isPartner: false, kind: Names.kind) }

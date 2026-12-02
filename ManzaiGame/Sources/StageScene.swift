@@ -71,9 +71,9 @@ struct StageScene: View {
                     Group {
                         CenterMic(height: figH * 0.78)
                             .position(x: micX, y: footY - figH * 0.39)
-                        ManzaiFigure(height: figH * 0.90, tilt: 2.2, breathe: 3.1, colors: StageOutfit.standard.ore(rival: false))
+                        ManzaiFigure(height: figH * 0.90, tilt: 2.2, breathe: 3.1, colors: StageOutfit.standard.ore(rival: false), face: FaceArt.playerHead(isPartner: false))
                             .position(x: micX - figH * 0.52, y: footY - figH * 0.45)
-                        ManzaiFigure(height: figH, tilt: -2.6, breathe: 2.4, colors: StageOutfit.standard.taniguchi(rival: false))
+                        ManzaiFigure(height: figH, tilt: -2.6, breathe: 2.4, colors: StageOutfit.standard.taniguchi(rival: false), face: FaceArt.playerHead(isPartner: true))
                             .position(x: micX + figH * 0.54, y: footY - figH * 0.50)
                         if !compact {
                         StageFootTag(name: "俺", band: YoseColor.kuroUrushi)
@@ -174,6 +174,7 @@ struct ManzaiFigure: View {
     var hairColor: Color = Color(hex: 0x3A3350)
     var hairStyle: HairStyle = .short   // .long/.bun＝女性の仮の見た目（色替え＋髪の記号）
     var look: OutfitLook? = nil         // nil=従来（首元のマフラーだけ）
+    var face: String? = nil             // 頭の絵（FaceArt.playerHead）。nil＝従来の無貌の頭
     @State private var inhale = false
 
     var body: some View {
@@ -185,7 +186,13 @@ struct ManzaiFigure: View {
             Ellipse().fill(YoseColor.sumi.opacity(0.28))
                 .frame(width: bodyW * 1.35, height: 8)
                 .offset(x: 2, y: 5)
-            VStack(spacing: -headR * 0.34) {
+            VStack(spacing: face != nil ? -headR * 0.62 : -headR * 0.34) {
+                if let face {
+                    // 頭：会話の顔と同じ絵柄（首から上）。あごが胴の襟に少し重なる
+                    Image(face).resizable().interpolation(.high).scaledToFit()
+                        .frame(width: headR * 1.75, height: headR * 1.75)
+                        .zIndex(1)
+                } else {
                 // 頭（肌＋髪のキャップ）
                 Circle()
                     .fill(headColor ?? bodyColors.last ?? Theme.ink)
@@ -211,6 +218,7 @@ struct ManzaiFigure: View {
                     }
                     .overlay(Circle().stroke(YoseColor.sumi, lineWidth: 1.5))
                     .frame(width: headR, height: headR)
+                }
                 // 胴（上着）
                 UnevenRoundedRectangle(topLeadingRadius: bodyW * 0.42, bottomLeadingRadius: 9,
                                        bottomTrailingRadius: 9, topTrailingRadius: bodyW * 0.42)
@@ -303,8 +311,8 @@ struct DustField: View {
 
 extension ManzaiFigure {
     /// 衣装の色セット（StageOutfit）からそのまま作る
-    init(height: CGFloat, tilt: Double, breathe: Double, colors c: OutfitColors) {
+    init(height: CGFloat, tilt: Double, breathe: Double, colors c: OutfitColors, face: String? = nil) {
         self.init(height: height, tilt: tilt, accent: c.accent, breathe: breathe,
-                  bodyColors: c.body, headColor: c.head, hairColor: c.hair, hairStyle: c.hairStyle, look: c.look)
+                  bodyColors: c.body, headColor: c.head, hairColor: c.hair, hairStyle: c.hairStyle, look: c.look, face: face)
     }
 }

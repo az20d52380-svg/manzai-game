@@ -306,9 +306,9 @@ struct ReminiscenceScene: View {
                     .frame(height: h - floorTop)
                     .position(x: w / 2, y: floorTop + (h - floorTop) / 2)
                 // 二人
-                ManzaiFigure(height: figH * 0.9, tilt: together ? 2.2 : 0, breathe: 3.1, colors: StageOutfit.standard.ore(rival: false))
+                ManzaiFigure(height: figH * 0.9, tilt: together ? 2.2 : 0, breathe: 3.1, colors: StageOutfit.standard.ore(rival: false), face: FaceArt.playerHead(isPartner: false))
                     .position(x: together ? w * 0.34 : w * 0.24, y: h * 0.95 - figH * 0.45)
-                ManzaiFigure(height: figH, tilt: together ? -2.6 : 0, breathe: 2.4, colors: StageOutfit.standard.taniguchi(rival: false))
+                ManzaiFigure(height: figH, tilt: together ? -2.6 : 0, breathe: 2.4, colors: StageOutfit.standard.taniguchi(rival: false), face: FaceArt.playerHead(isPartner: true))
                     .position(x: together ? w * 0.67 : w * 0.72, y: h * 0.95 - figH * 0.50)
             }
             .clipped()

@@ -201,7 +201,7 @@ def hat(cx, cy, w, h, p):
     return ""
 
 # ---------- 顔 ----------
-def person(cx, cy, p, scale=1.0):
+def person(cx, cy, p, scale=1.0, head_only=False):
     """1人。p の主な鍵: skin(n|tan|pale) build(normal|big|chubby|thin|small) hair hc brow(角度・正=険しい) eyes(dot|narrow|f|big|sleepy)
     mouth(flat|he|smile|open|grit|smirk|o) glasses(rect|round|sun|funky|small) gc beard(stubble|chin|full) mous earring wrinkle blush"""
     build = p.get("build", "normal")
@@ -213,8 +213,9 @@ def person(cx, cy, p, scale=1.0):
     face = p.get("face", "egg")   # 顔の形：egg（ふつう）・round（丸顔）・long（面長）・base（えら）・small（小顔）
     w, h = 62*hwf*{"round": 1.06, "long": 0.92, "small": 0.9}.get(face, 1.0), 56*{"long": 1.12, "round": 0.96, "small": 0.92}.get(face, 1.0)
     s.append(f'<g transform="translate({cx},{cy+6}) scale({1+(p.get("hv",1.18)-1)*0.5},{p.get("hv",1.18)}) translate({-cx},{-(cy+6)})">' + hair_back(cx, cy, w, h, p) + '</g>')
-    s.append(torso(cx, cy, p))
-    s.append(f'<rect x="{cx-14}" y="{cy+40}" width="28" height="22" fill="{sk}"/>')
+    if not head_only:   # 舞台の人形の頭に使う時は首から下を描かない
+        s.append(torso(cx, cy, p))
+        s.append(f'<rect x="{cx-14}" y="{cy+40}" width="28" height="22" fill="{sk}"/>')
     jaw = 18 if build in ("big",) else (34 if build == "chubby" else 28)
     jaw = {"round": 40, "base": 10, "long": 24}.get(face, jaw)
     s.append(P(f"M{cx-w},{cy-6} Q{cx-w},{cy-h} {cx},{cy-h} Q{cx+w},{cy-h} {cx+w},{cy-6} Q{cx+w},{cy+h-jaw} {cx},{cy+h} Q{cx-w},{cy+h-jaw} {cx-w},{cy-6} Z", sk, W*1.3))
