@@ -162,3 +162,38 @@ EVENTS = [
     ("学生", M(build="small", hair="short", mouth="open", top="blazer", cloth="#1e1e24", shirt=SHIRO)),
     ("駅員", M(hair="short", hat="knit", hatc=NAVY_DK, mouth="flat", **suit(NAVY_DK, "tie", NAVY_DK))),
 ]
+
+# ---- はっきり描き分ける（12/02 オーナー「服装と目の大きさ・髪型をもう少しはっきり」＋準決勝の写真）----
+# 写真から借りた見た目の型（実名なし）：革ジャン＋黄色T／アロハ／緑のブレザーにエンブレム／ピンクの格子の上着／
+# 胸にひまわり／サーモンピンクの上着／長髪の男に黄色ネクタイ／スキンヘッド／天然パーマ／青い背広に縞ネクタイ／黒髪ぱっつんの女性
+def _tweak(i, side, **k):
+    RIVALS[i] = (RIVALS[i][0],) + tuple(dict(RIVALS[i][1 + j], **k) if j == side else RIVALS[i][1 + j] for j in range(2))
+_tweak(8, 0, top="jacket", cloth="#1e1e24", shirt="#f3d75a", leather=True)          # 帰り道：革ジャン＋黄色T
+_tweak(11, 0, hair="bald", beard=None)                                                # 東口：スキンヘッド
+_tweak(13, 0, hair="longm", hc="#2a2026", tie="tie", tiec="#e0b63a")                  # トランジスタ：長髪に黄色ネクタイ
+_tweak(17, 1, top="shirt", shirt="#3a8a6a", pattern="aloha", patc="#f08ab0", tie=None) # 合鍵：アロハ
+_tweak(22, 0, top="blazer", cloth="#2e6a3a", emblem="#e0b63a")                        # 手旗信号：緑のブレザー
+_tweak(24, 1, hair="patsun", hc="#1e1a26")                                            # 栞：ぱっつん
+_tweak(27, 0, hair="longm", hc="#1e1a26")
+_tweak(35, 0, cloth="#e89a8a")                                                        # 給水塔：サーモンピンク
+_tweak(37, 1, top="shirt", shirt=SHIRO, flower="#f3c220", tie=None)                   # 画鋲：胸にひまわり
+_tweak(41, 0, cloth="#e8a0b8", pattern="check", patc="#b04a70")                       # 曇天予報：ピンクの格子
+_tweak(46, 1, top="jacket", cloth=AO, shirt=SHIRO, tie="tie", tiec="#c0302a", tiepat="stripe")   # 乾電池：青い背広に縞ネクタイ
+_tweak(30, 0, hair="perm", hc="#4a3020")                                              # 屋上庭園：天然パーマ
+
+HAIR_COLORS = ["#2a2630", "#3a2a22", "#4a3020", "#1e1a26", "#5a3a2a", "#2a2026", "#6a4a3a", "#3a3036"]
+EYES = [("dot", 1.0), ("white", 1.0), ("tare", 1.0), ("dot", 1.25), ("tsuri", 1.0), ("gyoro", 1.0), ("dot", 0.8), ("white", 1.2), ("narrow", 1.0), ("tare", 1.2)]
+def _vary(lst, kind):
+    out = []
+    for i, row in enumerate(lst):
+        people = []
+        for j, p in enumerate(row[1:]):
+            p = dict(p); n = i * 2 + j
+            p.setdefault("hc", HAIR_COLORS[(n * 3) % len(HAIR_COLORS)])
+            if "eyes" not in p:
+                p["eyes"], p["es"] = EYES[(n * 7) % len(EYES)]
+            people.append(p)
+        out.append((row[0], *people))
+    return out
+RIVALS = _vary(RIVALS, "r")
+EVENTS = _vary(EVENTS, "e")

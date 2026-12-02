@@ -37,6 +37,11 @@ def torso(cx, cy, p):
     if pat == "check":
         for i in range(-8, 9): g.append(f'<path d="M{cx+i*12},{cy+55} L{cx+i*12},{B}" stroke="{pc}" stroke-width="3" opacity="0.7"/>')
         for j in range(0, 8): g.append(f'<path d="M{L},{cy+66+j*12} L{R},{cy+66+j*12}" stroke="{pc}" stroke-width="3" opacity="0.7"/>')
+    if pat == "aloha":
+        for i in range(-3, 4):
+            for j in range(0, 5):
+                fx, fy = cx+i*18+(j%2)*9, cy+72+j*16
+                g.append(f'<g fill="{pc}"><circle cx="{fx-3}" cy="{fy}" r="3.6"/><circle cx="{fx+3}" cy="{fy}" r="3.6"/><circle cx="{fx}" cy="{fy-3}" r="3.6"/><circle cx="{fx}" cy="{fy+3}" r="3.6"/></g><circle cx="{fx}" cy="{fy}" r="2" fill="#f3d75a"/>')
     if pat == "dots":
         for i in range(-4, 5):
             for j in range(0, 7): g.append(f'<circle cx="{cx+i*14+(j%2)*7}" cy="{cy+70+j*12}" r="3" fill="{pc}"/>')
@@ -59,8 +64,9 @@ def torso(cx, cy, p):
         if p.get("vest"):
             s.append(P(f"M{cx-9},{cy+62} L{cx},{cy+80} L{cx+9},{cy+62} Z", shirt, 2))
         if top != "cardigan":   # えり
-            s.append(P(f"M{cx-18},{cy+61} L{cx-8},{cy+100} L{cx-26},{cy+78} Z", cS, 2.2))
-            s.append(P(f"M{cx+18},{cy+61} L{cx+8},{cy+100} L{cx+26},{cy+78} Z", cS, 2.2))
+            s.append(P(f"M{cx-18},{cy+60} L{cx-6},{cy+104} L{cx-34},{cy+80} L{cx-26},{cy+64} Z", cS, 2.4))
+            s.append(P(f"M{cx+18},{cy+60} L{cx+6},{cy+104} L{cx+34},{cy+80} L{cx+26},{cy+64} Z", cS, 2.4))
+            s.append(P(f"M{cx-15},{cy+60} L{cx-3},{cy+70} L{cx-12},{cy+76} Z M{cx+15},{cy+60} L{cx+3},{cy+70} L{cx+12},{cy+76} Z", shirt, 1.8))
         else:
             for k in range(3): s.append(f'<circle cx="{cx+1}" cy="{cy+106+k*12}" r="2.6" fill="{LINE}"/>')
     elif top == "kimono":
@@ -92,6 +98,15 @@ def torso(cx, cy, p):
     if t == "ribbon":
         s.append(P(f"M{cx-12},{cy+64} L{cx},{cy+70} L{cx+12},{cy+64} L{cx+12},{cy+76} L{cx},{cy+71} L{cx-12},{cy+76} Z", tc, 2))
         s.append(P(f"M{cx-3},{cy+71} L{cx-8},{cy+90} L{cx-1},{cy+86} Z M{cx+3},{cy+71} L{cx+8},{cy+90} L{cx+1},{cy+86} Z", tc, 1.6))
+    if p.get("leather"):
+        s.append(f'<path d="M{cx-44*bw},{cy+84} Q{cx-40*bw},{cy+110} {cx-30*bw},{cy+130}" stroke="#ffffff" stroke-width="4" opacity="0.35" fill="none"/>')
+    if p.get("emblem"):
+        s.append(P(f"M{cx-46*bw},{cy+88} L{cx-32*bw},{cy+88} L{cx-32*bw},{cy+100} L{cx-39*bw},{cy+106} L{cx-46*bw},{cy+100} Z", p["emblem"], 1.8))
+    if p.get("flower"):
+        fx, fy = cx-40*bw, cy+92
+        s.append("".join(f'<ellipse cx="{fx+7*__import__("math").cos(k*1.2566)}" cy="{fy+7*__import__("math").sin(k*1.2566)}" rx="5" ry="5" fill="{p["flower"]}" stroke="{LINE}" stroke-width="1.4"/>' for k in range(5)) + f'<circle cx="{fx}" cy="{fy}" r="4" fill="#6a3a18"/>')
+    if p.get("print"):
+        s.append(f'<circle cx="{cx}" cy="{cy+102}" r="11" fill="{p["print"]}" stroke="{LINE}" stroke-width="2"/>')
     if p.get("chief"):
         s.append(P(f"M{cx-46*bw},{cy+92} L{cx-34*bw},{cy+92} L{cx-40*bw},{cy+84} Z", "#f6f4ee", 1.6))
     if p.get("chain"):
@@ -107,7 +122,7 @@ def torso(cx, cy, p):
 # ---------- 髪 ----------
 def hair_back(cx, cy, w, h, p):
     st = p.get("hair", "short"); c = p.get("hc", "#2a2630"); s = []
-    if st in ("long", "wavy", "longmesh"):
+    if st in ("long", "wavy", "longmesh", "longm"):
         s.append(P(f"M{cx-w-6},{cy-10} Q{cx-w-12},{cy+72} {cx-w+4},{cy+84} L{cx+w-4},{cy+84} Q{cx+w+12},{cy+72} {cx+w+6},{cy-10} Z", c))
     if st == "bob":
         s.append(P(f"M{cx-w-8},{cy-8} Q{cx-w-10},{cy+40} {cx-w+2},{cy+46} L{cx+w-2},{cy+46} Q{cx+w+10},{cy+40} {cx+w+8},{cy-8} Z", c))
@@ -166,6 +181,12 @@ def hair_front(cx, cy, w, h, p):
     if st == "thin":   # 薄毛（横だけ）
         return P(f"M{x-w-2},{y+2} Q{x-w-4},{y-24} {x-w+14},{y-34} L{x-w+10},{y-10} Z", c) + P(f"M{x+w+2},{y+2} Q{x+w+4},{y-24} {x+w-14},{y-34} L{x+w-10},{y-10} Z", c) + \
                f'<path d="M{x-14},{y-h+2} q14,-6 28,0" stroke="{c}" stroke-width="2.5" fill="none"/>'
+    if st == "longm":   # 肩までの長髪（男）
+        return P(f"M{x-w-4},{y+30} Q{x-w-10},{y-h-12} {x},{y-h-12} Q{x+w+10},{y-h-12} {x+w+4},{y+30} L{x+w-8},{y-6} Q{x+20},{y-30} {x},{y-34} Q{x-20},{y-30} {x-w+8},{y-6} Z", c)
+    if st == "patsun":  # 前髪ぱっつん
+        return P(f"M{x-w-6},{y+2} Q{x-w-8},{y-h-14} {x},{y-h-12} Q{x+w+8},{y-h-14} {x+w+6},{y+2} L{x+w-2},{y-12} L{x-w+2},{y-12} Z", c)
+    if st == "spiky":
+        return P(f"M{x-w-2},{y-4} L{x-w-10},{y-h+4} L{x-w+8},{y-h-6} L{x-30},{y-h-26} L{x-10},{y-h-10} L{x+4},{y-h-30} L{x+16},{y-h-10} L{x+36},{y-h-24} L{x+34},{y-h-4} L{x+w+10},{y-h+2} L{x+w+2},{y-4} Q{x+10},{y-26} {x-w-2},{y-4} Z", c)
     if st == "bald":
         return f'<path d="M{x-18},{y-h+10} q8,-6 18,-4" stroke="#ffffff" stroke-width="4" opacity="0.7" fill="none"/>'
     return ""
@@ -201,6 +222,8 @@ def person(cx, cy, p, scale=1.0):
     if p.get("earring"):
         s.append(f'<circle cx="{cx-w-2}" cy="{cy+22}" r="3.5" fill="#c1a550" stroke="{LINE}" stroke-width="1.5"/>')
     s.append(hair_front(cx, cy, w, h, p))
+    if p.get("hair") not in ("bald", "thin", "buzz", "kaku", "perm", "afro", None) and not p.get("hat"):
+        s.append(f'<path d="M{cx-w*0.55},{cy-h+2} Q{cx-w*0.2},{cy-h-8} {cx+w*0.15},{cy-h-6}" stroke="#ffffff" stroke-width="4" opacity="0.28" fill="none" stroke-linecap="round"/>')
     s.append(hat(cx, cy, w, h, p))
     if p.get("blush", True):
         s.append(f'<ellipse cx="{cx-34}" cy="{cy+20}" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/><ellipse cx="{cx+34}" cy="{cy+20}" rx="8" ry="4" fill="#f09a8a" opacity="0.55"/>')
@@ -209,9 +232,16 @@ def person(cx, cy, p, scale=1.0):
     if p.get("hair") != "mash" or p.get("showbrow"):
         s.append(f'<path d="M{cx-ex-9},{ey-16-a} L{cx-ex+9},{ey-16+a}" stroke="{bc}" stroke-width="{bwid}" stroke-linecap="round"/>')
         s.append(f'<path d="M{cx+ex-9},{ey-16+a} L{cx+ex+9},{ey-16-a}" stroke="{bc}" stroke-width="{bwid}" stroke-linecap="round"/>')
-    e = p.get("eyes", "dot")
+    e = p.get("eyes", "dot"); es = p.get("es", 1.0)
     for sx in (-1, 1):
         x = cx + sx*ex
+        if e in ("white", "tare", "tsuri", "gyoro"):
+            rx, ry = 7*es*(1.25 if e == "gyoro" else 1), 6.5*es*(1.25 if e == "gyoro" else 1)
+            tilt = {"tare": -sx*12, "tsuri": sx*14}.get(e, 0)
+            s.append(f'<g transform="rotate({tilt} {x} {ey})"><ellipse cx="{x}" cy="{ey}" rx="{rx}" ry="{ry}" fill="#ffffff" stroke="{LINE}" stroke-width="2.4"/>'
+                     f'<circle cx="{x+sx*0.5}" cy="{ey+0.5}" r="{ry*0.62}" fill="{LINE}"/><circle cx="{x+1.8}" cy="{ey-1.8}" r="{ry*0.22}" fill="#fff"/>'
+                     f'<path d="M{x-rx-1},{ey-ry*0.55} Q{x},{ey-ry-3} {x+rx+1},{ey-ry*0.55}" stroke="{LINE}" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>')
+            continue
         if e == "f":
             s.append(f'<ellipse cx="{x}" cy="{ey}" rx="5" ry="7.5" fill="{LINE}"/><circle cx="{x+1.5}" cy="{ey-3}" r="2" fill="#fff"/><path d="M{x+sx*4},{ey-7} l{sx*5},-3" stroke="{LINE}" stroke-width="2"/>')
         elif e == "narrow":
@@ -225,7 +255,7 @@ def person(cx, cy, p, scale=1.0):
         elif e == "sleepy":
             s.append(f'<path d="M{x-6},{ey-1} L{x+6},{ey-1}" stroke="{LINE}" stroke-width="2"/><path d="M{x-5},{ey} Q{x},{ey+5} {x+5},{ey}" fill="{LINE}"/>')
         else:
-            s.append(f'<ellipse cx="{x}" cy="{ey}" rx="4" ry="5" fill="{LINE}"/>')
+            s.append(f'<ellipse cx="{x}" cy="{ey}" rx="{4.8*es}" ry="{6.2*es}" fill="{LINE}"/><circle cx="{x+1.4*es}" cy="{ey-2*es}" r="{1.4*es}" fill="#fff"/>')
     g = p.get("glasses"); gc = p.get("gc", LINE)
     if g in ("rect", "small"):
         hw2, hh2 = (12, 8.5) if g == "rect" else (9, 6.5)
