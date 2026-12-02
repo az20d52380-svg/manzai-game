@@ -138,7 +138,7 @@ final class StageOutfitHairTests: XCTestCase {
         XCTAssertEqual(StageOutfit.standard.ore(rival: true, kind: .femaleMale).hairStyle, .short)   // ライバルは変えない
         XCTAssertEqual(StageOutfit.standard.taniguchi(rival: false, kind: .maleFemale).hairStyle, .bun)
         XCTAssertEqual(StageOutfit.standard.taniguchi(rival: false, kind: .femaleMale).hairStyle, .short)
-        XCTAssertEqual(StageOutfit.hakama.taniguchi(rival: false, kind: .maleFemale).hairStyle, .bun)
+        XCTAssertEqual(StageOutfit.momoBow.taniguchi(rival: false, kind: .maleFemale).hairStyle, .bun)
         for o in StageOutfit.allCases { XCTAssertEqual(o.ore(rival: false, kind: .maleMale).body.count, 2) }
     }
 }

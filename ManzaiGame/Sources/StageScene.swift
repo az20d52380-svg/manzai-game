@@ -173,6 +173,7 @@ struct ManzaiFigure: View {
     var headColor: Color? = nil // nil=シルエット（頭も胴色）
     var hairColor: Color = Color(hex: 0x3A3350)
     var hairStyle: HairStyle = .short   // .long/.bun＝女性の仮の見た目（色替え＋髪の記号）
+    var look: OutfitLook? = nil         // nil=従来（首元のマフラーだけ）
     @State private var inhale = false
 
     var body: some View {
@@ -215,14 +216,19 @@ struct ManzaiFigure: View {
                                        bottomTrailingRadius: 9, topTrailingRadius: bodyW * 0.42)
                     .fill(LinearGradient(colors: bodyColors, startPoint: .top, endPoint: .bottom))
                     .frame(width: bodyW, height: bodyH)
+                    .overlay(alignment: .top) {
+                        if let look { OutfitTorsoOverlay(look: look, w: bodyW, h: bodyH) }
+                    }
                     .overlay(UnevenRoundedRectangle(topLeadingRadius: bodyW * 0.42, bottomLeadingRadius: 9,
                                                     bottomTrailingRadius: 9, topTrailingRadius: bodyW * 0.42)
                         .stroke(YoseColor.sumi, lineWidth: 1.5))
                     .overlay(alignment: .top) {
-                        // 首元のマフラー（コンビ色の記号）
-                        Capsule().fill(accent)
-                            .frame(width: bodyW * 0.62, height: 6)
-                            .offset(y: 5)
+                        // 首元のマフラー（コンビ色の記号）。look のある衣装はネクタイ等で表すので描かない
+                        if look == nil {
+                            Capsule().fill(accent)
+                                .frame(width: bodyW * 0.62, height: 6)
+                                .offset(y: 5)
+                        }
                     }
             }
             .scaleEffect(y: inhale ? 1.015 : 0.988, anchor: .bottom)
@@ -299,6 +305,6 @@ extension ManzaiFigure {
     /// 衣装の色セット（StageOutfit）からそのまま作る
     init(height: CGFloat, tilt: Double, breathe: Double, colors c: OutfitColors) {
         self.init(height: height, tilt: tilt, accent: c.accent, breathe: breathe,
-                  bodyColors: c.body, headColor: c.head, hairColor: c.hair, hairStyle: c.hairStyle)
+                  bodyColors: c.body, headColor: c.head, hairColor: c.hair, hairStyle: c.hairStyle, look: c.look)
     }
 }

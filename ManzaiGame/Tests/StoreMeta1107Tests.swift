@@ -50,11 +50,11 @@ final class StoreMeta1107Tests: XCTestCase {
     @MainActor func testExchangePityBoundary() {
         let (s, _) = freshStore()
         s.mutate { $0.pity = GachaCatalog.pityGoal - 1 }
-        XCTAssertFalse(s.exchangePity(for: .kira))
+        XCTAssertFalse(s.exchangePity(for: .kinsuji))
         s.mutate { $0.pity += 1 }
-        XCTAssertTrue(s.exchangePity(for: .kira))
+        XCTAssertTrue(s.exchangePity(for: .kinsuji))
         XCTAssertEqual(s.state.pity, 0)
-        XCTAssertFalse(s.exchangePity(for: .kira))
+        XCTAssertFalse(s.exchangePity(for: .kinsuji))
         XCTAssertFalse(s.exchangePity(for: .kuromontsuki))
     }
 

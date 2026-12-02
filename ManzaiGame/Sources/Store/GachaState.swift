@@ -91,7 +91,8 @@ struct GachaState: Codable, Equatable {
     }
     init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
-        owned = try c.decodeIfPresent(Set<String>.self, forKey: .owned) ?? []
+        // 消えた衣装の rawValue は読み込み時に捨てる（発売前なので引き継ぎ不要）
+        owned = (try c.decodeIfPresent(Set<String>.self, forKey: .owned) ?? []).filter { StageOutfit(rawValue: $0) != nil }
         freeTickets = try c.decodeIfPresent(Int.self, forKey: .freeTickets) ?? 1
         shards = try c.decodeIfPresent(Int.self, forKey: .shards) ?? 0
         pity = try c.decodeIfPresent(Int.self, forKey: .pity) ?? 0

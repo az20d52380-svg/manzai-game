@@ -20,8 +20,8 @@ final class GachaTests: XCTestCase {
         XCTAssertEqual(OutfitRarity.allCases.map { $0.tierPercent }.reduce(0, +), 100)
         XCTAssertEqual(GachaCatalog.pool.map { GachaCatalog.percent(of: $0) }.reduce(0, +), 100, accuracy: 1e-9)
         XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .kon)), "12.00%")
-        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .stripe)), "7.50%")
-        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .hakama)), "3.33%")
+        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .check)), "7.50%")
+        XCTAssertEqual(GachaCatalog.display(GachaCatalog.percent(of: .momoBow)), "3.33%")
         XCTAssertNil(StageOutfit.kuromontsuki.rarity)
         XCTAssertNil(StageOutfit.standard.rarity)
     }
@@ -84,20 +84,20 @@ final class GachaTests: XCTestCase {
         XCTAssertFalse(s.exchangeShards(for: .kon))
         XCTAssertFalse(s.exchangeShards(for: .standard))
         XCTAssertFalse(s.exchangeShards(for: .kuromontsuki))
-        XCTAssertTrue(s.exchangeShards(for: .hakama))
+        XCTAssertTrue(s.exchangeShards(for: .momoBow))
         XCTAssertEqual(s.shards, 60)
     }
 
     func testPityExchange() {
         var s = GachaState()
         s.pity = 39
-        XCTAssertFalse(s.exchangePity(for: .kira))
+        XCTAssertFalse(s.exchangePity(for: .kinsuji))
         s.pity = 40
-        XCTAssertTrue(s.exchangePity(for: .kira))
+        XCTAssertTrue(s.exchangePity(for: .kinsuji))
         XCTAssertEqual(s.pity, 0)
-        XCTAssertTrue(s.owns(.kira))
+        XCTAssertTrue(s.owns(.kinsuji))
         s.pity = 80
-        XCTAssertFalse(s.exchangePity(for: .kira))
+        XCTAssertFalse(s.exchangePity(for: .kinsuji))
         XCTAssertEqual(s.pity, 80)
     }
 
@@ -153,7 +153,7 @@ final class GachaTests: XCTestCase {
         var stale = GachaState()
         stale.owned = ["kon"]; stale.totalPulls = 5; stale.shards = 20
         var fresh = stale
-        fresh.owned.insert("hakama"); fresh.shards = 0   // 別の端末で交換済み（回数は同じ）
+        fresh.owned.insert("momoBow"); fresh.shards = 0   // 別の端末で交換済み（回数は同じ）
         XCTAssertEqual(stale.merged(with: fresh).shards, 0)
         XCTAssertEqual(fresh.merged(with: stale).shards, 0)
     }
