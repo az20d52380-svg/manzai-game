@@ -25,6 +25,10 @@ App icon, 1024x1024 square, full bleed, no transparency, no rounded corners (the
 ```prompt:ICON_B
 App icon, 1024x1024 square, full bleed, no transparency, no rounded corners. A classic stand microphone centered on a small wooden stage, framed by heavy crimson theater curtains on both sides, a warm gold spotlight from above. Simple bold silhouette shapes so it reads at 60px. No text.
 ```
+B の詰め（12/02 オーナーが B に決定）。四隅まで絵で埋める。
+```prompt:ICON_B2
+App icon artwork, exactly square, the illustration must fill the ENTIRE canvas edge to edge: no border, no frame, no white or off-white margin, no rounded corners, no drop shadow around the image. Scene: a classic stand microphone centered on a small wooden stage, heavy crimson theater curtains hanging from the very top edge and running off the left and right edges, a warm gold spotlight cone from above onto the microphone, dark backstage background behind. Bold simple flat shapes, readable at 60px. No text.
+```
 ```prompt:ICON_C
 App icon, 1024x1024 square, full bleed, no transparency, no rounded corners. Lacquer black background, a bold muted-gold kanji 王 in the center, with two small round off-white figures (a comedy duo seen as simple round silhouettes) standing at its base. Minimal, readable at 60px.
 ```

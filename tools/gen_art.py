@@ -10,7 +10,19 @@ import base64, json, os, re, sys, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEET = os.path.join(ROOT, "docs", "art_order_sheet_v1.md")
 OUT = os.path.join(ROOT, "art_out")
-MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3-pro-image-preview")
+MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3-pro-image")
+# 予算（2026-12-02 オーナー「無料枠と購入した800円の範囲内」）。Pro の絵は無料枠が無い＝1枚 約$0.134≒21円で数える。
+YEN_PER_IMAGE = 21
+BUDGET_YEN = 700          # 800円のうち、文章の確認などに100円残す
+LEDGER = os.path.join(ROOT, "art_out", "ledger.json")
+
+def spent():
+    try: return json.load(open(LEDGER))["images"]
+    except Exception: return 0
+
+def add_spent():
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    json.dump({"images": spent() + 1, "yen_est": (spent() + 1) * YEN_PER_IMAGE}, open(LEDGER, "w"))
 
 def prompt(pid):
     text = open(SHEET, encoding="utf-8").read()
@@ -20,6 +32,8 @@ def prompt(pid):
 
 def draw(pid, n):
     if "flash" in MODEL.lower(): sys.exit("Flash 系は使わない決まり")
+    if (spent() + 1) * YEN_PER_IMAGE > BUDGET_YEN:
+        sys.exit(f"予算の上限（{BUDGET_YEN}円）に達した：これまで {spent()} 枚・約{spent()*YEN_PER_IMAGE}円")
     key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY が無い")
     body = {"contents": [{"role": "user", "parts": [{"text": prompt(pid)}]}],
             "generationConfig": {"responseModalities": ["IMAGE"]}}
@@ -37,6 +51,7 @@ def draw(pid, n):
             if "inlineData" in p:
                 path = os.path.join(OUT, f"{pid}_{n}.png")
                 open(path, "wb").write(base64.b64decode(p["inlineData"]["data"]))
+                add_spent()
                 return path
     sys.exit("絵が返らなかった: " + json.dumps(d)[:300])
 
