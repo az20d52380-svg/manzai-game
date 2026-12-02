@@ -21,7 +21,7 @@ enum GachaCatalog {
     static let pityGoal = 40          // 天井ポイントの交換ライン【仮】
     static let loginGoal = 7          // ログインの札がこの枚数で無料1回【仮】
     static let price1 = 100           // 円【仮】
-    static let price10 = 1000
+    static let price10 = 800   // 【仮】12/02 オーナー「ガチャを安く」＝10回は1回分×8（2回分おまけ）
 
     /// ガチャの対象の衣装（36着）
     static var pool: [StageOutfit] { StageOutfit.allCases.filter { $0.rarity != nil } }

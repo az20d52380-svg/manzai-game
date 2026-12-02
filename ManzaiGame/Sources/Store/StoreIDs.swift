@@ -12,7 +12,7 @@ enum StoreIDs {
     static let adFree = "\(prefix).adfree"
     /// 事務所選び（非消耗型・仮 480円）。UI はまだ作らない
     static let agency = "\(prefix).agency"
-    /// ガチャ券（消耗型・仮 1回100円／10回1,000円）。買ったらその場で回す＝残高は貯めない（docs/costume_gacha_v0.md）
+    /// ガチャ券（消耗型・仮 1回100円／10回800円）。買ったらその場で回す＝残高は貯めない（docs/costume_gacha_v0.md）
     static let ticket1 = "\(prefix).ticket1"
     static let ticket10 = "\(prefix).ticket10"
     /// 券の商品ID → 回数
