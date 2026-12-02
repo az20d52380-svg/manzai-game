@@ -281,4 +281,5 @@ if __name__ == "__main__":
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sheet([(n, [p], "#3a2a22") for n, p in fp.JUDGES], 4, 210, 270, "審査員と司会", os.path.join(root, "docs/faces/judges.svg"))
     sheet([(f"{i+1} {n}", [a, b], "#2e2432") for i, (n, a, b) in enumerate(fp.RIVALS)], 5, 360, 250, "対戦相手", os.path.join(root, "docs/faces/rivals.svg"))
-    print("ok", len(fp.JUDGES), len(fp.RIVALS))
+    sheet([(n, [p], "#2a3028") for n, p in fp.EVENTS], 6, 210, 270, "出来事の人物", os.path.join(root, "docs/faces/events.svg"))
+    print("ok", len(fp.JUDGES), len(fp.RIVALS), len(fp.EVENTS))
