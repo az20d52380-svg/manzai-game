@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="sans-serif">
+  <!-- 画風の見本（Claude 手描き・API 未使用）：「M-1 がアニメになったら」。セル塗り2段・太めの線・目は大きすぎない -->
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="20%" r="80%">
+      <stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#140e0c"/>
+    </radialGradient>
+    <g id="eyeL">
+      <path d="M-22,0 Q-11,-12 2,-6 L2,4 Q-10,8 -22,2 Z" fill="#fff" stroke="#1e1916" stroke-width="2.5"/>
+      <ellipse cx="-9" cy="-1" rx="6.5" ry="7.5" fill="#2b2b2b"/>
+      <circle cx="-7" cy="-4" r="2.2" fill="#fff"/>
+      <path d="M-24,-1 Q-11,-15 4,-7" fill="none" stroke="#1e1916" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="520" fill="#140e0c"/>
+
+  <!-- ===== 1 審査員：寡黙な大御所 ===== -->
+  <g transform="translate(0,0)">
+    <rect x="10" y="10" width="280" height="500" rx="6" fill="url(#spot)"/>
+    <!-- 胴：黒スーツ・腕組み -->
+    <path d="M40,510 Q50,360 150,345 Q250,360 260,510 Z" fill="#23202b" stroke="#0d0b0a" stroke-width="3"/>
+    <path d="M128,350 L150,420 L172,350 Z" fill="#f2f0ea" stroke="#0d0b0a" stroke-width="2"/>
+    <path d="M146,365 L154,365 L158,425 L150,440 L142,425 Z" fill="#1e1916"/>
+    <path d="M60,470 Q150,430 240,470 L240,500 Q150,465 60,500 Z" fill="#2e2a36" stroke="#0d0b0a" stroke-width="3"/>
+    <!-- 首・顔 -->
+    <rect x="132" y="300" width="36" height="55" fill="#e8c4a2"/>
+    <path d="M95,200 Q95,130 150,125 Q205,130 205,200 Q205,270 165,305 Q150,315 135,305 Q95,270 95,200 Z" fill="#f0cfae" stroke="#1e1916" stroke-width="3"/>
+    <path d="M205,200 Q205,270 165,305 Q150,315 140,308 Q185,280 190,200 Z" fill="#d9ab86"/>
+    <!-- 白髪の短髪 -->
+    <path d="M92,195 Q88,120 150,112 Q214,118 208,195 Q200,150 150,148 Q102,150 92,195 Z" fill="#e9e6ee" stroke="#1e1916" stroke-width="3"/>
+    <!-- 眉（太く下がる）・鋭い目・皺 -->
+    <path d="M108,188 L140,194" stroke="#bdb8c4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M192,188 L160,194" stroke="#bdb8c4" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(135,212) scale(0.85,0.7)"><use href="#eyeL"/></g>
+    <g transform="translate(165,212) scale(-0.85,0.7)"><use href="#eyeL"/></g>
+    <path d="M115,232 Q122,240 128,236 M185,232 Q178,240 172,236" stroke="#b58866" stroke-width="2" fill="none"/>
+    <path d="M150,218 L146,250 L154,252" stroke="#b58866" stroke-width="2.5" fill="none"/>
+    <path d="M135,272 L165,272" stroke="#1e1916" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M125,160 Q150,168 175,160" stroke="#cfc8d6" stroke-width="2" fill="none"/>
+    <text x="150" y="500" fill="#c1a550" font-size="15" text-anchor="middle">審査員（大御所）</text>
+  </g>
+
+  <!-- ===== 2 審査員：司会業の女王 ===== -->
+  <g transform="translate(300,0)">
+    <rect x="10" y="10" width="280" height="500" rx="6" fill="url(#spot)"/>
+    <path d="M45,510 Q55,370 150,352 Q245,370 255,510 Z" fill="#7d221e" stroke="#0d0b0a" stroke-width="3"/>
+    <path d="M125,358 L150,420 L175,358 Z" fill="#1e1916"/>
+    <rect x="134" y="300" width="32" height="60" fill="#e8c4a2"/>
+    <!-- 後ろ髪 -->
+    <path d="M85,210 Q80,110 150,105 Q222,110 215,210 L225,330 Q190,300 185,250 L115,250 Q110,300 75,330 Z" fill="#3a2530" stroke="#1e1916" stroke-width="3"/>
+    <path d="M100,200 Q100,135 150,130 Q200,135 200,200 Q200,265 162,298 Q150,306 138,298 Q100,265 100,200 Z" fill="#f6d8bb" stroke="#1e1916" stroke-width="3"/>
+    <path d="M200,200 Q200,265 162,298 Q155,302 150,302 Q186,270 188,200 Z" fill="#e2b896"/>
+    <!-- 前髪（流す） -->
+    <path d="M95,200 Q92,118 155,112 Q215,118 208,190 Q190,140 140,150 Q118,165 95,200 Z" fill="#4a3040" stroke="#1e1916" stroke-width="3"/>
+    <path d="M118,190 Q128,184 140,188" stroke="#3a2530" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M182,190 Q172,184 160,188" stroke="#3a2530" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <g transform="translate(138,210) scale(0.95,0.9)"><use href="#eyeL"/></g>
+    <g transform="translate(162,210) scale(-0.95,0.9)"><use href="#eyeL"/></g>
+    <path d="M150,222 L148,244" stroke="#c49a7a" stroke-width="2.5" fill="none"/>
+    <path d="M138,266 Q150,262 162,266" stroke="#9e2a2a" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <text x="150" y="500" fill="#c1a550" font-size="15" text-anchor="middle">審査員（司会業の女王）</text>
+  </g>
+
+  <!-- ===== 3 司会 ===== -->
+  <g transform="translate(600,0)">
+    <rect x="10" y="10" width="280" height="500" rx="6" fill="#2a2018"/>
+    <path d="M150,10 L60,510 L240,510 Z" fill="#e5b842" opacity="0.12"/>
+    <path d="M45,510 Q55,365 150,350 Q245,365 255,510 Z" fill="#1e1916" stroke="#000" stroke-width="3"/>
+    <path d="M125,355 L150,430 L175,355 Z" fill="#f2f0ea"/>
+    <path d="M132,372 L150,380 L168,372 L168,390 L150,382 L132,390 Z" fill="#1e1916"/>
+    <rect x="134" y="300" width="32" height="58" fill="#e8c4a2"/>
+    <path d="M98,200 Q98,132 150,128 Q202,132 202,200 Q202,266 164,300 Q150,309 136,300 Q98,266 98,200 Z" fill="#f2d2b2" stroke="#1e1916" stroke-width="3"/>
+    <path d="M202,200 Q202,266 164,300 Q150,309 144,304 Q188,272 190,200 Z" fill="#ddb08c"/>
+    <!-- オールバック -->
+    <path d="M94,196 Q86,108 152,104 Q218,110 206,196 Q200,140 175,132 Q150,126 125,134 Q100,145 94,196 Z" fill="#1e1a26" stroke="#000" stroke-width="3"/>
+    <path d="M120,120 Q150,112 185,122" stroke="#4a4458" stroke-width="3" fill="none"/>
+    <path d="M114,186 L140,190 M186,186 L160,190" stroke="#1e1a26" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(137,208) scale(0.9,0.85)"><use href="#eyeL"/></g>
+    <g transform="translate(163,208) scale(-0.9,0.85)"><use href="#eyeL"/></g>
+    <path d="M150,220 L147,242 L153,244" stroke="#c49a7a" stroke-width="2.5" fill="none"/>
+    <path d="M132,262 Q150,276 168,262" stroke="#1e1916" stroke-width="3.5" stroke-linecap="round" fill="#fff"/>
+    <text x="150" y="500" fill="#c1a550" font-size="15" text-anchor="middle">司会</text>
+  </g>
+
+  <!-- ===== 4 対戦相手：金髪の派手 × 眼鏡の地味 ===== -->
+  <g transform="translate(900,0)">
+    <rect x="10" y="10" width="280" height="500" rx="6" fill="url(#spot)"/>
+    <!-- マイク -->
+    <rect x="147" y="300" width="6" height="210" fill="#6e685f"/><ellipse cx="150" cy="292" rx="12" ry="16" fill="#9096a0" stroke="#1e1916" stroke-width="2"/>
+    <!-- 左：金髪・黄色スーツ -->
+    <g transform="translate(-58,40) scale(0.78)">
+      <path d="M40,600 Q50,370 150,352 Q250,370 260,600 Z" fill="#d9b13a" stroke="#1e1916" stroke-width="3"/>
+      <path d="M125,357 L150,440 L175,357 Z" fill="#c0302a"/>
+      <rect x="134" y="300" width="32" height="60" fill="#e8c4a2"/>
+      <path d="M98,200 Q98,132 150,128 Q202,132 202,200 Q202,266 164,300 Q150,309 136,300 Q98,266 98,200 Z" fill="#f2d2b2" stroke="#1e1916" stroke-width="3"/>
+      <path d="M92,190 L100,120 L120,135 L135,100 L150,128 L170,96 L180,130 L205,112 L208,190 Q190,150 150,150 Q110,150 92,190 Z" fill="#f3d75a" stroke="#1e1916" stroke-width="3"/>
+      <path d="M112,182 L142,176 M188,182 L158,176" stroke="#7a5a18" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(137,205)"><use href="#eyeL"/></g>
+      <g transform="translate(163,205) scale(-1,1)"><use href="#eyeL"/></g>
+      <path d="M126,256 Q150,286 174,256 Z" fill="#7a1f1a" stroke="#1e1916" stroke-width="3"/>
+    </g>
+    <!-- 右：黒縁眼鏡・紺背広 -->
+    <g transform="translate(95,55) scale(0.74)">
+      <path d="M40,620 Q50,370 150,352 Q250,370 260,620 Z" fill="#2c447f" stroke="#1e1916" stroke-width="3"/>
+      <path d="M125,357 L150,430 L175,357 Z" fill="#f2f0ea"/>
+      <path d="M146,365 L154,365 L157,425 L150,438 L143,425 Z" fill="#1b2b55"/>
+      <rect x="134" y="300" width="32" height="60" fill="#e8c4a2"/>
+      <path d="M100,200 Q100,134 150,130 Q200,134 200,200 Q200,266 162,298 Q150,306 138,298 Q100,266 100,200 Z" fill="#f2d2b2" stroke="#1e1916" stroke-width="3"/>
+      <path d="M95,200 Q90,118 150,112 Q210,118 205,200 L200,170 Q150,180 100,170 Z" fill="#1e1a26" stroke="#1e1916" stroke-width="3"/>
+      <g transform="translate(137,210) scale(0.8,0.6)"><use href="#eyeL"/></g>
+      <g transform="translate(163,210) scale(-0.8,0.6)"><use href="#eyeL"/></g>
+      <rect x="108" y="196" width="36" height="26" rx="5" fill="none" stroke="#1e1916" stroke-width="4"/>
+      <rect x="156" y="196" width="36" height="26" rx="5" fill="none" stroke="#1e1916" stroke-width="4"/>
+      <path d="M144,206 L156,206" stroke="#1e1916" stroke-width="3"/>
+      <path d="M140,266 L160,266" stroke="#1e1916" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="150" y="500" fill="#c1a550" font-size="15" text-anchor="middle">対戦相手（金髪×眼鏡）</text>
+  </g>
+</svg>
