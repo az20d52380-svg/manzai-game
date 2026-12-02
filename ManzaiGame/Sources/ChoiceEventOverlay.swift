@@ -37,6 +37,9 @@ struct ChoiceEventOverlay: View {
     @State private var footerReady = false
     /// 選んだ結果の効果チップ（方向だけ・数字なし＝選択肢イベント規約「効果は方向だけ」と揃える・E2）。閉じるまで残す
     @State private var effectChips: [EffectChip] = []
+    /// 既読の早送り中（読んだことのある所だけ自動で送る・初めての所に来たら止まる）
+    @State private var fastForwarding = false
+    @State private var ffTask: Task<Void, Never>?
 
     private struct EffectChip: Identifiable { let id: Int; let text: String; let up: Bool; let color: Color }
 
@@ -109,7 +112,8 @@ struct ChoiceEventOverlay: View {
         }
         .background(YoseColor.kinari.ignoresSafeArea())
         .contentShape(Rectangle())
-        .onTapGesture { advance() }
+        .onTapGesture { if fastForwarding { stopFastForward() } else { advance() } }
+        .onDisappear { stopFastForward() }
         .onAppear {
             if frozenText == nil { frozenText = text }
             Sound.play(.event)   // イベント発生の一音
@@ -251,10 +255,21 @@ struct ChoiceEventOverlay: View {
             if hasMore {
                 // タップで進むことを示す（下半分が空いて「選択肢が消えた」と迷わない）
                 // 押せる木札（画面のどこをタップしても進む＝この札は同じ動作・進み方は変えない）
-                Button { advance() } label: {
-                    Text("次へ 進む ▶").frame(maxWidth: .infinity)
+                HStack(spacing: 8) {
+                    Button { if fastForwarding { stopFastForward() } else { advance() } } label: {
+                        Text(fastForwarding ? "早送りを止める" : (phaseSeen ? "次へ ▶" : "次へ 進む ▶")).lineLimit(1).frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(YoseButtonStyle(.primary, silent: true))
+                    // 読んだことのある所だけ（前の周で見た出来事・前に選んだ返事）＝早送りと、とばす
+                    if phaseSeen && !fastForwarding {
+                        Button { startFastForward() } label: { Text("早送り ▶▶").fixedSize() }
+                            .buttonStyle(YoseButtonStyle(.secondary, silent: true))
+                            .accessibilityLabel("読んだ所を早送り")
+                        Button { skipPhase() } label: { Text("とばす ▶|").fixedSize() }
+                            .buttonStyle(YoseButtonStyle(.secondary, silent: true))
+                            .accessibilityLabel("読んだ所をとばす")
+                    }
                 }
-                .buttonStyle(YoseButtonStyle(.primary, silent: true))
             }
             if footerReady {
                 if chosenID == nil, setupDone {
@@ -340,8 +355,48 @@ struct ChoiceEventOverlay: View {
     }
 
     /// 送り切ったら0.4秒置いて帯（選択肢／閉じる）を出す
+    // MARK: 既読（周回をまたいで記録・2026-12-02 オーナー「読んだ分早送りと飛ばす両方」）
+    /// いま読んでいる段（選ぶ前の地の文／選んだ後の返事）を、前に読み切ったことがあるか
+    private var phaseSeen: Bool { EventSeen.contains(EventSeen.key(kind, choice: chosenID)) }
+
+    private func startFastForward() {
+        guard !fastForwarding else { return }
+        fastForwarding = true
+        Sound.play(.cursor)
+        ffTask = Task { @MainActor in
+            while !Task.isCancelled, hasMore, phaseSeen {
+                try? await Task.sleep(nanoseconds: 180_000_000)
+                if Task.isCancelled { break }
+                advanceSilently()
+            }
+            fastForwarding = false
+        }
+    }
+
+    private func stopFastForward() { ffTask?.cancel(); ffTask = nil; fastForwarding = false }
+
+    private func skipPhase() {
+        stopFastForward()
+        Sound.play(.cursor)
+        withAnimation(Theme.Motion.appear) {
+            if let chosenID { afterShown = text.afterChoice[chosenID]?.count ?? 0 }
+            else { setupShown = text.setup.count }
+        }
+        armFooterIfNeeded()
+    }
+
+    private func advanceSilently() {
+        guard hasMore else { return }
+        withAnimation(Theme.Motion.appear) {
+            if chosenID == nil { setupShown = chunkEnd(text.setup, from: setupShown) }
+            else { afterShown = chunkEnd(text.afterChoice[chosenID ?? ""] ?? [], from: afterShown) }
+        }
+        armFooterIfNeeded()
+    }
+
     private func armFooterIfNeeded() {
         guard !hasMore, !footerReady else { return }
+        EventSeen.insert(EventSeen.key(kind, choice: chosenID))   // 読み切った段を既読にする
         Task {
             try? await Task.sleep(nanoseconds: 400_000_000)
             footerReady = true
@@ -583,4 +638,26 @@ struct PlaceScene: View {
             EmptyView()
         }
     }
+}
+
+
+/// 出来事の既読（周回をまたぐ＝GameSession.store）。地の文は「kind」、選んだ後の返事は「kind/choice」。
+/// 表示専用・RNG を使わない（golden は変わらない）。
+enum EventSeen {
+    static let storeKey = "mz.eventsSeen"
+    static func key(_ kind: ChoiceEventKind, choice: String?) -> String {
+        choice.map { "\(kind.rawValue)/\($0)" } ?? kind.rawValue
+    }
+    static func contains(_ k: String) -> Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["MZ_EVSEEN"] != nil { return true }   // 目視フック：全部既読扱い
+        #endif
+        return all.contains(k)
+    }
+    static func insert(_ k: String) {
+        var s = all
+        guard s.insert(k).inserted else { return }
+        GameSession.store.set(Array(s).sorted(), forKey: storeKey)
+    }
+    static var all: Set<String> { Set(GameSession.store.stringArray(forKey: storeKey) ?? []) }
 }

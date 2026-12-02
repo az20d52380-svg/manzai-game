@@ -99,6 +99,7 @@
 		877FEE08C0242E99A7B05695 /* FinalsTalk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7F1FD060FF17083911E1AD /* FinalsTalk.swift */; };
 		8A594478EA03EF55A5AEACB6 /* ChoiceEventData.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFC0E36E7A7C5EA5126CA65 /* ChoiceEventData.swift */; };
 		8B6790D2107EF19DC87AA12A /* MPLUSRounded1c-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7ABBF9FD27D827A700C7A2A7 /* MPLUSRounded1c-ExtraBold.ttf */; };
+		8C239AD17E289391A8634C2D /* EventSeen1202Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86B36CFAC12695B41D681E9 /* EventSeen1202Tests.swift */; };
 		8CD6D56CBE978F3E4C3B543C /* ChoiceEventStageData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B1D7057888FD1461E58B070 /* ChoiceEventStageData.swift */; };
 		8E0F99F0D2841DC8DB104063 /* DynastyPlaytest1107Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E0B0769E2FD9798657ADACB /* DynastyPlaytest1107Tests.swift */; };
 		8F8EA73EBE8FB72EF969B0BE /* Endings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFDB5AAD38FD1DA6F6F41B71 /* Endings.swift */; };
@@ -288,6 +289,7 @@
 		A75F77B3C0EF8C583850DEF1 /* ViewsA11y1116Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewsA11y1116Tests.swift; sourceTree = "<group>"; };
 		A799C1CDD04C665A5DE37ABB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A7AA9F09135C86DEFF334300 /* ManzaiGameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManzaiGameTests.swift; sourceTree = "<group>"; };
+		A86B36CFAC12695B41D681E9 /* EventSeen1202Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventSeen1202Tests.swift; sourceTree = "<group>"; };
 		A8E1FB9ADBD057D33018A580 /* StageOutfit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageOutfit.swift; sourceTree = "<group>"; };
 		AA7513854B0F9CA8F3962ACE /* Coverage1115Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coverage1115Tests.swift; sourceTree = "<group>"; };
 		ABFC0E36E7A7C5EA5126CA65 /* ChoiceEventData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoiceEventData.swift; sourceTree = "<group>"; };
@@ -547,6 +549,7 @@
 				1BB6759204D40D8E2D08075C /* EndingJudge15Years1108Tests.swift */,
 				4515D0344B31D3E335F45E87 /* EndingReplayKind1117Tests.swift */,
 				F6CDAEF7EEFB5FED882FF2B3 /* EventScene1108Tests.swift */,
+				A86B36CFAC12695B41D681E9 /* EventSeen1202Tests.swift */,
 				742261CB692A4609E600CC09 /* EventStages1130AppTests.swift */,
 				17DB9778EF13E155A068361C /* ExpDisplay1107Tests.swift */,
 				F70CCE97139F3BD444AD9E69 /* FanReportContext1118Tests.swift */,
@@ -849,6 +852,7 @@
 				5603895BB7959D5D16C8CC79 /* EndingJudge15Years1108Tests.swift in Sources */,
 				57745E945CE7D15CD29BA503 /* EndingReplayKind1117Tests.swift in Sources */,
 				CD03DC71FC6F945B75424040 /* EventScene1108Tests.swift in Sources */,
+				8C239AD17E289391A8634C2D /* EventSeen1202Tests.swift in Sources */,
 				23B8D4644B93C3B079F9C1CA /* EventStages1130AppTests.swift in Sources */,
 				741FA79F0A0E44D0CDA6DD26 /* ExpDisplay1107Tests.swift in Sources */,
 				B10B689EBE0A800414556626 /* FanReportContext1118Tests.swift in Sources */,
