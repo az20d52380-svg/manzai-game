@@ -13,7 +13,7 @@
           "locale": "ja"
         }
       ],
-      "productID": "com.manzaigame.mvp.adfree",
+      "productID": "com.manzaigame.app.adfree",
       "referenceName": "広告カット（仮）",
       "type": "NonConsumable"
     },
@@ -28,7 +28,7 @@
           "locale": "ja"
         }
       ],
-      "productID": "com.manzaigame.mvp.agency",
+      "productID": "com.manzaigame.app.agency",
       "referenceName": "事務所選び（仮）",
       "type": "NonConsumable"
     },
@@ -43,7 +43,7 @@
           "locale": "ja"
         }
       ],
-      "productID": "com.manzaigame.mvp.ticket1",
+      "productID": "com.manzaigame.app.ticket1",
       "referenceName": "衣装ガチャ1回（仮）",
       "type": "Consumable"
     },
@@ -58,7 +58,7 @@
           "locale": "ja"
         }
       ],
-      "productID": "com.manzaigame.mvp.ticket10",
+      "productID": "com.manzaigame.app.ticket10",
       "referenceName": "衣装ガチャ10回（仮）",
       "type": "Consumable"
     }

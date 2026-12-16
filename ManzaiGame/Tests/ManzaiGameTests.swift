@@ -1151,9 +1151,9 @@ final class RentStatementRoom1027Tests: XCTestCase {
 @MainActor
 final class StorePurchaseGuard1027Tests: XCTestCase {
     func testUnknownProductSetsMessage() async {
-        let ok = await StoreManager.shared.purchase("com.manzaigame.mvp.nope")
+        let ok = await StoreManager.shared.purchase("com.manzaigame.app.nope")
         XCTAssertFalse(ok)
         XCTAssertEqual(StoreManager.shared.lastMessage, "商品が見つかりません")
-        XCTAssertFalse(StoreManager.shared.owns("com.manzaigame.mvp.nope"))
+        XCTAssertFalse(StoreManager.shared.owns("com.manzaigame.app.nope"))
     }
 }

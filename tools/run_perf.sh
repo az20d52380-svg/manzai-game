@@ -15,10 +15,10 @@ for spec in "$@"; do
   for p in "${parts[@]}"; do
     if [[ "$p" == *=* ]]; then envs+=("SIMCTL_CHILD_$p"); else envs+=("SIMCTL_CHILD_MZ_UI=$p"); fi
   done
-  pid=$(env "${envs[@]}" xcrun simctl launch --terminate-running-process "$SIM" com.manzaigame.mvp | awk '{print $NF}')
+  pid=$(env "${envs[@]}" xcrun simctl launch --terminate-running-process "$SIM" com.manzaigame.app | awk '{print $NF}')
   sleep "${SETTLE:-8}"
   top -pid "$pid" -l 11 -s 1 -stats cpu,mem 2>/dev/null | grep -E '^[0-9.]+ +[0-9]' | tail -10 > /tmp/mz_perf.$$
   awk -v s="$spec" '{c+=$1; if($1>m)m=$1; last=$2} END{ if(NR) printf "%-28s CPU平均 %.1f 最大 %.1f メモリ %s\n", s, c/NR, m, last; else print s" 測れず" }' /tmp/mz_perf.$$
 done
 rm -f /tmp/mz_perf.$$
-xcrun simctl terminate "$SIM" com.manzaigame.mvp 2>/dev/null
+xcrun simctl terminate "$SIM" com.manzaigame.app 2>/dev/null

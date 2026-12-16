@@ -9,7 +9,7 @@
 set -u
 OUT=$1; WAIT=$2; shift 2
 SIM=E5D11233-FE99-429F-A55C-8B0FA5793568
-BID=com.manzaigame.mvp
+BID=com.manzaigame.app
 envs=(); want=-
 for kv in "$@"; do envs+=("SIMCTL_CHILD_$kv"); [[ $kv == MZ_UI=* ]] && want=${kv#MZ_UI=}; done
 # 別のセッションが同じ sim で xcodebuild（test/build）を回している間は、アプリを入れ直され・起動されて取り合いになる

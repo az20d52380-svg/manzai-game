@@ -13,7 +13,7 @@ xcodebuild -project ManzaiGame/ManzaiGame.xcodeproj -scheme ManzaiGame \
 xcrun simctl boot "$SIM" 2>/dev/null
 xcrun simctl install "$SIM" "$DD/Build/Products/Debug-iphonesimulator/ManzaiGame.app" || exit 1
 SIMCTL_CHILD_MZ_SMOKE=selftest SIMCTL_CHILD_MZ_ALLOWSAVE=1 \
-  xcrun simctl launch --console --terminate-running-process "$SIM" com.manzaigame.mvp > "$OUT" 2>&1 &
+  xcrun simctl launch --console --terminate-running-process "$SIM" com.manzaigame.app > "$OUT" 2>&1 &
 P=$!
 for _ in $(seq 1 60); do grep -q '\[ST\] DONE' "$OUT" && break; sleep 5; done
 kill "$P" 2>/dev/null
