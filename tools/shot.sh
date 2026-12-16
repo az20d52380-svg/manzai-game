@@ -27,7 +27,7 @@ for try in 1 2 3; do
   got=$(cat "$F" 2>/dev/null)
   if [[ "$got" == "$pid $want "* ]]; then
     xcrun simctl io "$SIM" screenshot "$OUT" >/dev/null 2>&1
-    sips -Z 600 "$OUT" >/dev/null; echo "ok $OUT"; exit 0
+    [ -z "${FULL:-}" ] && sips -Z 600 "$OUT" >/dev/null; echo "ok $OUT"; exit 0   # FULL=1 で縮めない（ストアの写真用）
   fi
   echo "環境変数が届かなかった（$try 回目）: 起動 pid=$pid／アプリ「${got:-記録なし}」" >&2
 done

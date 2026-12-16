@@ -6,7 +6,7 @@ let a = CommandLine.arguments
 guard a.count >= 5, let src = NSImage(contentsOfFile: a[1]) else { print("usage"); exit(1) }
 let W: CGFloat = 1320, H: CGFloat = 2868, band: CGFloat = 560
 let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(W), pixelsHigh: Int(H), bitsPerSample: 8,
-                           samplesPerPixel: 3, hasAlpha: false, isPlanar: false, colorSpaceName: .deviceRGB,
+                           samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
                            bytesPerRow: 0, bitsPerPixel: 0)!
 NSGraphicsContext.saveGraphicsState()
 NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
